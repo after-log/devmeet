@@ -37,7 +37,8 @@
   --color-border: #393b40;
   /* 포인트 컬러: 메인 네온 그린, 서브 코랄 오렌지 */
   --color-point: #39ff14;
-  --color-sub: #e8554a;
+  /* 서브색: 강조용 흰색 (예전 주황 #e8554a) */
+  --color-sub: #ffffff;
   --color-danger: #e8554a;
   --color-page: #18191b;
   --color-nav: #242529f5;
@@ -52,7 +53,7 @@
   --color-selected: #1c2e1a;
   --color-mine: #1e3a1b;
   --color-mine-fg: #c4ffb8;
-  --color-tag-sub: #5a3330;
+  --color-tag-sub: #4a4d55;
   --color-tag-point: #2f6b25;
   --color-tag-blue: #2f6b25;
   --color-backdrop: #0d0f14bb;
@@ -112,7 +113,7 @@
     --color-border: #dfe1e5;
     /* 흰 배경에서도 읽히도록 진한 초록 */
     --color-point: #178a05;
-    --color-sub: #d23f34;
+    --color-sub: #1e1f22;
     --color-danger: #d23f34;
     --color-page: #f2f3f5;
     --color-nav: #fffffff0;
@@ -127,7 +128,7 @@
     --color-selected: #ecfbe8;
     --color-mine: #d9f7d0;
     --color-mine-fg: #145c08;
-    --color-tag-sub: #f2c0bb;
+    --color-tag-sub: #c9ccd6;
     --color-tag-point: #a6eb94;
     --color-tag-blue: #a6eb94;
     --color-backdrop: #1e1f2266;
