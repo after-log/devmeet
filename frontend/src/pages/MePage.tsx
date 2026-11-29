@@ -6,7 +6,6 @@ import { Avatar } from '@/components/PersonCard';
 import { useValueCatalog } from '@/hooks/useValueCatalog';
 import { demoProfilePhoto } from '@/data/members';
 import { publicValueAnswers, PUBLIC_VALUE_LIMIT } from '@/lib/value-answers';
-import PageScene from '@/components/pixel/PageScene';
 import { profilePhotos } from './profile-edit/fields';
 
 const photoStatusLabels = new Map([
@@ -31,7 +30,6 @@ const MePage = () => {
   return (
     <>
       <h2>나의 프로필</h2>
-      <PageScene name="profile" className="mt-4" />
       <div className="profile-self">
         <div className="shrink-0">
           <Avatar
