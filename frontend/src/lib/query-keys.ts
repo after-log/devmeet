@@ -72,11 +72,7 @@ const adminMutations = createMutationKeys('admin', {
   legacyUpdate: null,
 });
 
-const publicMutations = createMutationKeys('public', {
-  recovery: null,
-});
-
-export const mutationKeys = mergeQueryKeys(memberMutations, adminMutations, publicMutations);
+export const mutationKeys = mergeQueryKeys(memberMutations, adminMutations);
 export type AuthQueryScope = 'member' | 'admin';
 
 export function getAuthQueryScope(key?: readonly unknown[]): AuthQueryScope | undefined {

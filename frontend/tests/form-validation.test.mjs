@@ -30,19 +30,6 @@ test('login normalizes identifiers and preserves password whitespace while enfor
   assert.equal(auth.loginPasswordSchema.safeParse('   ').success, false);
 });
 
-test('recovery checks the fields required by each flow', () => {
-  assert.equal(
-    auth.recoveryFormSchema.safeParse({ mode: 'request', email: 'invalid' }).success,
-    false,
-  );
-  assert.equal(
-    auth.recoveryFormSchema.safeParse({ mode: 'reset', token: '', password: 'long-password' })
-      .success,
-    false,
-  );
-  assert.equal(auth.recoveryFormSchema.safeParse({ mode: 'verify', token: 'token' }).success, true);
-});
-
 test('numeric constraints, missing values and reversed ages are rejected', () => {
   for (const input of [
     { minAge: '', maxAge: 30 },
