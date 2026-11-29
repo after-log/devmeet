@@ -1,6 +1,6 @@
 import type { ChatRoom } from '@/types/chats';
 import { useState } from 'react';
-import { ArrowUpRight, MessageSquare } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Person } from '@/types';
 import { Avatar } from '@/components/PersonCard';
 import { lastActivity } from '@/data/chats';
@@ -37,12 +37,11 @@ const ChatList = ({
         </span>
       </div>
       <p className="intro">마음이 통한 사람과, 한 줄씩 가까워져요.</p>
-      <PageScene name="chat" />
       {newMatches.length > 0 && (
         <section className="chat-matches" aria-labelledby="new-matches-title">
           <div className="flex items-center justify-between gap-2">
             <h3 id="new-matches-title" className="m-0 font-mono text-xs font-normal text-fg-3">
-              // new connections
+              새로 연결된 인연
             </h3>
             <span className="text-[11px] text-point">새로운 인연 {newMatches.length}</span>
           </div>
@@ -93,7 +92,7 @@ const ChatList = ({
       </div>
       {visibleRooms.length === 0 && (
         <div className="empty" role="status">
-          <MessageSquare size={30} className="mx-auto mb-6 text-point" />
+          <PageScene name="chat" className="mb-6" />
           <h3>{unreadOnly ? '모든 대화를 읽었어요' : '아직은, 첫 인사 전'}</h3>
           <p>
             {unreadOnly

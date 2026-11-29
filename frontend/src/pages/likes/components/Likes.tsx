@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Heart } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Person } from '@/types';
 import type { LikeDirection, LikeEntry } from '@/types/likes';
 import LikeListItem from './LikeListItem';
@@ -34,7 +34,6 @@ const Likes = ({ entries, profiles, matchedIds, onOpen, onDiscover }: LikesProps
         </span>
       </div>
       <p className="intro">작은 관심이 모여, 새로운 인연이 시작돼요.</p>
-      <PageScene name="like" />
       <FilterTabs<LikeDirection>
         label="호감 목록 구분"
         options={[
@@ -72,7 +71,7 @@ const Likes = ({ entries, profiles, matchedIds, onOpen, onDiscover }: LikesProps
       </div>
       {visible.length === 0 ? (
         <div className="empty" role="status">
-          <Heart size={30} className="mx-auto mb-6 text-sub" />
+          <PageScene name="like" className="mb-6" />
           <h3>
             {matchedOnly
               ? '아직은, 마음이 닿기 전'

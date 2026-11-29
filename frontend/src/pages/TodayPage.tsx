@@ -59,7 +59,6 @@ const TodayPage = () => {
         <br />
         하루 세 사람 · 한국 시간 자정에 새로 바뀌어요.
       </p>
-      <PageScene name="discover" />
       <div className="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         {count > 1 && (
           <div
@@ -94,21 +93,24 @@ const TodayPage = () => {
         </button>
       </div>
       {!p ? (
-        <Empty
-          title="좋은 만남을 준비하고 있어요"
-          action={
-            <>
-              <button className="btn secondary full" onClick={() => void refresh()}>
-                다시 확인하기
-              </button>
-              <PixelCountdown label="새 추천까지" />
-            </>
-          }
-        >
-          {notice || '조건에 맞는 회원이 아직 충분하지 않아요.'}
-          <br />
-          회원이 모이면 최대 세 사람을 소개해요.
-        </Empty>
+        <>
+          <PageScene name="discover" />
+          <Empty
+            title="좋은 만남을 준비하고 있어요"
+            action={
+              <>
+                <button className="btn secondary full" onClick={() => void refresh()}>
+                  다시 확인하기
+                </button>
+                <PixelCountdown label="새 추천까지" />
+              </>
+            }
+          >
+            {notice || '조건에 맞는 회원이 아직 충분하지 않아요.'}
+            <br />
+            회원이 모이면 최대 세 사람을 소개해요.
+          </Empty>
+        </>
       ) : (
         <>
           <div
