@@ -284,6 +284,28 @@
   .like-fab {
     @apply grid size-13 place-items-center rounded-full bg-point text-on-accent shadow-[0_6px_20px_rgb(0_0_0/0.35)] transition-transform active:scale-95 disabled:bg-white/20 disabled:text-white/80 [&_.ico]:size-5.5;
   }
+  /* 3D 회전 넘기기: 가운데 카드는 원래 너비, 양옆 카드는 화면 여백까지 비스듬히 보인다 */
+  .cover-stage {
+    @apply -mx-6 overflow-hidden px-6 perspective-[1000px] max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
+  }
+  .cover-track {
+    @apply relative aspect-4/5 touch-pan-y outline-none select-none transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
+  }
+  .cover-card {
+    @apply absolute inset-0 transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
+  }
+  .cover-track.dragging .cover-card {
+    @apply transition-none;
+  }
+  .cover-card[aria-hidden='true'] {
+    @apply cursor-pointer;
+  }
+  .cover-card[aria-hidden='true'] .cover-card-inner {
+    @apply pointer-events-none;
+  }
+  .cover-card-inner {
+    @apply h-full;
+  }
   .card-dots {
     @apply mt-4 flex justify-center;
   }

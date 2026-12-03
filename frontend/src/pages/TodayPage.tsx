@@ -1,43 +1,18 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { useLayoutEffect, useRef, type UIEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../stores/app';
 import PersonCard, { Empty } from '@/components/PersonCard';
 import LikeButton from '@/components/LikeButton';
 import PixelCountdown from '@/components/pixel/PixelCountdown';
 import PageScene from '@/components/pixel/PageScene';
-import { prefersReducedMotion } from '@/lib/pixel';
-
-const cardStride = (scroller: HTMLDivElement, count: number) =>
-  count > 1 ? (scroller.scrollWidth - scroller.clientWidth) / (count - 1) : 0;
+import CoverCarousel from '@/components/CoverCarousel';
 
 const TodayPage = () => {
   const navigate = useNavigate();
   const { people, index, setIndex, remaining, openSheet, refresh, notice } = useApp();
   const p = people[index];
-  const carousel = useRef<HTMLDivElement>(null);
   const count = people.length;
-
-  useLayoutEffect(() => {
-    const scroller = carousel.current;
-    if (scroller) scroller.scrollLeft = useApp.getState().index * cardStride(scroller, count);
-  }, [count]);
-
-  const updateIndex = ({ currentTarget }: UIEvent<HTMLDivElement>) => {
-    const stride = cardStride(currentTarget, count);
-    if (!stride) return;
-    const next = Math.max(0, Math.min(count - 1, Math.round(currentTarget.scrollLeft / stride)));
-    if (next !== useApp.getState().index) setIndex(next);
-  };
-
-  const showCard = (targetIndex: number) => {
-    const scroller = carousel.current;
-    if (!scroller) return;
-    scroller.scrollTo({
-      left: targetIndex * cardStride(scroller, count),
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    });
-  };
+  const showCard = (targetIndex: number) => setIndex(targetIndex);
 
   const dots = count > 1 && (
     <div className="card-dots" role="group" aria-label="추천 카드 이동">
@@ -89,24 +64,21 @@ const TodayPage = () => {
         </>
       ) : (
         <>
-          <div
-            ref={carousel}
-            className="grid snap-x snap-mandatory scrollbar-none auto-cols-[100%] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:outline-point [&::-webkit-scrollbar]:hidden"
-            role="region"
-            aria-label="오늘의 추천 프로필"
-            tabIndex={count > 1 ? 0 : undefined}
-            onScroll={updateIndex}
+          <CoverCarousel
+            items={people}
+            index={index}
+            onIndex={setIndex}
+            getKey={(person) => person.id}
+            label="오늘의 추천 프로필"
           >
-            {people.map((person) => (
-              <div className="min-w-0 snap-start" key={person.id}>
-                <PersonCard
-                  person={person}
-                  onOpen={() => navigate(`/people/${person.id}`)}
-                  action={<LikeButton person={person} className="like-fab" iconOnly />}
-                />
-              </div>
-            ))}
-          </div>
+            {(person) => (
+              <PersonCard
+                person={person}
+                onOpen={() => navigate(`/people/${person.id}`)}
+                action={<LikeButton person={person} className="like-fab" iconOnly />}
+              />
+            )}
+          </CoverCarousel>
           {dots}
           {remaining <= 0 && (
             <>
