@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '@/stores/app';
-import { Heart, LayoutGrid, MessageCircle, User } from 'lucide-react';
-// 비활성 탭은 선, 활성 탭은 채운 아이콘(shadcn 기본 아이콘 lucide)
+import { Heart, House, MessageCircle, User } from 'lucide-react';
+// 떠 있는 둥근 탭 막대. 지금 탭은 밝은 칸 위에 채운 아이콘, 나머지는 회색 선 아이콘
 const tabs = [
-  { page: 'today', label: '추천', Icon: LayoutGrid },
+  { page: 'today', label: '홈', Icon: House },
   { page: 'likes', label: '좋아요', Icon: Heart },
   { page: 'chat', label: '대화', Icon: MessageCircle },
   { page: 'me', label: '내 정보', Icon: User },
@@ -40,34 +40,29 @@ const useNewLikes = () => {
 const BottomNav = () => {
   const fresh = useNewLikes();
   return (
-    <nav className="fixed bottom-0 z-5 flex w-119.5 max-w-full border-t border-line bg-nav px-2 pt-2.75 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-[15px] max-[480px]:w-full">
-      {tabs.map((tab) => (
-        <NavLink
-          key={tab.page}
-          to={`/${tab.page}`}
-          className={({ isActive }) =>
-            `flex min-h-[42px] flex-1 flex-col items-center justify-center gap-[6px] text-[11px] ${isActive ? 'text-point' : 'text-fg-4'}`
-          }
-          aria-label={tab.label}
-        >
-          {({ isActive }) => (
-            <>
-              <span className="relative">
-                <tab.Icon
-                  className="size-5"
-                  strokeWidth={1.8}
-                  fill={isActive ? 'currentColor' : 'none'}
-                  aria-hidden="true"
-                />
-                {tab.page === 'likes' && fresh && (
-                  <i className="pixel-new-dot" role="img" aria-label="새 좋아요" />
-                )}
-              </span>
-              {tab.label}
-            </>
-          )}
-        </NavLink>
-      ))}
+    <nav className="bottom-nav" aria-label="주요 메뉴">
+      <div className="bottom-nav-bar">
+        {tabs.map((tab) => (
+          <NavLink key={tab.page} to={`/${tab.page}`} className="bottom-nav-tab">
+            {({ isActive }) => (
+              <>
+                <span className="relative">
+                  <tab.Icon
+                    className="size-5.5"
+                    strokeWidth={isActive ? 2 : 1.8}
+                    fill={isActive ? 'currentColor' : 'none'}
+                    aria-hidden="true"
+                  />
+                  {tab.page === 'likes' && fresh && (
+                    <i className="pixel-new-dot" role="img" aria-label="새 좋아요" />
+                  )}
+                </span>
+                {tab.label}
+              </>
+            )}
+          </NavLink>
+        ))}
+      </div>
     </nav>
   );
 };
