@@ -12,6 +12,7 @@ export default function ProfilePhotoFields({
   uploadPhoto,
   onUploadingChange,
   onError,
+  showHint = true,
 }: {
   photos: string[];
   uploading: boolean;
@@ -20,6 +21,8 @@ export default function ProfilePhotoFields({
   uploadPhoto: (file: File) => Promise<{ photo: string }>;
   onUploadingChange: (uploading: boolean) => void;
   onError: (message: string) => void;
+  /** 위에서 이미 안내했으면 false로 안내 문장을 숨긴다 */
+  showHint?: boolean;
 }) {
   const inputId = useId();
   const busy = uploading || saving;
@@ -47,9 +50,11 @@ export default function ProfilePhotoFields({
   const empty = Math.max(0, 6 - photos.length);
   return (
     <>
-      <p className="mb-4 text-xs text-fg-3">
-        얼굴이 잘 보이는 사진을 3장 이상 올려 주세요. 첫 번째 사진이 대표 사진이에요.
-      </p>
+      {showHint && (
+        <p className="mb-4 text-xs text-fg-3">
+          얼굴이 잘 보이는 사진을 3장 이상 올려 주세요. 첫 번째 사진이 대표 사진이에요.
+        </p>
+      )}
       {/* 6칸 사진 판: 채운 칸은 사진, 빈 칸은 눌러서 사진 고르기. 앞 3칸은 꼭 채워야 하는 칸 */}
       <div className="photo-grid">
         {photos.map((photo, index) => (
@@ -84,7 +89,9 @@ export default function ProfilePhotoFields({
           return (
             <label
               key={`empty-${slot}`}
-              className={`photo-slot empty${slot < 3 ? 'required' : ''}${busy ? 'busy' : ''}`}
+              className={['photo-slot empty', slot < 3 && 'required', busy && 'busy']
+                .filter(Boolean)
+                .join(' ')}
               htmlFor={first ? inputId : undefined}
               onClick={first ? undefined : () => document.getElementById(inputId)?.click()}
               aria-hidden={first ? undefined : true}
