@@ -1,3 +1,4 @@
+import { Loader2, Plus, X } from 'lucide-react';
 import { useId } from 'react';
 import { toast } from 'sonner';
 import { formErrorMessage, parseForm } from '@/validation/forms';
@@ -43,57 +44,77 @@ export default function ProfilePhotoFields({
     }
   };
 
+  const empty = Math.max(0, 6 - photos.length);
   return (
     <>
       <p className="mb-4 text-xs text-fg-3">
-        얼굴이 잘 보이는 사진을 최소 3장 등록해 주세요. 첫 번째 사진이 대표 사진이에요.
+        얼굴이 잘 보이는 사진을 3장 이상 올려 주세요. 첫 번째 사진이 대표 사진이에요.
       </p>
-      <div className="grid grid-cols-3 gap-2">
+      {/* 6칸 사진 판: 채운 칸은 사진, 빈 칸은 눌러서 사진 고르기. 앞 3칸은 꼭 채워야 하는 칸 */}
+      <div className="photo-grid">
         {photos.map((photo, index) => (
-          <div key={photo} className="min-w-0 space-y-2">
-            <img
-              className="aspect-3/4 w-full rounded-lg object-cover"
-              src={photo}
-              alt={index === 0 ? '대표 사진' : `등록 사진 ${index + 1}`}
-            />
+          <div key={photo} className="photo-slot filled">
+            <img src={photo} alt={index === 0 ? '대표 사진' : `등록 사진 ${index + 1}`} />
+            {index === 0 ? (
+              <span className="photo-badge">대표</span>
+            ) : (
+              <button
+                type="button"
+                className="photo-make-main"
+                disabled={busy}
+                onClick={() => onChange([photo, ...photos.filter((item) => item !== photo)])}
+              >
+                대표로
+              </button>
+            )}
             <button
               type="button"
-              className="w-full text-xs text-point"
-              disabled={busy || index === 0}
-              onClick={() => onChange([photo, ...photos.filter((item) => item !== photo)])}
-            >
-              {index === 0 ? '대표 사진' : '대표로 설정'}
-            </button>
-            <button
-              type="button"
-              className="w-full text-xs text-fg-3"
+              className="photo-remove"
               disabled={busy}
               onClick={() => onChange(photos.filter((item) => item !== photo))}
-              aria-label={`사진 ${index + 1} 삭제`}
+              aria-label={`사진 ${index + 1} 지우기`}
             >
-              삭제
+              <X className="size-3.5" aria-hidden="true" />
             </button>
           </div>
         ))}
+        {Array.from({ length: empty }, (_, k) => {
+          const slot = photos.length + k;
+          const first = k === 0;
+          return (
+            <label
+              key={`empty-${slot}`}
+              className={`photo-slot empty${slot < 3 ? 'required' : ''}${busy ? 'busy' : ''}`}
+              htmlFor={first ? inputId : undefined}
+              onClick={first ? undefined : () => document.getElementById(inputId)?.click()}
+              aria-hidden={first ? undefined : true}
+            >
+              {first && uploading ? (
+                <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Plus className="size-5" aria-hidden="true" />
+              )}
+              {first && <span>{uploading ? '올리는 중' : '사진 추가'}</span>}
+            </label>
+          );
+        })}
       </div>
-      <label className="formlabel" htmlFor={inputId}>
-        {uploading ? '사진 업로드 중…' : '사진 추가하기'}
-        <input
-          className="mt-2"
-          id={inputId}
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,image/webp"
-          disabled={busy || photos.length >= 6}
-          onChange={(event) => {
-            const files = Array.from(event.currentTarget.files ?? []);
-            event.currentTarget.value = '';
-            void upload(files);
-          }}
-        />
-      </label>
-      <p className="footnote text-left">
-        사진 전체가 승인된 뒤 프로필에 공개돼요. 사진을 변경하면 다시 검수를 받아요.
+      <input
+        className="sr-only"
+        id={inputId}
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp"
+        aria-label="사진 추가"
+        disabled={busy || photos.length >= 6}
+        onChange={(event) => {
+          const files = Array.from(event.currentTarget.files ?? []);
+          event.currentTarget.value = '';
+          void upload(files);
+        }}
+      />
+      <p className="footnote mt-3 text-left">
+        사진은 모두 검수를 마친 뒤 공개돼요. 바꾸면 다시 검수를 받아요.
       </p>
     </>
   );

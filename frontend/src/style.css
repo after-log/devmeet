@@ -536,10 +536,73 @@
     @apply bg-point;
   }
   .onboard-hero {
-    @apply my-3.75 text-[28px];
+    @apply my-3 text-2xl leading-snug;
   }
   .onboard-lead {
-    @apply mb-7 text-[13px] leading-[1.8] text-fg-3;
+    @apply mb-6 text-[13px] leading-[1.8] text-fg-3;
+  }
+  /* 프로필 만들기: 화면 아래에 붙어 있는 이전·다음 줄과 남은 항목 안내 */
+  .onboard-actions {
+    @apply sticky bottom-0 z-20 -mx-6 mt-6 border-t border-line bg-canvas/95 px-6 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] backdrop-blur-md max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
+  }
+  .onboard-missing {
+    @apply m-0 mb-2.5 truncate text-xs text-fg-4 empty:hidden [&_b]:font-semibold [&_b]:text-fg-2;
+  }
+  .onboard-actions .btn {
+    @apply mt-0 flex items-center justify-center gap-1.5;
+  }
+  .onboard-back {
+    @apply w-13 shrink-0 px-0;
+  }
+  .onboard-actions .btn[aria-disabled='true'] {
+    @apply opacity-60;
+  }
+  /* 프로필 사진 6칸 판 */
+  .photo-grid {
+    @apply grid grid-cols-3 gap-2;
+  }
+  .photo-slot {
+    @apply relative aspect-3/4 overflow-hidden rounded-lg;
+  }
+  .photo-slot img {
+    @apply h-full w-full object-cover;
+  }
+  .photo-slot.empty {
+    @apply flex cursor-pointer flex-col items-center justify-center gap-1.5 border border-dashed border-line-strong bg-canvas text-[11px] text-fg-4 transition-colors hover:border-hover-line hover:text-fg-2;
+  }
+  .photo-slot.empty svg {
+    @apply shrink-0;
+  }
+  .photo-slot.empty.required {
+    @apply border-fg-4 text-fg-3;
+  }
+  .photo-slot.empty.busy {
+    @apply pointer-events-none opacity-60;
+  }
+  .photo-slot:has(+ input:focus-visible),
+  .photo-grid:has(~ input:focus-visible) .photo-slot.empty:first-of-type {
+    @apply outline-2 outline-offset-2 outline-point;
+  }
+  .photo-badge {
+    @apply absolute bottom-1.5 left-1.5 rounded-full bg-point px-2 py-0.5 text-[11px] font-semibold text-on-accent;
+  }
+  .photo-make-main {
+    @apply absolute bottom-1.5 left-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm hover:bg-black/80;
+  }
+  .photo-remove {
+    @apply absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-black/60 text-white backdrop-blur-sm hover:bg-black/80;
+  }
+  .tag-input {
+    @apply mt-2 flex min-h-12 flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 py-2 focus-within:border-point;
+  }
+  .tag-input input {
+    @apply h-8 min-w-24 flex-1 border-0 bg-transparent p-0 px-1 text-sm text-fg outline-none placeholder:text-fg-4;
+  }
+  .tag-chip {
+    @apply inline-flex h-8 items-center gap-1 rounded-full bg-lift pr-1.5 pl-3 text-[13px] text-fg;
+  }
+  .tag-chip button {
+    @apply grid size-5 place-items-center rounded-full text-fg-4 hover:bg-line hover:text-fg;
   }
   .secure {
     @apply text-xs leading-[1.9] text-fg-3;

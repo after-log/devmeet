@@ -1,9 +1,9 @@
 import { Controller } from 'react-hook-form';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
-import { createOnboardingSchema } from '@/validation/profile';
+import { createOnboardingSchema, onboardingStepSchemas } from '@/validation/profile';
 import { FormErrors } from '@/components/ui/form-errors';
-import { ArrowRight, Check, ChevronRight, Keyboard, Sparkles } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Keyboard, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import ProfilePhotoFields from '@/components/ProfilePhotoFields';
@@ -25,11 +25,12 @@ import {
 } from '@/data/options';
 import { ChoiceGroup } from '@/components/ui/choice-group';
 import { Select } from '@/components/ui/select';
+import { TagInput } from '@/components/ui/tag-input';
 import type { Draft, Profile, Role } from '@/types';
 
 const screens: [string, ReactNode, string][] = [
   [
-    'ROLE',
+    '찾는 인연',
     <>
       어떤 인연을
       <br />
@@ -38,7 +39,7 @@ const screens: [string, ReactNode, string][] = [
     '나에게 맞는 소개를 위해 먼저 알려주세요.',
   ],
   [
-    'ABOUT YOU',
+    '기본 정보',
     <>
       당신의 일상을
       <br />
@@ -47,7 +48,7 @@ const screens: [string, ReactNode, string][] = [
     '프로필에 표시할 기본 정보예요.',
   ],
   [
-    'OUR PACE',
+    '만남 리듬',
     <>
       좋은 관계의 리듬은
       <br />
@@ -56,7 +57,7 @@ const screens: [string, ReactNode, string][] = [
     '만남과 연락의 속도, 생활 습관을 알려주세요.',
   ],
   [
-    'FIRST IMPRESSION',
+    '사진 · 소개',
     <>
       조금 더,
       <br />
@@ -65,6 +66,26 @@ const screens: [string, ReactNode, string][] = [
     '사진과 소개글은 추천받은 사람에게 공개돼요.',
   ],
 ];
+
+/** 아직 채우지 않은 항목을 버튼 위에 알려 줄 때 쓰는 이름 */
+const FIELD_LABELS: Record<string, string> = {
+  role: '찾는 인연',
+  name: '이름',
+  age: '나이',
+  height: '키',
+  gender: '성별',
+  city: '시·도',
+  district: '구·시',
+  job: '하는 일',
+  education: '학력',
+  meeting: '만남 빈도',
+  contact: '연락 빈도',
+  smoking: '흡연',
+  drinking: '음주',
+  religion: '종교',
+  photos: '사진 3장',
+  intro: '자기소개',
+};
 
 const RoleOption = ({
   role,
@@ -116,9 +137,15 @@ const OnboardingPage = () => {
   const form = useSchemaForm(createOnboardingSchema(step), {
     values: { ...draft, photos, tagsText: draft.tagsText ?? draft.tags?.join(', ') ?? '' },
   });
+  // 오류 문구는 '다음'을 한 번 눌러 본 뒤부터 보여 준다(들어오자마자 빨간 글씨가 뜨지 않게)
+  const [attempted, setAttempted] = useState(false);
+  const advanceTimer = useRef<number>(undefined);
   useEffect(() => {
-    void form.trigger();
-  }, [step, form.trigger]);
+    setAttempted(false);
+    form.clearErrors();
+    return () => window.clearTimeout(advanceTimer.current);
+  }, [step, form.clearErrors]);
+  const values = form.watch();
   const updatePhotos = (photos: string[]) => setDraft({ photos, photo: photos[0] ?? '' });
   const [built, setBuilt] = useState<Profile | null>(null);
   const welcomeKey = user ? `devmeet.welcomed.${user.id}` : '';
@@ -175,8 +202,12 @@ const OnboardingPage = () => {
         max={key === 'age' ? 80 : key === 'height' ? 250 : undefined}
         maxLength={key === 'name' ? 30 : 60}
         placeholder={placeholder}
+        enterKeyHint="next"
         {...form.register(key, {
-          valueAsNumber: numeric,
+          // 비운 숫자 칸은 NaN 대신 '없음'으로 둔다(영어 오류 문구가 뜨지 않게)
+          setValueAs: numeric
+            ? (v: string | number) => (v === '' || v == null ? undefined : Number(v))
+            : undefined,
           onChange: (event) =>
             setDraft({
               [key]: numeric
@@ -189,49 +220,41 @@ const OnboardingPage = () => {
       />
     </label>
   );
-  const select = (key: keyof Draft, label: string, options: string[]) => (
+  const select = (key: keyof Draft, label: string, options: readonly string[]) => (
     <Controller
       key={key}
       name={key}
       control={form.control}
-      render={({ field }) =>
-        options.length === 2 ? (
-          <ChoiceGroup
-            id={key}
-            label={label}
-            options={options}
-            value={String(field.value ?? '')}
-            onValueChange={(value) => {
-              field.onChange(value);
-              set(key)(value);
-            }}
-          />
-        ) : (
-          <div>
-            <label className="formlabel" htmlFor={key}>
-              {label}
-            </label>
-            <Select
-              className="mt-2"
-              id={key}
-              value={String(field.value ?? '')}
-              onValueChange={(value) => {
-                field.onChange(value);
-                set(key)(value);
-              }}
-              options={options}
-            />
-          </div>
-        )
-      }
+      render={({ field }) => (
+        <ChoiceGroup
+          id={key}
+          label={label}
+          options={options}
+          chips={options.length > 2}
+          value={String(field.value ?? '')}
+          onValueChange={(value) => {
+            field.onChange(value);
+            set(key)(value);
+          }}
+        />
+      )}
     />
   );
 
-  const valid = form.formState.isValid;
+  const missing = [
+    ...new Set(
+      (onboardingStepSchemas[step]?.safeParse(values).error?.issues ?? []).map((issue) =>
+        String(issue.path[0] ?? ''),
+      ),
+    ),
+  ]
+    .map((key) => FIELD_LABELS[key])
+    .filter(Boolean);
 
   const next = async () => {
     setError('');
-    if (!(await form.trigger())) return;
+    setAttempted(true);
+    if (!(await form.trigger(undefined, { shouldFocus: true }))) return;
     if (step < 3) return setStep(step + 1);
     if (uploading || saving) return;
     setSaving(true);
@@ -271,7 +294,7 @@ const OnboardingPage = () => {
         ))}
       </div>
       <p className="eyebrow">
-        {String(step + 1).padStart(2, '0')} / 04 · {screens[step][0]}
+        {step + 1} / {screens.length} · {screens[step][0]}
       </p>
       <h2 className="onboard-hero">{screens[step][1]}</h2>
       <p className="onboard-lead">{screens[step][2]}</p>
@@ -286,6 +309,7 @@ const OnboardingPage = () => {
             pick={(role) => {
               form.setValue('role', role, { shouldValidate: true });
               setDraft({ role });
+              advanceTimer.current = window.setTimeout(() => setStep(1), 220);
             }}
           />
           <RoleOption
@@ -296,6 +320,7 @@ const OnboardingPage = () => {
             pick={(role) => {
               form.setValue('role', role, { shouldValidate: true });
               setDraft({ role, preference: '개발자' });
+              advanceTimer.current = window.setTimeout(() => setStep(1), 220);
             }}
           />
           <p className="footnote">
@@ -391,7 +416,12 @@ const OnboardingPage = () => {
             />
           </div>
           <label className="formlabel" htmlFor="intro">
-            자기소개
+            <span className="flex justify-between">
+              자기소개
+              <span className="font-mono text-[11px] text-fg-4" aria-live="polite">
+                {(draft.intro ?? '').length} / 1000
+              </span>
+            </span>
             <textarea
               id="intro"
               className="mt-2 min-h-28 w-full rounded-md border border-line-strong bg-surface p-3 text-sm text-fg"
@@ -402,18 +432,26 @@ const OnboardingPage = () => {
               })}
             />
           </label>
-          <label className="formlabel" htmlFor="tags">
-            나를 표현하는 태그 · 쉼표로 최대 5개
-            <input
-              className="mt-2"
-              id="tags"
-              maxLength={120}
-              placeholder="산책, 커피, 독서"
-              {...form.register('tagsText', {
-                onChange: (event) => setDraft({ tagsText: event.target.value }),
-              })}
+          <div>
+            <label className="formlabel" htmlFor="tags">
+              나를 표현하는 태그 · 최대 5개
+            </label>
+            <Controller
+              name="tagsText"
+              control={form.control}
+              render={({ field }) => (
+                <TagInput
+                  id="tags"
+                  value={String(field.value ?? '')}
+                  placeholder="산책, 커피처럼 쓰고 Enter"
+                  onChange={(tagsText) => {
+                    field.onChange(tagsText);
+                    setDraft({ tagsText });
+                  }}
+                />
+              )}
             />
-          </label>
+          </div>
           <p className="footnote">
             등록한 사진은 검수를 거쳐 추천에 표시돼요. 검수 결과는 내 정보에서 확인할 수 있어요.
           </p>
@@ -423,24 +461,47 @@ const OnboardingPage = () => {
       <p className="error" role="alert">
         {error}
       </p>
-      <FormErrors errors={form.formState.errors} />
-      <button
-        className="btn full"
-        disabled={uploading || saving || (!valid && step < 3)}
-        onClick={next}
-      >
-        {saving ? (
-          '저장 중…'
-        ) : step === 3 ? (
-          <>
-            사진 검수 요청하고 가입 완료 <ArrowRight className="ico" aria-hidden="true" />
-          </>
-        ) : (
-          <>
-            다음 <ArrowRight className="ico" aria-hidden="true" />
-          </>
-        )}
-      </button>
+      {attempted && <FormErrors errors={form.formState.errors} />}
+      <div className="onboard-actions">
+        <p className="onboard-missing" aria-live="polite">
+          {missing.length > 0 && (
+            <>
+              남은 항목 <b>{missing.length}</b> · {missing.join(', ')}
+            </>
+          )}
+        </p>
+        <div className="flex gap-2">
+          {step > 0 && (
+            <button
+              type="button"
+              className="btn secondary onboard-back"
+              aria-label="이전 단계"
+              onClick={() => setStep(step - 1)}
+            >
+              <ArrowLeft className="ico" aria-hidden="true" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn full"
+            disabled={uploading || saving}
+            aria-disabled={missing.length > 0}
+            onClick={next}
+          >
+            {saving ? (
+              '저장 중…'
+            ) : step === 3 ? (
+              <>
+                가입 완료 <ArrowRight className="ico" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                다음 <ArrowRight className="ico" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
+      </div>
     </>
   );
 };
