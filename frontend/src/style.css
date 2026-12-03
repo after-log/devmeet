@@ -288,13 +288,45 @@
   .cover-stage {
     @apply -mx-6 overflow-hidden px-6 perspective-[1000px] max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
   }
+  .cover-frame {
+    @apply relative;
+  }
+  /* PC: 카드 왼쪽·오른쪽 절반에 마우스를 올리면 커서가 ‹ › 동그라미로 바뀌고, 누르면 넘어간다.
+     아래쪽 이름 부분은 그대로 눌러 프로필을 연다. 터치 화면에서는 숨긴다 */
+  .cover-arrow {
+    @apply absolute top-0 bottom-[30%] z-20 grid w-1/2 place-items-center rounded-none border-0 bg-transparent p-0 text-white shadow-none [@media(hover:none)]:hidden;
+  }
+  .cover-arrow svg {
+    @apply opacity-0 drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)];
+  }
+  .cover-arrow:focus-visible {
+    @apply outline-2 -outline-offset-4 outline-point;
+  }
+  .cover-arrow:focus-visible svg {
+    @apply opacity-100;
+  }
+  .cover-prev {
+    @apply left-0;
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ffffff'/%3E%3Cpath d='M23 13l-7 7 7 7' fill='none' stroke='%231e1f22' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        20 20,
+      w-resize;
+  }
+  .cover-next {
+    @apply right-0;
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%2335ed7e'/%3E%3Cpath d='M17 13l7 7-7 7' fill='none' stroke='%230b0b0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        20 20,
+      e-resize;
+  }
   .cover-track {
     @apply relative aspect-4/5 touch-pan-y outline-none select-none transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
   }
   .cover-card {
     @apply absolute inset-0 transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
   }
-  .cover-track.dragging .cover-card {
+  .cover-track.dragging .cover-card,
+  .cover-card.jump {
     @apply transition-none;
   }
   .cover-card[aria-hidden='true'] {
