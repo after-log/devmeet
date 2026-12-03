@@ -258,7 +258,11 @@
     @apply -mx-6 overflow-hidden px-6 perspective-[1000px] max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
   }
   .cover-frame {
-    @apply relative;
+    @apply relative touch-pan-y select-none;
+  }
+  .cover-frame.dragging,
+  .cover-frame.dragging .cover-arrow {
+    @apply cursor-grabbing;
   }
   /* PC: 카드 왼쪽·오른쪽 절반에 마우스를 올리면 커서가 ‹ › 동그라미로 바뀌고, 누르면 넘어간다.
      아래쪽 이름 부분은 그대로 눌러 프로필을 연다. 터치 화면에서는 숨긴다 */
@@ -296,7 +300,7 @@
   .cover-card {
     @apply absolute inset-0 transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
   }
-  .cover-track.dragging .cover-card,
+  .cover-frame.dragging .cover-card,
   .cover-card.jump {
     @apply transition-none;
   }
