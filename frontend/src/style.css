@@ -274,18 +274,20 @@
   .cover-arrow:focus-visible svg {
     @apply opacity-100;
   }
+  /* 커서: 지름 28px 흰 원 + 높이 10px 쉐브론. 쉐브론은 꺾인 끝 쪽이 무거워 보여
+     ‹ 는 오른쪽, › 는 왼쪽으로 0.5px 옮겨 눈으로 보기에 원 가운데에 오게 맞췄다 */
   .cover-prev {
     @apply left-0;
     cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ffffff'/%3E%3Cpath d='M23 13l-7 7 7 7' fill='none' stroke='%231e1f22' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-        20 20,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23000000' fill-opacity='.18'/%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffffff'/%3E%3Cpath d='M19 11 14 16l5 5' fill='none' stroke='%231e1f22' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        16 16,
       w-resize;
   }
   .cover-next {
     @apply right-0;
     cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%2335ed7e'/%3E%3Cpath d='M17 13l7 7-7 7' fill='none' stroke='%230b0b0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-        20 20,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23000000' fill-opacity='.18'/%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffffff'/%3E%3Cpath d='M13 11l5 5-5 5' fill='none' stroke='%231e1f22' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        16 16,
       e-resize;
   }
   .cover-track {
