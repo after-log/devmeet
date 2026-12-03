@@ -47,7 +47,7 @@ export const RhythmBox = ({
     </p>
     <dl>
       {rows.map(([k, v]) => (
-        <div className={`rhythm-row${stepIn ? 'pixel-stepin' : ''}`} key={k}>
+        <div className={stepIn ? 'rhythm-row pixel-stepin' : 'rhythm-row'} key={k}>
           <dt>{k}</dt>
           <dd>{v}</dd>
         </div>

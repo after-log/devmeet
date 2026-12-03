@@ -152,3 +152,40 @@ export function createOnboardingSchema(step: number) {
         context.addIssue({ code: 'custom', message: issue.message, path: issue.path });
   });
 }
+
+const onboardingAllFields = z.object({
+  ...onboardingStepSchemas[0].shape,
+  ...onboardingStepSchemas[1].shape,
+  ...onboardingStepSchemas[2].shape,
+  ...onboardingStepSchemas[3].shape,
+});
+export type OnboardingField =
+  | 'role'
+  | 'name'
+  | 'age'
+  | 'gender'
+  | 'height'
+  | 'job'
+  | 'education'
+  | 'city'
+  | 'district'
+  | 'meeting'
+  | 'contact'
+  | 'smoking'
+  | 'drinking'
+  | 'religion'
+  | 'photos'
+  | 'intro';
+
+/** 한 화면에 질문 하나: 그 화면에 있는 항목만 검사한다 */
+export function createOnboardingFieldsSchema(fields: readonly OnboardingField[]) {
+  const picked = onboardingAllFields.pick(
+    Object.fromEntries(fields.map((field) => [field, true])) as never,
+  ) as z.ZodType;
+  return onboardingDraftFields.superRefine((draft, context) => {
+    const result = picked.safeParse(draft);
+    if (!result.success)
+      for (const issue of result.error.issues)
+        context.addIssue({ code: 'custom', message: issue.message, path: issue.path });
+  });
+}

@@ -536,10 +536,151 @@
     @apply bg-point;
   }
   .onboard-hero {
-    @apply my-3.75 text-[28px];
+    @apply my-3 text-2xl leading-snug;
   }
   .onboard-lead {
-    @apply mb-7 text-[13px] leading-[1.8] text-fg-3;
+    @apply mb-6 text-[13px] leading-[1.8] text-fg-3;
+  }
+  /* 프로필 만들기: 한 화면에 질문 하나 */
+  .onboard {
+    @apply flex min-h-[calc(100dvh-108px)] flex-col max-[480px]:min-h-[calc(100dvh-100px)];
+  }
+  .onboard-progress {
+    @apply mt-1 mb-8 h-1 overflow-hidden rounded-full bg-line;
+  }
+  .onboard-progress i {
+    @apply block h-full rounded-full bg-point transition-[width] duration-300 ease-out motion-reduce:transition-none;
+  }
+  .onboard-step {
+    @apply flex-1 motion-safe:animate-[onboard-in_.28s_ease-out];
+  }
+  .onboard .eyebrow {
+    @apply mb-2;
+  }
+  .onboard .onboard-hero {
+    @apply mt-0 mb-2 text-[26px] leading-snug;
+  }
+  .onboard .onboard-lead {
+    @apply mb-0;
+  }
+  .onboard-body {
+    @apply mt-7;
+  }
+  .big-choice {
+    @apply flex min-h-16 w-full items-center gap-3.5 rounded-xl border border-line-strong bg-surface px-4.5 py-4 text-left transition-colors hover:border-hover-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-point;
+  }
+  .big-choice strong {
+    @apply block text-[15px] font-semibold text-fg;
+  }
+  .big-choice small {
+    @apply mt-1 block text-xs text-fg-3;
+  }
+  .big-choice-icon {
+    @apply grid size-10 shrink-0 place-items-center rounded-lg bg-lift text-fg-2;
+  }
+  .big-choice-check {
+    @apply grid size-6 shrink-0 place-items-center rounded-full border border-line-strong text-on-accent;
+  }
+  .big-choice[aria-pressed='true'] {
+    @apply border-point bg-selected;
+  }
+  .big-choice[aria-pressed='true'] .big-choice-icon {
+    @apply bg-point/15 text-point;
+  }
+  .big-choice[aria-pressed='true'] .big-choice-check {
+    @apply border-point bg-point;
+  }
+  .big-field {
+    @apply mt-5 block first:mt-0;
+  }
+  .grid > .big-field {
+    @apply mt-0;
+  }
+  .big-field > span,
+  .big-field > label {
+    @apply mb-2 block text-[13px] text-fg-3;
+  }
+  .big-field input,
+  .big-field textarea {
+    @apply w-full rounded-xl border border-line-strong bg-surface px-4 text-lg text-fg placeholder:text-fg-4 focus:border-point focus:outline-none;
+  }
+  .big-field input {
+    @apply h-14;
+  }
+  .big-field textarea {
+    @apply py-3.5 text-[15px] leading-relaxed;
+  }
+  .big-field .tag-input {
+    @apply mt-0 rounded-xl;
+  }
+  .big-field .tag-input input {
+    @apply h-8 rounded-none border-0 px-1 text-sm;
+  }
+  .chip-label {
+    @apply mb-2.5 text-[13px] text-fg-3;
+  }
+  .pick-grid {
+    @apply grid grid-cols-4 gap-2 max-[360px]:grid-cols-3;
+  }
+  .pick-chip {
+    @apply h-11 truncate rounded-lg border border-line-strong bg-surface px-1 text-[13px] text-fg-2 transition-colors hover:border-hover-line focus-visible:outline-2 focus-visible:outline-point aria-pressed:border-point aria-pressed:bg-selected aria-pressed:font-semibold aria-pressed:text-mine-fg;
+  }
+  /* 프로필 만들기: 화면 아래에 붙어 있는 다음 버튼 */
+  .onboard-actions {
+    @apply sticky bottom-0 z-20 -mx-6 mt-6 border-t border-line bg-canvas/95 px-6 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] backdrop-blur-md max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
+  }
+  .onboard-actions .btn {
+    @apply mt-0 flex items-center justify-center gap-1.5;
+  }
+  .onboard-actions .btn[aria-disabled='true'] {
+    @apply opacity-60;
+  }
+  /* 프로필 사진 6칸 판 */
+  .photo-grid {
+    @apply grid grid-cols-3 gap-2;
+  }
+  .photo-slot {
+    @apply relative aspect-3/4 overflow-hidden rounded-lg;
+  }
+  .photo-slot img {
+    @apply h-full w-full object-cover;
+  }
+  .photo-slot.empty {
+    @apply flex cursor-pointer flex-col items-center justify-center gap-1.5 border border-dashed border-line-strong bg-canvas text-[11px] text-fg-4 transition-colors hover:border-hover-line hover:text-fg-2;
+  }
+  .photo-slot.empty svg {
+    @apply shrink-0;
+  }
+  .photo-slot.empty.required {
+    @apply border-fg-4 text-fg-3;
+  }
+  .photo-slot.empty.busy {
+    @apply pointer-events-none opacity-60;
+  }
+  .photo-slot:has(+ input:focus-visible),
+  .photo-grid:has(~ input:focus-visible) .photo-slot.empty:first-of-type {
+    @apply outline-2 outline-offset-2 outline-point;
+  }
+  .photo-badge {
+    @apply absolute bottom-1.5 left-1.5 rounded-full bg-point px-2 py-0.5 text-[11px] font-semibold text-on-accent;
+  }
+  .photo-make-main {
+    @apply absolute bottom-1.5 left-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm hover:bg-black/80;
+  }
+  .photo-remove {
+    @apply absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-black/60 text-white backdrop-blur-sm hover:bg-black/80;
+  }
+  .tag-input {
+    @apply mt-2 flex min-h-12 flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 py-2 focus-within:border-point;
+  }
+  .tag-input input {
+    @apply h-8 min-w-24 flex-1 border-0 bg-transparent p-0 px-1 text-sm text-fg outline-none placeholder:text-fg-4;
+  }
+  .tag-chip {
+    @apply inline-flex h-8 items-center gap-1 rounded-full bg-lift pr-1.5 pl-3 text-[13px] text-fg;
+  }
+  .tag-chip button {
+    @apply grid size-5 place-items-center rounded-full text-fg-4 hover:bg-line hover:text-fg;
   }
   .secure {
     @apply text-xs leading-[1.9] text-fg-3;
@@ -872,5 +1013,16 @@
   }
   .type-caret {
     @apply pointer-events-none fixed z-40 block bg-point;
+  }
+}
+
+@keyframes onboard-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
