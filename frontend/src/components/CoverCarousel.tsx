@@ -136,10 +136,10 @@ const CoverCarousel = <T,>({
                 className={jump ? 'cover-card jump' : 'cover-card'}
                 aria-hidden={!active}
                 style={{
-                  transform: `translateX(${a * 74}%) translateZ(${-Math.min(far, 1.6) * 180}px) rotateY(${-a * 40}deg)`,
+                  transform: `translateX(${a * 68}%) translateZ(${-Math.min(far, 1.6) * 160}px) rotateY(${-a * 45}deg)`,
                   zIndex: 10 - Math.round(far * 2),
                   opacity: far > 1.5 ? 0 : 1,
-                  filter: `brightness(${1 - Math.min(far, 1) * 0.45})`,
+                  filter: `brightness(${1 - Math.min(far, 1) * 0.4})`,
                 }}
                 onClick={active ? undefined : () => go(i)}
               >
