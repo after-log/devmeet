@@ -29,14 +29,8 @@ const ChatList = ({
   return (
     <>
       <div className="topline">
-        <h2>
-          대화<span className="syntax">.</span>
-        </h2>
-        <span className="count text-point">
-          {String(rooms.length).padStart(2, '0')} <span>connections</span>
-        </span>
+        <h2>대화</h2>
       </div>
-      <p className="intro">마음이 통한 사람과, 한 줄씩 가까워져요.</p>
       {newMatches.length > 0 && (
         <section className="chat-matches" aria-labelledby="new-matches-title">
           <div className="flex items-center justify-between gap-2">

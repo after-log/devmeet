@@ -238,6 +238,80 @@
   .topline {
     @apply mb-5.5 flex items-center justify-between max-[480px]:mb-3.75;
   }
+  .topline h2 {
+    @apply m-0 text-[26px] leading-tight font-bold max-[480px]:text-2xl;
+  }
+  .icon-btn {
+    @apply grid size-10 shrink-0 place-items-center rounded-full text-fg-3 hover:bg-lift hover:text-fg focus-visible:outline-2 focus-visible:outline-point;
+  }
+  /* 오늘의 추천 카드: 사진 전체 + 아래쪽 그림자 위 이름 */
+  .profile-card {
+    @apply relative isolate aspect-4/5 overflow-hidden rounded-[28px] border border-line bg-surface;
+  }
+  .profile-card-open {
+    @apply absolute inset-0 block h-full w-full p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-point;
+  }
+  .profile-card-open::after {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/85 via-black/40 to-transparent content-[''];
+  }
+  .profile-card-initial {
+    @apply grid h-full w-full place-items-center font-display text-7xl text-fg-4;
+  }
+  .profile-card-info {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-6 pt-10 pb-6 max-[360px]:px-4.5;
+  }
+  .profile-card-info > * {
+    @apply pointer-events-auto;
+  }
+  .profile-card-info > .min-w-0 {
+    @apply pointer-events-none;
+  }
+  .profile-card-name {
+    @apply m-0 flex items-center gap-2.5 text-[30px] leading-none font-bold text-white max-[360px]:text-[26px];
+  }
+  .profile-card-name > span:not(.github-badge) {
+    @apply text-xl font-semibold text-white/70;
+  }
+  .profile-card-meta {
+    @apply mt-3 mb-0 truncate text-[15px] text-white/75;
+  }
+  .github-badge {
+    @apply grid size-7 shrink-0 place-items-center rounded-full bg-point text-[#0b0b0b];
+  }
+  .github-badge svg {
+    @apply size-4.5 fill-current;
+  }
+  .like-fab {
+    @apply grid size-13 place-items-center rounded-full bg-point text-on-accent shadow-[0_6px_20px_rgb(0_0_0/0.35)] transition-transform active:scale-95 disabled:bg-white/20 disabled:text-white/80 [&_.ico]:size-5.5;
+  }
+  .card-dots {
+    @apply mt-4 flex justify-center;
+  }
+  .card-dots button {
+    @apply grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-point;
+  }
+  .card-dots span {
+    @apply block size-2.5 rounded-full bg-line-strong transition-colors;
+  }
+  .card-dots button:hover span {
+    @apply bg-fg-4;
+  }
+  .card-dots button[aria-current='true'] span {
+    @apply bg-fg;
+  }
+  /* 떠 있는 둥근 하단 탭 */
+  .bottom-nav {
+    @apply pointer-events-none fixed bottom-0 z-5 w-119.5 max-w-full px-3 pb-[max(12px,env(safe-area-inset-bottom))] max-[480px]:w-full;
+  }
+  .bottom-nav-bar {
+    @apply pointer-events-auto flex gap-1 rounded-full border border-line bg-nav p-1.5 shadow-[0_8px_24px_rgb(0_0_0/0.3)] backdrop-blur-[15px];
+  }
+  .bottom-nav-tab {
+    @apply flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-full text-[11px] text-fg-4 transition-colors hover:text-fg-2 focus-visible:outline-2 focus-visible:outline-point;
+  }
+  .bottom-nav-tab.active {
+    @apply bg-lift text-fg;
+  }
   .syntax,
   .keyword {
     @apply text-sub;
@@ -710,7 +784,7 @@
     @apply mx-auto mb-5 block h-20 w-22 [image-rendering:pixelated];
   }
   .pixel-new-dot {
-    @apply absolute -top-0.5 -right-1.25 block h-1.5 w-1.5 bg-sub motion-safe:animate-[pixel-blink_.24s_steps(1,end)_4];
+    @apply absolute -top-0.5 -right-1.25 block h-1.5 w-1.5 bg-point motion-safe:animate-[pixel-blink_.24s_steps(1,end)_4];
   }
   .pixel-countdown {
     @apply mx-auto mt-6 flex w-full flex-col items-center text-center;

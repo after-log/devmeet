@@ -17,11 +17,14 @@ const LikeButton = ({
   disabled = false,
   className = 'btn',
   label,
+  iconOnly = false,
 }: {
   person: Person;
   disabled?: boolean;
   className?: string;
   label?: string;
+  /** 추천 카드 위 동그란 버튼처럼 아이콘만 보여 줄 때. 글자는 화면 읽기용 이름으로 남긴다 */
+  iconOnly?: boolean;
 }) => {
   const { like } = useMemberActions();
   const navigate = useNavigate();
@@ -32,10 +35,11 @@ const LikeButton = ({
   const text = label ?? '좋아요';
 
   return (
-    <span className="like-wrap">
+    <span className={iconOnly ? 'like-wrap shrink-0' : 'like-wrap'}>
       <PixelHeartPop trigger={pop} />
       <button
-        className={`${className} w-full`}
+        className={iconOnly ? className : `${className} w-full`}
+        aria-label={iconOnly ? `${person.name}에게 ${sent ? '좋아요 보냈어요' : text}` : undefined}
         disabled={disabled || sent || pending || remaining <= 0}
         aria-busy={pending}
         onClick={async () => {
@@ -57,11 +61,11 @@ const LikeButton = ({
           <PixelLoader />
         ) : sent ? (
           <>
-            <Check className="ico" aria-hidden="true" /> 보냈어요
+            <Check className="ico" aria-hidden="true" /> {!iconOnly && '보냈어요'}
           </>
         ) : (
           <>
-            <Heart className="ico" fill="currentColor" aria-hidden="true" /> {text}
+            <Heart className="ico" fill="currentColor" aria-hidden="true" /> {!iconOnly && text}
           </>
         )}
       </button>

@@ -26,14 +26,8 @@ const Likes = ({ entries, profiles, matchedIds, onOpen, onDiscover }: LikesProps
   return (
     <>
       <div className="topline">
-        <h2>
-          호감<span className="syntax">.</span>
-        </h2>
-        <span className="count text-sub">
-          {String(entries.length).padStart(2, '0')} <span>likes</span>
-        </span>
+        <h2>호감</h2>
       </div>
-      <p className="intro">작은 관심이 모여, 새로운 인연이 시작돼요.</p>
       <FilterTabs<LikeDirection>
         label="호감 목록 구분"
         options={[
