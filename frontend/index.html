@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1e1f22" />
     <meta name="description" content="취향과 일상의 결이 맞는 사람을 만나는 찌릿" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -12,16 +13,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>찌릿</title>
-    <script>
-      try {
-        const t =
-          localStorage.getItem('devmeet.theme') ||
-          (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.dataset.theme = t;
-        document.querySelector('meta[name=theme-color]').content =
-          t === 'light' ? '#ffffff' : '#1e1f22';
-      } catch (e) {}
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"

@@ -89,7 +89,7 @@ FE는 기본적으로 `/api/*`를 호출하며 Vite가 `127.0.0.1:8080`으로 �
 | `src/lib/api.ts`                | 서버 HTTP API 클라이언트                           |
 | `src/data/`                     | 선택지(지역·학력·음주 등)와 가상 회원              |
 | `src/types/`                    | 프로필·회원·메시지 타입                            |
-| `src/style.css`                 | 다크·라이트 팔레트와 Galmuri/JetBrains Mono 디자인 |
+| `src/style.css`                 | 다크 팔레트와 Galmuri/JetBrains Mono 디자인 |
 | `data/value-questions.json`     | 가치관 문항 뱅크 80개 (현재 화면에서는 쓰지 않음)  |
 | `src/data/value-questions.json` | 노션 기준 5개 섹션의 단일 선택 문항 80개           |
 

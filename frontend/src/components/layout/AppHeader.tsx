@@ -1,11 +1,10 @@
 import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Ellipsis, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, Ellipsis } from 'lucide-react';
 import { findPerson, useApp } from '@/stores/app';
 import { Avatar } from '@/components/PersonCard';
 import { isEditableProfileField, profileEditFields } from '@/pages/profile-edit/fields';
-import type { Theme } from '../../lib/theme';
 
-const AppHeader = ({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) => {
+const AppHeader = () => {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
   const { user, step, setStep, openSheet } = useApp();
@@ -97,13 +96,6 @@ const AppHeader = ({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () =
           </Link>
         </>
       )}
-      <button
-        className="icon grid shrink-0 place-items-center"
-        aria-label={theme === 'light' ? '다크 모드로 전환' : '라이트 모드로 전환'}
-        onClick={onToggleTheme}
-      >
-        {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-      </button>
     </header>
   );
 };

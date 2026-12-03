@@ -105,34 +105,6 @@
     color-scheme: dark;
     scrollbar-gutter: stable;
   }
-  :root[data-theme='light'] {
-    color-scheme: light;
-    --color-canvas: #ffffff;
-    --color-surface: #f7f8fa;
-    --color-lift: #ebecf0;
-    --color-border: #dfe1e5;
-    /* 흰 배경에서도 읽히도록 진한 초록 */
-    --color-point: #178a05;
-    --color-sub: #1e1f22;
-    --color-danger: #d23f34;
-    --color-page: #f2f3f5;
-    --color-nav: #fffffff0;
-    --color-line: #e6e7ea;
-    --color-line-strong: #c9ccd6;
-    --color-hover-line: #a8acb8;
-    --color-fg: #1e1f22;
-    --color-fg-2: #3a3d44;
-    --color-fg-3: #5f636e;
-    --color-fg-4: #868a95;
-    --color-on-accent: #ffffff;
-    --color-selected: #ecfbe8;
-    --color-mine: #d9f7d0;
-    --color-mine-fg: #145c08;
-    --color-tag-sub: #c9ccd6;
-    --color-tag-point: #a6eb94;
-    --color-tag-blue: #a6eb94;
-    --color-backdrop: #1e1f2266;
-  }
   body {
     @apply m-0 bg-page font-sans text-[14px] leading-[1.6] text-fg;
   }
@@ -231,9 +203,6 @@
   }
   .logo span {
     @apply ml-0.5 block size-2 bg-point shadow-[4px_-4px_0_-1px_var(--color-point)];
-  }
-  .icon {
-    @apply ml-auto h-10 w-10 rounded-md text-[19px] text-fg-3 hover:bg-lift;
   }
   .topline {
     @apply mb-5.5 flex items-center justify-between max-[480px]:mb-3.75;
