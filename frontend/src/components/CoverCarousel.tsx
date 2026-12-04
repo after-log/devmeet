@@ -94,34 +94,39 @@ const CoverCarousel = <T,>({
 
   return (
     <div className="cover-stage">
-      <div className="cover-frame">
+      {/* 끌기는 카드와 PC 좌우 누름 칸을 함께 감싼 틀에서 받는다.
+          그래야 PC에서 누름 칸 위를 마우스로 끌어도 카드가 손을 따라 입체로 돈다 */}
+      <div
+        className={dragging ? 'cover-frame dragging' : 'cover-frame'}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        // 사진을 끌면 브라우저가 그림 끌기를 시작해 넘기기가 끊기므로 막는다
+        onDragStart={(e) => e.preventDefault()}
+        // 끌고 난 뒤 손을 떼는 순간의 누름은 카드 열기·좌우 넘기기로 이어지지 않게 막는다
+        onClickCapture={(e) => {
+          if (!moved.current) return;
+          e.preventDefault();
+          e.stopPropagation();
+          moved.current = false;
+        }}
+      >
         <div
-          className={dragging ? 'cover-track dragging' : 'cover-track'}
+          className="cover-track"
           role="region"
           aria-roledescription="carousel"
           aria-label={label}
           tabIndex={count > 1 ? 0 : undefined}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
           onKeyDown={onKeyDown}
-          // 사진을 끌면 브라우저가 그림 끌기를 시작해 넘기기가 끊기므로 막는다
-          onDragStart={(e) => e.preventDefault()}
-          // 끌고 난 뒤 손을 떼는 순간의 누름은 카드 열기로 이어지지 않게 막는다
-          onClickCapture={(e) => {
-            if (!moved.current) return;
-            e.preventDefault();
-            e.stopPropagation();
-            moved.current = false;
-          }}
         >
           {items.map((item, i) => {
             const key = getKey(item);
             const off = offsetOf(i);
             const last = lastOffsets.current.get(key);
             const jump = last !== undefined && Math.abs(off - last) > 1;
-            const p = off + dx / (width.current * 0.9);
+            // 카드 너비의 60%만 끌어도 옆 카드가 가운데까지 돌아 들어온다
+            const p = off + dx / (width.current * 0.6);
             const a = Math.max(-1.6, Math.min(1.6, p));
             const far = Math.abs(p);
             const active = i === index;
@@ -131,10 +136,10 @@ const CoverCarousel = <T,>({
                 className={jump ? 'cover-card jump' : 'cover-card'}
                 aria-hidden={!active}
                 style={{
-                  transform: `translateX(${a * 74}%) translateZ(${-Math.min(far, 1.6) * 180}px) rotateY(${-a * 40}deg)`,
+                  transform: `translateX(${a * 68}%) translateZ(${-Math.min(far, 1.6) * 160}px) rotateY(${-a * 45}deg)`,
                   zIndex: 10 - Math.round(far * 2),
                   opacity: far > 1.5 ? 0 : 1,
-                  filter: `brightness(${1 - Math.min(far, 1) * 0.45})`,
+                  filter: `brightness(${1 - Math.min(far, 1) * 0.4})`,
                 }}
                 onClick={active ? undefined : () => go(i)}
               >
