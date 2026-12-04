@@ -40,7 +40,6 @@ const AppHeader = () => {
       title: user?.profile ? '프로필 편집' : '프로필 만들기',
       parent: user?.profile ? '/me' : '/',
     };
-  else if (pathname === '/auth/verify') detail = { title: '이메일 확인', parent: '/auth/login' };
   else if (matchPath('/auth/:mode', pathname)) detail = { title: '로그인', parent: '/' };
 
   const goBack = () => {

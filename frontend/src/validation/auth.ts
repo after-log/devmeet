@@ -18,11 +18,3 @@ export const adminLoginSchema = z.object({
   id: requiredText('관리자 아이디', 100),
   password: loginPasswordSchema,
 });
-export const recoveryEmailSchema = z.object({ email: emailSchema });
-export const verificationTokenSchema = z.object({ token: requiredText('인증 링크의 토큰', 500) });
-export const resetPasswordSchema = verificationTokenSchema.extend({ password: newPasswordSchema });
-export const recoveryFormSchema = z.discriminatedUnion('mode', [
-  recoveryEmailSchema.extend({ mode: z.literal('request') }),
-  resetPasswordSchema.extend({ mode: z.literal('reset') }),
-  verificationTokenSchema.extend({ mode: z.literal('verify') }),
-]);
