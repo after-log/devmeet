@@ -138,7 +138,7 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
     <div className="values-page">
       <div className="mb-5 flex items-start justify-between gap-3">
         <p className="m-0 text-xs leading-6 text-fg-3">
-          정답은 없어요. 지금의 나와 가장 가까운 답을 골라주세요.
+          정답은 없어요. 문장을 읽고 나와 얼마나 같은지 골라 주세요.
           <br />
           답변은 기본 비공개예요. 프로필에는 최대 10개까지 골라 공개할 수 있어요.
         </p>
@@ -187,6 +187,9 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
             onClick={() => changeSection(index)}
             onKeyDown={(event) => tabKey(event, index)}
           >
+            <b className="text-base leading-none font-normal" aria-hidden="true">
+              {item.icon}
+            </b>
             {item.label}
             <span>
               {item.questions.filter((q) => answers[q.id]?.choice != null).length}/
@@ -219,36 +222,63 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
             const answer = answers[question.id];
             return (
               <fieldset key={question.id} className="min-w-0 border-0 p-0" disabled={saving}>
-                <legend className="mb-3 w-full text-[13px] leading-6 text-fg">
-                  <span className="mr-2 font-mono text-[11px] text-fg-4">
-                    {String(index + 1).padStart(2, '0')}
+                <legend className="value-statement">
+                  <span className="value-statement-meta">
+                    <span className="font-mono">{String(index + 1).padStart(2, '0')}</span>
+                    {question.axis && <span className="value-axis">#{question.axis}</span>}
                   </span>
                   {question.text}
                 </legend>
-                <div className="space-y-2">
-                  {question.options.map((option) => {
-                    const selected = answer?.choice === option;
-                    return (
-                      <label
-                        key={option}
-                        className={`values-option ${selected ? 'is-selected' : ''}`}
-                      >
-                        <input
-                          type="radio"
-                          name={question.id}
-                          value={option}
-                          className="peer sr-only"
-                          checked={selected}
-                          onChange={() => update(question.id, { choice: option })}
-                        />
-                        <span className="flex-1">{option}</span>
-                        <span className="values-radio" aria-hidden="true">
-                          {selected && <Check size={12} strokeWidth={3} />}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
+                {question.axis ? (
+                  /* 진술문 문항: "전혀 아니에요 ↔ 정말 그래요" 네 칸 중 하나를 고른다 */
+                  <div className="value-scale">
+                    {question.options.map((option, level) => {
+                      const selected = answer?.choice === option;
+                      return (
+                        <label
+                          key={option}
+                          className={selected ? 'scale-step is-selected' : 'scale-step'}
+                        >
+                          <input
+                            type="radio"
+                            name={question.id}
+                            value={option}
+                            className="sr-only"
+                            checked={selected}
+                            onChange={() => update(question.id, { choice: option })}
+                          />
+                          <span className="scale-dot" data-level={level} aria-hidden="true" />
+                          <span>{option}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {question.options.map((option) => {
+                      const selected = answer?.choice === option;
+                      return (
+                        <label
+                          key={option}
+                          className={`values-option ${selected ? 'is-selected' : ''}`}
+                        >
+                          <input
+                            type="radio"
+                            name={question.id}
+                            value={option}
+                            className="peer sr-only"
+                            checked={selected}
+                            onChange={() => update(question.id, { choice: option })}
+                          />
+                          <span className="flex-1">{option}</span>
+                          <span className="values-radio" aria-hidden="true">
+                            {selected && <Check size={12} strokeWidth={3} />}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                )}
                 <div className="mt-3 flex justify-end">
                   <button
                     type="button"

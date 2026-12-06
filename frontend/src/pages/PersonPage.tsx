@@ -123,7 +123,10 @@ const PersonPage = () => {
                   <ul>
                     {group.items.map((item) => (
                       <li key={item.id}>
-                        <p className="value-q">{item.text}</p>
+                        <p className="value-q">
+                          {item.axis && <span className="value-axis">#{item.axis}</span>}
+                          {item.text}
+                        </p>
                         <p className={item.same ? 'value-a same' : 'value-a'}>
                           {item.choice}
                           {item.same && <span className="value-same">나와 같아요</span>}

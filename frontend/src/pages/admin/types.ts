@@ -34,6 +34,7 @@ export type Question = {
   sectionId: string;
   section: string;
   text: string;
+  axis?: string | null;
   purpose: string;
   options: string[];
   active: boolean;

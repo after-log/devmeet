@@ -179,6 +179,40 @@
   .values-section-heading {
     @apply border-b border-line py-6 text-center;
   }
+  /* 진술문 가치관: 문장 + #성향 + 네 칸 척도 */
+  .value-statement {
+    @apply mb-3.5 w-full text-[15px] leading-6 font-medium break-keep text-fg;
+  }
+  .value-statement-meta {
+    @apply mb-1.5 flex items-center gap-2 text-[11px] font-normal text-fg-4;
+  }
+  .value-axis {
+    @apply rounded-full bg-lift px-2 py-0.5 text-fg-3;
+  }
+  .value-scale {
+    @apply grid grid-cols-4 gap-1.5;
+  }
+  .scale-step {
+    @apply flex min-h-18 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface px-1 py-2.5 text-center text-[11.5px] leading-tight break-keep text-fg-3 transition-colors hover:border-hover-line has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-point;
+  }
+  .scale-step.is-selected {
+    @apply border-point bg-selected font-semibold text-fg;
+  }
+  /* 동그라미 크기로 "아니에요 ↔ 그래요" 정도를 보여 준다 */
+  .scale-dot {
+    @apply block rounded-full border-2 border-line-strong;
+  }
+  .scale-dot[data-level='0'],
+  .scale-dot[data-level='3'] {
+    @apply size-5;
+  }
+  .scale-dot[data-level='1'],
+  .scale-dot[data-level='2'] {
+    @apply size-3.5;
+  }
+  .scale-step.is-selected .scale-dot {
+    @apply border-point bg-point;
+  }
   .values-option {
     @apply relative flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-3.5 py-3 text-xs leading-5 text-fg-3 transition-colors hover:border-hover-line has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-point;
   }
@@ -253,7 +287,7 @@
   .like-fab {
     @apply grid size-13 place-items-center rounded-full bg-point text-on-accent shadow-[0_6px_20px_rgb(0_0_0/0.35)] transition-transform active:scale-95 disabled:bg-white/20 disabled:text-white/80 [&_.ico]:size-5.5;
   }
-  /* 3D 회전 넘기기(커버플로): 가운데 카드는 너비의 90%, 양옆 카드는 비스듬히 돌아 앉아 가장자리에 보인다 */
+  /* 3D 회전 넘기기(커버플로): 가운데 카드는 너비의 96%로 크게, 양옆 카드는 화면 가장자리에 비스듬히 조금만 보인다 */
   .cover-stage {
     @apply -mx-6 overflow-hidden px-6 max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
   }
@@ -295,12 +329,12 @@
       e-resize;
   }
   .cover-track {
-    @apply relative aspect-8/9 touch-pan-y outline-none select-none perspective-[1000px] transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
+    @apply relative aspect-5/6 touch-pan-y outline-none select-none perspective-[1000px] transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
   }
   /* 원근(perspective)은 카드 바로 위 상자에 둬야 양옆 카드가 실제로 비스듬해 보인다.
-     카드 너비 90% × 4:5 비율 = 무대 높이(8:9) */
+     카드 너비 96% × 4:5 비율 = 무대 높이(5:6) */
   .cover-card {
-    @apply absolute inset-y-0 right-[5%] left-[5%] transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
+    @apply absolute inset-y-0 right-[2%] left-[2%] transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
   }
   .cover-frame.dragging .cover-card,
   .cover-card.jump {
@@ -428,7 +462,10 @@
     @apply m-0 grid list-none gap-3.5 p-0;
   }
   .value-q {
-    @apply m-0 mb-1.5 text-[13px] break-keep text-fg-3;
+    @apply m-0 mb-2 text-sm leading-6 break-keep text-fg-2;
+  }
+  .value-q .value-axis {
+    @apply mr-1.5 align-[1px] text-[11px];
   }
   .value-a {
     @apply m-0 inline-flex flex-wrap items-center gap-2 rounded-full border border-line-strong px-3 py-1.5 text-[15px] font-medium text-fg;

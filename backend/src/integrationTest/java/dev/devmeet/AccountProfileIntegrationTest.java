@@ -212,7 +212,7 @@ class AccountProfileIntegrationTest {
     mvc.perform(get("/api/people/" + id).session(viewer))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.person.valueAnswers.length()").value(10))
-        .andExpect(jsonPath("$.person.valueAnswers.D11").doesNotExist())
+        .andExpect(jsonPath("$.person.valueAnswers.V2D11").doesNotExist())
         .andExpect(jsonPath("$.person.email").doesNotExist())
         .andExpect(jsonPath("$.person.minAge").doesNotExist());
     mvc.perform(get("/api/me").session(viewer)).andExpect(jsonPath("$.user.profile").isEmpty());
@@ -249,9 +249,9 @@ class AccountProfileIntegrationTest {
                 .session(owner)
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"valueAnswers\":{\"D01\":{\"choice\":\"집에서 휴식\"}}}"))
+                .content("{\"valueAnswers\":{\"V2D01\":{\"choice\":\"그런 편이에요\"}}}"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.profile.valueAnswers.D01.private").value(true));
+        .andExpect(jsonPath("$.profile.valueAnswers.V2D01.private").value(true));
     mvc.perform(
             put("/api/profile/values")
                 .session(owner)
@@ -294,7 +294,7 @@ class AccountProfileIntegrationTest {
                 .content(json.writeValueAsString(invalid)))
         .andExpect(status().isBadRequest());
     invalid = profile();
-    invalid.put("valueAnswers", Map.of("D01", new ValueAnswer("invalid", false)));
+    invalid.put("valueAnswers", Map.of("V2D01", new ValueAnswer("invalid", false)));
     mvc.perform(
             put("/api/profile")
                 .session(session)
@@ -317,7 +317,7 @@ class AccountProfileIntegrationTest {
         .andExpect(jsonPath("$.status").value("UP"));
     mvc.perform(get("/api/value-questions"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.sections.length()").value(5))
+        .andExpect(jsonPath("$.sections.length()").value(4))
         .andExpect(jsonPath("$.publicLimit").value(10));
   }
 }
