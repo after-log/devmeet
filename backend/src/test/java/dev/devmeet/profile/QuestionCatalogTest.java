@@ -20,27 +20,28 @@ class QuestionCatalogTest {
     var mapper=JsonMapper.builder().build();
     try(var stream=new ClassPathResource("catalog/value-questions.json").getInputStream()) {
       var sections=mapper.readValue(stream,QuestionCatalog.Section[].class);
-      entries=Arrays.stream(sections).flatMap(section->section.questions().stream().map(q->new QuestionCatalog.Entry(q.id(),section.id(),section.label(),q.text(),q.purpose(),q.options(),true))).toList();
+      entries=Arrays.stream(sections).flatMap(section->section.questions().stream().map(q->new QuestionCatalog.Entry(q.id(),section.id(),section.label(),q.text(),q.axis(),q.purpose(),q.options(),true))).toList();
     }
     catalog=spy(new QuestionCatalog(mock(JdbcTemplate.class),mapper));
     doReturn(entries).when(catalog).entries();
   }
 
   @Test
-  void retainsTheOriginalEightyStableIds() {
+  void hasEightyStatementQuestionsWithAxes() {
     assertThat(entries).hasSize(80);
+    assertThat(entries).allMatch(e -> e.axis()!=null && !e.axis().isBlank() && e.options().size()==4);
     assertThat(entries.stream().map(QuestionCatalog.Entry::id)).doesNotHaveDuplicates();
   }
 
   @Test
   void rejectsUnknownQuestionsAndInvalidOptions() {
     assertThatThrownBy(()->catalog.validate(Map.of("UNKNOWN",new ValueAnswer("x",true)))).isInstanceOf(ApiException.class);
-    assertThatThrownBy(()->catalog.validate(Map.of("D01",new ValueAnswer("invalid",true)))).isInstanceOf(ApiException.class);
+    assertThatThrownBy(()->catalog.validate(Map.of(entries.getFirst().id(),new ValueAnswer("invalid",true)))).isInstanceOf(ApiException.class);
   }
 
   @Test
   void defaultsToPrivateAndDoesNotPublishSkippedAnswers() {
-    var result=catalog.validate(Map.of("D01",new ValueAnswer(entries.getFirst().options().getFirst(),null),"D02",new ValueAnswer(null,false)));
+    var result=catalog.validate(Map.of(entries.get(0).id(),new ValueAnswer(entries.getFirst().options().getFirst(),null),entries.get(1).id(),new ValueAnswer(null,false)));
     assertThat(result.values()).allMatch(answer->!answer.isPublic());
   }
 
@@ -58,7 +59,7 @@ class QuestionCatalogTest {
   void inactiveAnswersSurviveAnActiveOnlySaveAndCannotBeChanged() {
     var first=entries.getFirst();
     var modified=new ArrayList<>(entries);
-    modified.set(0,new QuestionCatalog.Entry(first.id(),first.sectionId(),first.section(),first.text(),first.purpose(),first.options(),false));
+    modified.set(0,new QuestionCatalog.Entry(first.id(),first.sectionId(),first.section(),first.text(),first.axis(),first.purpose(),first.options(),false));
     doReturn(modified).when(catalog).entries();
     var previous=Map.of(first.id(),new ValueAnswer(first.options().getFirst(),false));
     var result=catalog.validate(Map.of(),previous);

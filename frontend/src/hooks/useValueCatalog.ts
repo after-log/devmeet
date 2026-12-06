@@ -3,7 +3,14 @@ import { useQuery } from '@tanstack/react-query';
 import demoSections from '@/data/value-questions.json';
 import { request } from '@/lib/api';
 
-export type ValueQuestion = { id: string; text: string; purpose: string; options: string[] };
+export type ValueQuestion = {
+  id: string;
+  text: string;
+  /** 문항이 재는 성향 이름(예: 계획성). 진술문 문항에만 있다 */
+  axis?: string | null;
+  purpose: string;
+  options: string[];
+};
 export type ValueSection = {
   id: string;
   label: string;

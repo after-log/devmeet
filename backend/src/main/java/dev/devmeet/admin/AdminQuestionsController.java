@@ -25,6 +25,7 @@ public class AdminQuestionsController {
 
   public record Create(@NotBlank @Size(max=60) String section,
       @NotBlank @Size(max=200) String text,
+      @Size(max=40) String axis,
       @NotNull @Pattern(regexp="매칭|프로필") String purpose,
       @NotNull @Size(min=4,max=4) List<@NotBlank @Size(max=100) String> options) {}
   public record Activation(@NotNull Boolean active) {}
@@ -45,7 +46,8 @@ public class AdminQuestionsController {
     if (sections.isEmpty()) throw new ApiException(HttpStatus.BAD_REQUEST,"가치관 분류를 확인해 주세요.");
     String id="Q"+UUID.randomUUID().toString().replace("-","");
     Integer order=jdbc.queryForObject("SELECT COALESCE(MAX(sort_order),-1)+1 FROM value_questions WHERE section_id=?",Integer.class,sections.getFirst());
-    jdbc.update("INSERT INTO value_questions(id,section_id,text,purpose,options,sort_order) VALUES(?,?,?,?,?,?)",id,sections.getFirst(),input.text().strip(),input.purpose(),json.writeValueAsString(options),order);
+    String axis=input.axis()==null||input.axis().isBlank()?null:input.axis().strip();
+    jdbc.update("INSERT INTO value_questions(id,section_id,text,axis,purpose,options,sort_order) VALUES(?,?,?,?,?,?,?)",id,sections.getFirst(),input.text().strip(),axis,input.purpose(),json.writeValueAsString(options),order);
     audit(principal,"QUESTION_CREATE",id,input.text().strip());
     return Map.of("id",id);
   }

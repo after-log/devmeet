@@ -179,6 +179,40 @@
   .values-section-heading {
     @apply border-b border-line py-6 text-center;
   }
+  /* 진술문 가치관: 문장 + #성향 + 네 칸 척도 */
+  .value-statement {
+    @apply mb-3.5 w-full text-[15px] leading-6 font-medium break-keep text-fg;
+  }
+  .value-statement-meta {
+    @apply mb-1.5 flex items-center gap-2 text-[11px] font-normal text-fg-4;
+  }
+  .value-axis {
+    @apply rounded-full bg-lift px-2 py-0.5 text-fg-3;
+  }
+  .value-scale {
+    @apply grid grid-cols-4 gap-1.5;
+  }
+  .scale-step {
+    @apply flex min-h-18 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface px-1 py-2.5 text-center text-[11.5px] leading-tight break-keep text-fg-3 transition-colors hover:border-hover-line has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-point;
+  }
+  .scale-step.is-selected {
+    @apply border-point bg-selected font-semibold text-fg;
+  }
+  /* 동그라미 크기로 "아니에요 ↔ 그래요" 정도를 보여 준다 */
+  .scale-dot {
+    @apply block rounded-full border-2 border-line-strong;
+  }
+  .scale-dot[data-level='0'],
+  .scale-dot[data-level='3'] {
+    @apply size-5;
+  }
+  .scale-dot[data-level='1'],
+  .scale-dot[data-level='2'] {
+    @apply size-3.5;
+  }
+  .scale-step.is-selected .scale-dot {
+    @apply border-point bg-point;
+  }
   .values-option {
     @apply relative flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-3.5 py-3 text-xs leading-5 text-fg-3 transition-colors hover:border-hover-line has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-point;
   }
@@ -428,7 +462,10 @@
     @apply m-0 grid list-none gap-3.5 p-0;
   }
   .value-q {
-    @apply m-0 mb-1.5 text-[13px] break-keep text-fg-3;
+    @apply m-0 mb-2 text-sm leading-6 break-keep text-fg-2;
+  }
+  .value-q .value-axis {
+    @apply mr-1.5 align-[1px] text-[11px];
   }
   .value-a {
     @apply m-0 inline-flex flex-wrap items-center gap-2 rounded-full border border-line-strong px-3 py-1.5 text-[15px] font-medium text-fg;

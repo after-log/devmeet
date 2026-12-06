@@ -16,9 +16,10 @@ public class QuestionCatalog {
   private final JsonMapper json;
 
   public record Section(String id, String label, String english, String icon, String description, List<Question> questions) {}
-  public record Question(String id, String text, String purpose, List<String> options) {}
-  public record Entry(String id, String sectionId, String section, String text, String purpose, List<String> options, boolean active) {
-    public Question question() { return new Question(id,text,purpose,options); }
+  /** axis: 문항이 재는 성향 이름(예: 계획성). 관리자가 만든 문항처럼 없을 수도 있다. */
+  public record Question(String id, String text, String axis, String purpose, List<String> options) {}
+  public record Entry(String id, String sectionId, String section, String text, String axis, String purpose, List<String> options, boolean active) {
+    public Question question() { return new Question(id,text,axis,purpose,options); }
   }
 
   public QuestionCatalog(JdbcTemplate jdbc, JsonMapper json) {
@@ -28,19 +29,21 @@ public class QuestionCatalog {
 
   public List<Entry> entries() {
     return jdbc.query("""
-        SELECT q.id,q.section_id,s.label,q.text,q.purpose,q.options,q.active
+        SELECT q.id,q.section_id,s.label,q.text,q.axis,q.purpose,q.options,q.active
         FROM value_questions q JOIN value_sections s ON s.id=q.section_id
         ORDER BY s.sort_order,q.sort_order,q.id
         """, (rs,index) -> new Entry(rs.getString("id"),rs.getString("section_id"),rs.getString("label"),
-            rs.getString("text"),rs.getString("purpose"),List.of(json.readValue(rs.getString("options"),String[].class)),rs.getBoolean("active")));
+            rs.getString("text"),rs.getString("axis"),rs.getString("purpose"),List.of(json.readValue(rs.getString("options"),String[].class)),rs.getBoolean("active")));
   }
 
   public List<Section> sections() {
     var entries = entries();
+    // 켜진 문항이 하나도 없는 분야는 회원에게 보여 주지 않는다
     return jdbc.query("SELECT * FROM value_sections ORDER BY sort_order,id", (rs,index) -> {
         String sectionId = rs.getString("id");
         return new Section(rs.getString("id"),rs.getString("label"),rs.getString("english"),rs.getString("icon"),rs.getString("description"),
-            entries.stream().filter(e -> e.active() && e.sectionId().equals(sectionId)).map(Entry::question).toList()); });
+            entries.stream().filter(e -> e.active() && e.sectionId().equals(sectionId)).map(Entry::question).toList()); })
+        .stream().filter(section -> !section.questions().isEmpty()).toList();
   }
 
   public Set<String> matchingIds() {
