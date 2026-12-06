@@ -1,5 +1,5 @@
 import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Ellipsis } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, Ellipsis } from 'lucide-react';
 import { findPerson, useApp } from '@/stores/app';
 import { Avatar } from '@/components/PersonCard';
 import { isEditableProfileField, profileEditFields } from '@/pages/profile-edit/fields';
@@ -13,12 +13,14 @@ const AppHeader = () => {
     .find(Boolean);
   const person = profileRoute ? findPerson(profileRoute.params.id) : undefined;
   const isChat = !!matchPath('/chat/:id', pathname);
+  // 프로필 상세: 가운데 이름 제목, 아래 테두리 없이 사진으로 바로 이어진다
+  const isPerson = !!matchPath('/people/:id', pathname);
   const isOnboarding = pathname === '/onboarding';
   const profileField = matchPath('/me/edit/:field', pathname)?.params.field;
   const PageTitle = pathname.startsWith('/me/') ? 'h1' : 'p';
   let detail: { title: string; parent: string } | undefined;
 
-  if (matchPath('/people/:id', pathname)) detail = { title: '프로필', parent: '/today' };
+  if (isPerson) detail = { title: person?.name ?? '프로필', parent: '/today' };
   else if (matchPath('/likes/:id', pathname)) detail = { title: '호감 상세', parent: '/likes' };
   else if (isChat) detail = { title: person?.name ?? '대화', parent: '/chat' };
   else if (matchPath('/match/:id', pathname)) detail = { title: '매칭', parent: '/today' };
@@ -55,7 +57,13 @@ const AppHeader = () => {
   };
 
   return (
-    <header className="flex h-17 shrink-0 items-center gap-3 border-b border-line px-6 max-[480px]:h-15.5 max-[480px]:px-5">
+    <header
+      className={
+        isPerson
+          ? 'flex h-17 shrink-0 items-center gap-3 px-6 max-[480px]:h-15.5 max-[480px]:px-5'
+          : 'flex h-17 shrink-0 items-center gap-3 border-b border-line px-6 max-[480px]:h-15.5 max-[480px]:px-5'
+      }
+    >
       {detail ? (
         <>
           <button
@@ -64,11 +72,17 @@ const AppHeader = () => {
             aria-label="뒤로가기"
             onClick={goBack}
           >
-            <ArrowLeft size={20} />
+            {isPerson ? <ChevronLeft size={26} className="text-fg" /> : <ArrowLeft size={20} />}
           </button>
           {isChat && person && <Avatar person={person} size={36} />}
           <div className="min-w-0 flex-1">
-            <PageTitle className="m-0 truncate font-display text-sm font-semibold text-fg">
+            <PageTitle
+              className={
+                isPerson
+                  ? 'm-0 truncate text-center text-lg font-bold text-fg'
+                  : 'm-0 truncate font-display text-sm font-semibold text-fg'
+              }
+            >
               {detail.title}
             </PageTitle>
             {isChat && person && (

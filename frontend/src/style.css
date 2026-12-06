@@ -369,6 +369,79 @@
   .filter {
     @apply ml-auto [&_span]:ml-2 [&_span]:font-mono [&_span]:text-[13px] [&_span]:text-fg-4;
   }
+  /* 프로필 상세(추천 카드를 누르면): 둥근 사진 → 가운데 이름 → // 소개 표 → // 한마디 → // 가치관 */
+  .person .detail-photo {
+    @apply aspect-4/5 rounded-[20px] border border-line-strong;
+  }
+  .person-head {
+    @apply mt-6 text-center;
+  }
+  .person-name {
+    @apply m-0 flex items-center justify-center gap-2 font-sans text-[26px] leading-tight font-bold;
+  }
+  .person-name > span:not(.github-badge) {
+    @apply font-sans text-xl font-medium text-fg-3;
+  }
+  .person-head p {
+    @apply mt-1.5 mb-0 text-[15px] text-fg-3;
+  }
+  .person-status {
+    @apply mt-2.5 inline-block rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-fg-3;
+  }
+  .person-sec {
+    @apply mt-9;
+  }
+  .person-label {
+    @apply m-0 mb-3.5 text-sm font-normal text-fg-3 [&_b]:font-mono [&_b]:font-normal;
+  }
+  .person-info {
+    @apply m-0 grid gap-2.5;
+  }
+  .person-info > div {
+    @apply grid grid-cols-[112px_1fr] items-baseline gap-3 max-[360px]:grid-cols-[96px_1fr];
+  }
+  .person-info dt {
+    @apply text-sm text-fg-3;
+  }
+  .person-info dd {
+    @apply m-0 text-base break-keep text-fg;
+  }
+  .person-bio {
+    @apply m-0 text-base leading-[1.75] break-keep whitespace-pre-wrap text-fg;
+  }
+  .value-summary {
+    @apply m-0 mb-4 text-[15px] text-fg-2 [&_b]:font-semibold [&_b]:text-point;
+  }
+  .value-empty {
+    @apply m-0 text-sm text-fg-3;
+  }
+  .value-groups {
+    @apply grid gap-3;
+  }
+  .value-group {
+    @apply rounded-2xl border border-line bg-surface px-4 py-4;
+  }
+  .value-group-title {
+    @apply m-0 mb-3 flex items-center gap-2 text-sm font-semibold text-fg [&_span]:text-fg-3;
+  }
+  .value-group ul {
+    @apply m-0 grid list-none gap-3.5 p-0;
+  }
+  .value-q {
+    @apply m-0 mb-1.5 text-[13px] break-keep text-fg-3;
+  }
+  .value-a {
+    @apply m-0 inline-flex flex-wrap items-center gap-2 rounded-full border border-line-strong px-3 py-1.5 text-[15px] font-medium text-fg;
+  }
+  .value-a.same {
+    @apply border-point/60 bg-point/10 text-point;
+  }
+  .value-same {
+    @apply rounded-full bg-point px-2 py-0.5 text-[11px] font-semibold text-on-accent;
+  }
+  .btn.person-cta {
+    @apply mb-6 min-h-14 w-full rounded-full text-base;
+  }
   .profile {
     @apply overflow-hidden rounded-xl border border-border bg-canvas;
   }
