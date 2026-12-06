@@ -1043,13 +1043,13 @@
     @apply pointer-events-none absolute -top-23 left-1/2 h-24 w-30 -translate-x-1/2 [image-rendering:pixelated];
   }
   .pixel-loader {
-    @apply inline-flex items-center gap-2;
+    @apply inline-flex shrink-0 items-center gap-2 whitespace-nowrap;
   }
   .pixel-dots {
     @apply ml-2 inline-flex gap-0.75;
   }
   .pixel-loader .pixel-dots {
-    @apply ml-0;
+    @apply ml-0 shrink-0;
   }
   .pixel-dots i {
     @apply block h-1.5 w-1.5 bg-current opacity-25 motion-safe:animate-[pixel-load_.9s_steps(1,end)_infinite];

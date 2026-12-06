@@ -58,7 +58,7 @@ const LikeButton = ({
         }}
       >
         {pending ? (
-          <PixelLoader />
+          <PixelLoader iconOnly={iconOnly} />
         ) : sent ? (
           <>
             <Check className="ico" aria-hidden="true" /> {!iconOnly && '보냈어요'}
