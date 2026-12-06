@@ -318,8 +318,9 @@
   .card-dots {
     @apply mt-4 flex justify-center;
   }
+  /* 점 사이 간격 8px: 누르는 칸 너비를 점(10px)보다 8px만 넓게 둔다 */
   .card-dots button {
-    @apply grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-point;
+    @apply grid h-7 w-4.5 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-point;
   }
   .card-dots span {
     @apply block size-2.5 rounded-full bg-line-strong transition-colors;
