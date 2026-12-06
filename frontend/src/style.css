@@ -253,7 +253,7 @@
   .like-fab {
     @apply grid size-13 place-items-center rounded-full bg-point text-on-accent shadow-[0_6px_20px_rgb(0_0_0/0.35)] transition-transform active:scale-95 disabled:bg-white/20 disabled:text-white/80 [&_.ico]:size-5.5;
   }
-  /* 3D 회전 넘기기(커버플로): 가운데 카드는 너비의 76%, 양옆 카드는 비스듬히 돌아 앉아 가장자리에 보인다 */
+  /* 3D 회전 넘기기(커버플로): 가운데 카드는 너비의 84%, 양옆 카드는 비스듬히 돌아 앉아 가장자리에 보인다 */
   .cover-stage {
     @apply -mx-6 overflow-hidden px-6 max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
   }
@@ -295,12 +295,12 @@
       e-resize;
   }
   .cover-track {
-    @apply relative aspect-20/19 touch-pan-y outline-none select-none perspective-[1000px] transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
+    @apply relative aspect-20/21 touch-pan-y outline-none select-none perspective-[1000px] transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
   }
   /* 원근(perspective)은 카드 바로 위 상자에 둬야 양옆 카드가 실제로 비스듬해 보인다.
-     카드 너비 76% × 4:5 비율 = 무대 높이(20:19) */
+     카드 너비 84% × 4:5 비율 = 무대 높이(20:21) */
   .cover-card {
-    @apply absolute inset-y-0 right-[12%] left-[12%] transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
+    @apply absolute inset-y-0 right-[8%] left-[8%] transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
   }
   .cover-frame.dragging .cover-card,
   .cover-card.jump {
