@@ -14,7 +14,8 @@ public class MatchingPresets {
   public MatchingPresets(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
   public record Preset(String id, String seriesId, int version, String name, String description,
-      int valuesWeight, int meetingWeight, int contactWeight, boolean legacyScoring, Instant createdAt, Instant deletedAt) {}
+      int valuesWeight, int meetingWeight, int contactWeight, boolean legacyScoring, Instant createdAt,
+      Instant deletedAt, Instant supersededAt) {}
 
   public Preset active() {
     return jdbc.query("""
@@ -23,7 +24,10 @@ public class MatchingPresets {
   }
 
   public Preset get(String id) {
-    var rows = jdbc.query("SELECT * FROM matching_presets WHERE id=UUID_TO_BIN(?) AND deleted_at IS NULL", (rs,i) -> read(rs), id);
+    var rows = jdbc.query("""
+        SELECT * FROM matching_presets
+        WHERE id=UUID_TO_BIN(?) AND deleted_at IS NULL AND superseded_at IS NULL
+        """, (rs,i) -> read(rs), id);
     if (rows.isEmpty()) throw new ApiException(HttpStatus.NOT_FOUND,"프리셋을 찾을 수 없어요.");
     return rows.getFirst();
   }
@@ -36,7 +40,11 @@ public class MatchingPresets {
     return new Preset(uuid(rs.getBytes("id")), uuid(rs.getBytes("series_id")), rs.getInt("version"),
         rs.getString("name"),rs.getString("description"),rs.getInt("values_weight"),rs.getInt("meeting_weight"),
         rs.getInt("contact_weight"),rs.getBoolean("legacy_scoring"),rs.getTimestamp("created_at").toInstant(),
-        rs.getTimestamp("deleted_at") == null ? null : rs.getTimestamp("deleted_at").toInstant());
+        instant(rs.getTimestamp("deleted_at")), instant(rs.getTimestamp("superseded_at")));
+  }
+
+  private static Instant instant(java.sql.Timestamp value) {
+    return value == null ? null : value.toInstant();
   }
 
   private String uuid(byte[] bytes) {

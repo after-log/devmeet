@@ -68,6 +68,7 @@ export type MatchingPreset = {
   legacyScoring: boolean;
   createdAt: string;
   deletedAt: string | null;
+  supersededAt: string | null;
 };
 export type MatchingPresetDraft = {
   baseId: string | null;
@@ -79,6 +80,8 @@ export type MatchingPresetDraft = {
 };
 export type MatchingSettings = {
   activeId: string;
+  refreshTime: string;
+  nextRefreshAt: string;
   updatedAt: string;
   presets: MatchingPreset[];
   performance: {

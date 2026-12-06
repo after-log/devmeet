@@ -67,6 +67,8 @@ const adminMutations = createMutationKeys('admin', {
   companyDomainRegister: null,
   companyDomainActivate: null,
   matchingCreate: null,
+  matchingEdit: null,
+  matchingSchedule: null,
   matchingDelete: null,
   matchingActivate: null,
   legacyUpdate: null,

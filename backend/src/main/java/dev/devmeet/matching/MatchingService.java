@@ -42,10 +42,6 @@ public class MatchingService {
     this.json = json;
   }
 
-  public static LocalDate today() {
-    return LocalDate.now(ZoneId.of("Asia/Seoul"));
-  }
-
   public static String first(UUID a, UUID b) {
     return a.toString().compareTo(b.toString()) < 0 ? a.toString() : b.toString();
   }
@@ -85,7 +81,8 @@ public class MatchingService {
     UUID me = access.account(email).getId();
     access.lock(me);
     Profile mine = access.profile(me);
-    String day = today().toString();
+    var window = MatchingSchedule.load(jdbc).window(Instant.now());
+    String day = window.day().toString();
     List<String> liked =
         jdbc.queryForList(
             "SELECT BIN_TO_UUID(target_id) FROM likes WHERE sender_id=UUID_TO_BIN(?) AND day=?",
@@ -102,6 +99,8 @@ public class MatchingService {
           Math.max(0, 3 - liked.size()),
           "day",
           day,
+          "nextRefreshAt",
+          window.nextRefreshAt(),
           "notice",
           mine.getPhotos().size() < 3
               ? "프로필 사진을 최소 3장 등록한 뒤 검수를 받아 주세요."
@@ -182,7 +181,9 @@ public class MatchingService {
         "remaining",
         Math.max(0, 3 - liked.size()),
         "day",
-        day);
+        day,
+        "nextRefreshAt",
+        window.nextRefreshAt());
   }
 
   @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
@@ -200,7 +201,7 @@ public class MatchingService {
             me.toString(),
             target.toString())
         > 0) return Map.of("matched", matchId(me, target) != null);
-    String day = today().toString();
+    String day = MatchingSchedule.load(jdbc).window(Instant.now()).day().toString();
     if (jdbc.queryForObject(
             "SELECT COUNT(*) FROM recommendations WHERE owner_id=UUID_TO_BIN(?) AND"
                 + " target_id=UUID_TO_BIN(?) AND day=?",

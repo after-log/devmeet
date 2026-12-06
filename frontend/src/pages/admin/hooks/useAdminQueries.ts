@@ -68,6 +68,17 @@ export function useMatchingMutations() {
     mutationFn: adminApi.createMatchingPreset,
     onSuccess,
   });
+  const edit = useMutation({
+    mutationKey: mutationKeys.admin.matchingEdit.mutationKey,
+    mutationFn: ({
+      id,
+      draft,
+    }: {
+      id: string;
+      draft: Parameters<typeof adminApi.editMatchingPreset>[1];
+    }) => adminApi.editMatchingPreset(id, draft),
+    onSuccess,
+  });
   const remove = useMutation({
     mutationKey: mutationKeys.admin.matchingDelete.mutationKey,
     mutationFn: adminApi.deleteMatchingPreset,
@@ -78,5 +89,10 @@ export function useMatchingMutations() {
     mutationFn: adminApi.activateMatchingPreset,
     onSuccess,
   });
-  return { create: create.mutateAsync, remove: remove.mutateAsync, activate: activate.mutateAsync };
+  return {
+    create: create.mutateAsync,
+    edit: edit.mutateAsync,
+    remove: remove.mutateAsync,
+    activate: activate.mutateAsync,
+  };
 }

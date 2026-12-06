@@ -8,12 +8,14 @@ export default function ActiveMatchingPreset({
   busy,
   loading,
   onClone,
+  onEdit,
   onSelect,
 }: {
   preset: MatchingPreset;
   busy: boolean;
   loading: boolean;
   onClone: (trigger: HTMLElement) => void;
+  onEdit: (trigger: HTMLElement) => void;
   onSelect: (trigger: HTMLElement) => void;
 }) {
   return (
@@ -46,6 +48,12 @@ export default function ActiveMatchingPreset({
             {preset.description || '현재 추천 순위를 결정하는 프리셋입니다.'}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
+            <AdminButton
+              disabled={busy || loading}
+              onClick={(event) => onEdit(event.currentTarget)}
+            >
+              프리셋 수정
+            </AdminButton>
             <AdminButton disabled={busy} onClick={(event) => onClone(event.currentTarget)}>
               <Copy size={15} /> 이 설정 복제
             </AdminButton>

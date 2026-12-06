@@ -14,7 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 class AdminMatchingControllerTest {
   private MatchingPresets.Preset preset(String id) {
-    return new MatchingPresets.Preset(id,id,1,"test","",40,30,30,false,Instant.EPOCH,null);
+    return new MatchingPresets.Preset(id,id,1,"test","",40,30,30,false,Instant.EPOCH,null,null);
   }
 
   @Test

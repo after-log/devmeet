@@ -11,6 +11,7 @@ export default function useMatchingPresetDialogs({
 }: ReturnType<typeof useMatchingSettings>) {
   const mutations = useMatchingMutations();
   const [draft, setDraft] = useState<MatchingPresetDraft>(createMatchingPresetDraft);
+  const [editingPreset, setEditingPreset] = useState<MatchingPreset>();
   const [busy, setBusy] = useState(false);
   const [workspace, setWorkspace] = useState<'edit' | 'select' | null>(null);
   const [selectedPresetId, setSelectedPresetId] = useState('');
@@ -24,11 +25,16 @@ export default function useMatchingPresetDialogs({
   const editorFromPicker = useRef(false);
   const inFlight = useRef(false);
 
-  const startDraft = (preset?: MatchingPreset, asVersion = false, trigger?: HTMLElement) => {
+  const startDraft = (
+    preset?: MatchingPreset,
+    mode: 'copy' | 'version' | 'edit' = 'copy',
+    trigger?: HTMLElement,
+  ) => {
     if (trigger && !workspace) workspaceTrigger.current = trigger;
     editorFromPicker.current = workspace === 'select';
     setWorkspaceError('');
-    setDraft(createMatchingPresetDraft(preset, asVersion));
+    setDraft(createMatchingPresetDraft(preset, mode));
+    setEditingPreset(mode === 'edit' ? preset : undefined);
     setNotice('');
     setWorkspace('edit');
   };
@@ -46,12 +52,16 @@ export default function useMatchingPresetDialogs({
     setWorkspaceError('');
     setNotice('');
     try {
-      const saved = await mutations.create(input);
+      const saved = editingPreset
+        ? await mutations.edit({ id: editingPreset.id, draft: input })
+        : await mutations.create(input);
       setDraft(createMatchingPresetDraft());
       setSelectedPresetId(saved.id);
       setWorkspace('select');
       setNotice(
-        `${saved.name} v${saved.version}을 저장했어요. 적용 버튼을 누르면 새 추천부터 사용합니다.`,
+        editingPreset && editingPreset.id === data?.activeId
+          ? `${saved.name} v${saved.version}으로 수정했어요. 이후 생성되는 추천부터 적용합니다.`
+          : `${saved.name} v${saved.version}을 저장했어요. 적용 버튼을 누르면 새 추천부터 사용합니다.`,
       );
     } catch (error) {
       setWorkspaceError(error instanceof Error ? error.message : '프리셋을 저장하지 못했어요.');
@@ -123,7 +133,7 @@ export default function useMatchingPresetDialogs({
   };
   return {
     draft,
-    setDraft,
+    editingPreset,
     busy,
     workspace,
     selectedPresetId,

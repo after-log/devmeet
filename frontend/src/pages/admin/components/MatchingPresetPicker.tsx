@@ -29,7 +29,7 @@ export default function MatchingPresetPicker({
   retry: () => void;
   select: (id: string) => void;
   create: () => void;
-  edit: (preset: MatchingPreset, asVersion: boolean) => void;
+  edit: (preset: MatchingPreset, mode: 'copy' | 'version' | 'edit') => void;
   remove: (preset: MatchingPreset, trigger: HTMLElement) => void;
   apply: (preset: MatchingPreset, trigger: HTMLElement) => void;
   close: () => void;
@@ -107,9 +107,16 @@ export default function MatchingPresetPicker({
               <WeightBar preset={preset} />
               <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-3">
                 <AdminButton
+                  aria-label={`${preset.name} v${preset.version} 수정`}
+                  disabled={busy || loading}
+                  onClick={() => edit(preset, 'edit')}
+                >
+                  수정
+                </AdminButton>
+                <AdminButton
                   aria-label={`${preset.name} v${preset.version} 복제`}
                   disabled={busy}
-                  onClick={() => edit(preset, false)}
+                  onClick={() => edit(preset, 'copy')}
                 >
                   <Copy size={14} /> 복제
                 </AdminButton>
@@ -117,7 +124,7 @@ export default function MatchingPresetPicker({
                   <AdminButton
                     aria-label={`${preset.name} v${preset.version}에서 새 버전 만들기`}
                     disabled={busy}
-                    onClick={() => edit(preset, true)}
+                    onClick={() => edit(preset, 'version')}
                   >
                     새 버전
                   </AdminButton>

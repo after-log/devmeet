@@ -13,7 +13,11 @@ export function useMemberSession() {
   const snapshot = useQuery({
     ...memberSnapshotQuery(user?.id ?? ''),
     enabled: !demo && !!user?.profile,
-    refetchInterval: 30_000,
+    refetchInterval: (query) => {
+      const next = query.state.data?.recommendations.nextRefreshAt;
+      const left = next ? Date.parse(next) - Date.now() : NaN;
+      return left > 0 ? Math.min(left, 30_000) : 30_000;
+    },
   });
   useEffect(() => {
     if (demo) return;
@@ -31,6 +35,7 @@ export function useMemberSession() {
             connections: { sent: [], received: [], matches: [] },
             index: 0,
             remaining: 3,
+            nextRefreshAt: null,
             notice: '',
           }
         : {}),
@@ -39,6 +44,7 @@ export function useMemberSession() {
             people: data.recommendations.people,
             liked: data.recommendations.liked,
             remaining: data.recommendations.remaining,
+            nextRefreshAt: data.recommendations.nextRefreshAt ?? null,
             connections: data.connections,
             notice: data.recommendations.notice ?? '',
             index: Math.min(state.index, Math.max(0, data.recommendations.people.length - 1)),

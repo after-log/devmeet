@@ -2,17 +2,21 @@ import type { RefObject } from 'react';
 import { Check } from 'lucide-react';
 import { adminDate } from '../api';
 import type { MatchingPreset } from '../types';
-import { Panel } from './AdminUI';
+import { AdminButton, Panel } from './AdminUI';
 import WeightBar from './MatchingPresetSummary';
 
 export default function MatchingPresetLibrary({
   presets,
   activeId,
   heading,
+  busy,
+  onEdit,
 }: {
   presets: MatchingPreset[];
   activeId: string;
   heading: RefObject<HTMLHeadingElement | null>;
+  busy: boolean;
+  onEdit: (preset: MatchingPreset, trigger: HTMLElement) => void;
 }) {
   return (
     <section aria-labelledby="preset-library-title" className="mb-8">
@@ -49,9 +53,16 @@ export default function MatchingPresetLibrary({
                 {preset.description || '등록된 설명이 없습니다.'}
               </p>
               <WeightBar preset={preset} />
-              <p className="mt-4! border-t border-neutral-100 pt-3 text-xs text-neutral-500">
-                {adminDate(preset.createdAt)} 저장
-              </p>
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-neutral-100 pt-3">
+                <span className="text-xs text-neutral-500">{adminDate(preset.createdAt)} 저장</span>
+                <AdminButton
+                  disabled={busy}
+                  aria-label={`${preset.name} v${preset.version} 수정`}
+                  onClick={(event) => onEdit(preset, event.currentTarget)}
+                >
+                  수정
+                </AdminButton>
+              </div>
             </div>
           </Panel>
         ))}

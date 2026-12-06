@@ -9,6 +9,7 @@ import MatchingWeightField from './MatchingWeightField';
 
 export default function MatchingPresetForm({
   draft,
+  editing,
   busy,
   ready,
   error,
@@ -17,6 +18,7 @@ export default function MatchingPresetForm({
   onSave,
 }: {
   draft: MatchingPresetDraft;
+  editing: boolean;
   busy: boolean;
   ready: boolean;
   error: string;
@@ -86,7 +88,13 @@ export default function MatchingPresetForm({
             {backLabel}
           </AdminButton>
           <AdminButton type="submit" variant="primary" disabled={submitting || !ready}>
-            {submitting ? '처리 중…' : draft.baseId ? '새 버전 저장' : '프리셋 저장'}
+            {submitting
+              ? '처리 중…'
+              : editing
+                ? '수정 저장'
+                : draft.baseId
+                  ? '새 버전 저장'
+                  : '프리셋 저장'}
           </AdminButton>
         </div>
       </fieldset>

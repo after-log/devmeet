@@ -24,13 +24,13 @@ export const matchingWeights = [
 
 export function createMatchingPresetDraft(
   preset?: MatchingPreset,
-  asVersion = false,
+  mode: 'copy' | 'version' | 'edit' = 'copy',
 ): MatchingPresetDraft {
   return preset
     ? {
-        baseId: asVersion ? preset.id : null,
-        name: asVersion ? preset.name : `${preset.name.slice(0, 57)} 복사`,
-        description: preset.legacyScoring ? '' : preset.description,
+        baseId: mode === 'version' ? preset.id : null,
+        name: mode === 'copy' ? `${preset.name.slice(0, 57)} 복사` : preset.name,
+        description: preset.legacyScoring && mode === 'copy' ? '' : preset.description,
         valuesWeight: preset.legacyScoring ? 40 : preset.valuesWeight,
         meetingWeight: preset.legacyScoring ? 30 : preset.meetingWeight,
         contactWeight: preset.legacyScoring ? 30 : preset.contactWeight,
