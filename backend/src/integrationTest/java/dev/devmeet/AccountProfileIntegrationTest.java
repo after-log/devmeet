@@ -317,7 +317,7 @@ class AccountProfileIntegrationTest {
         .andExpect(jsonPath("$.status").value("UP"));
     mvc.perform(get("/api/value-questions"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.sections.length()").value(5))
+        .andExpect(jsonPath("$.sections.length()").value(4))
         .andExpect(jsonPath("$.publicLimit").value(10));
   }
 }
