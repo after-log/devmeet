@@ -90,6 +90,7 @@ export interface Recommendations {
   liked: string[];
   remaining: number;
   day: string;
+  nextRefreshAt?: string;
 }
 
 export interface Connections {

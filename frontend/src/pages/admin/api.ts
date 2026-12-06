@@ -48,6 +48,10 @@ export const adminApi = {
   matching: () => adminRequest<MatchingSettings>('/matching'),
   createMatchingPreset: (draft: MatchingPresetDraft) =>
     adminRequest<MatchingPreset>('/matching', 'POST', draft),
+  editMatchingPreset: (id: string, draft: MatchingPresetDraft) =>
+    adminRequest<MatchingPreset>('/matching/' + id, 'PUT', draft),
+  updateMatchingSchedule: (time: string) =>
+    adminRequest<void>('/matching/schedule', 'PUT', { time }),
   deleteMatchingPreset: (id: string) => adminRequest<void>('/matching/' + id, 'DELETE'),
   activateMatchingPreset: (id: string) => adminRequest<void>('/matching/active', 'PUT', { id }),
   statistics: (days: 7 | 30) => adminRequest<AdminStatistics>('/statistics?days=' + days),

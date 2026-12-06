@@ -23,9 +23,9 @@ export default function MatchingSettingsGuide() {
               <Copy size={17} /> 프리셋이란?
             </h2>
             <p className="text-sm leading-relaxed text-neutral-600">
-              추천 항목과 가중치를 묶어 저장한 설정입니다. 저장과 적용은 별도이며, 수정하면 새
-              버전으로 남습니다. 적용 후 새로 생성되는 추천부터 사용하고, 이전 버전을 다시 적용할
-              수도 있습니다.
+              추천 항목과 가중치를 묶어 저장한 설정입니다. 새 프리셋은 저장 후 선택해서 적용합니다.
+              운영 중인 프리셋을 수정하면 이후 생성되는 추천부터 반영되고, 이전 버전의 성과는 기록에
+              남습니다.
             </p>
           </div>
         </Panel>

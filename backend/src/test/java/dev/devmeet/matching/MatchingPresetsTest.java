@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class MatchingPresetsTest {
   private MatchingPresets.Preset preset(int values,int meeting,int contact,boolean legacy) {
-    return new MatchingPresets.Preset("id","series",1,"test","",values,meeting,contact,legacy,Instant.EPOCH,null);
+    return new MatchingPresets.Preset("id","series",1,"test","",values,meeting,contact,legacy,Instant.EPOCH,null,null);
   }
   private Profile profile(String meeting,String contact,Map<String,ValueAnswer> answers) {
     var view=mock(ProfileRequest.class);

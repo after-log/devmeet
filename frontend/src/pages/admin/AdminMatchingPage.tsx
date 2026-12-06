@@ -5,6 +5,7 @@ import MatchingPresetLibrary from './components/MatchingPresetLibrary';
 import MatchingPresetPerformance from './components/MatchingPresetPerformance';
 import MatchingSettingsFeedback from './components/MatchingSettingsFeedback';
 import MatchingSettingsGuide from './components/MatchingSettingsGuide';
+import MatchingScheduleForm from './components/MatchingScheduleForm';
 import MatchingPresetDialogs from './dialogs/MatchingPresetDialogs';
 import useMatchingSettings from './hooks/useMatchingSettings';
 import useMatchingPresetDialogs from './hooks/useMatchingPresetDialogs';
@@ -30,18 +31,29 @@ export default function AdminMatchingPage() {
           </AdminButton>
           <AdminButton
             disabled={dialogs.busy || !settings.data}
-            onClick={(event) => dialogs.startDraft(undefined, false, event.currentTarget)}
+            onClick={(event) => dialogs.startDraft(undefined, 'copy', event.currentTarget)}
           >
             <Plus size={16} /> 새 프리셋
           </AdminButton>
         </div>
       </div>
+      {settings.data?.refreshTime && settings.data.nextRefreshAt && (
+        <MatchingScheduleForm
+          time={settings.data.refreshTime}
+          nextRefreshAt={settings.data.nextRefreshAt}
+          saving={settings.schedule.isPending}
+          error={settings.schedule.error?.message ?? ''}
+          saved={settings.schedule.isSuccess}
+          onSave={(time, onSuccess) => settings.schedule.mutate(time, { onSuccess })}
+        />
+      )}
       {settings.activePreset && (
         <ActiveMatchingPreset
           preset={settings.activePreset}
           busy={dialogs.busy}
           loading={settings.loading}
-          onClone={(trigger) => dialogs.startDraft(settings.activePreset, false, trigger)}
+          onClone={(trigger) => dialogs.startDraft(settings.activePreset, 'copy', trigger)}
+          onEdit={(trigger) => dialogs.startDraft(settings.activePreset, 'edit', trigger)}
           onSelect={dialogs.openPicker}
         />
       )}
@@ -57,6 +69,8 @@ export default function AdminMatchingPage() {
         presets={settings.visiblePresets}
         activeId={settings.data?.activeId ?? ''}
         heading={dialogs.libraryTitle}
+        busy={dialogs.busy}
+        onEdit={(preset, trigger) => dialogs.startDraft(preset, 'edit', trigger)}
       />
       <MatchingPresetPerformance data={settings.data} />
       <MatchingPresetDialogs settings={settings} state={dialogs} />

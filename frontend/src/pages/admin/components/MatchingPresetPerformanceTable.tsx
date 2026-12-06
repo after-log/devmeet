@@ -28,9 +28,9 @@ export default function MatchingPresetPerformanceTable({
           <>
             <strong>{preset.name}</strong>
             <span className="ml-2 text-xs text-neutral-500">v{preset.version}</span>
-            {preset.deletedAt && (
+            {(preset.deletedAt || preset.supersededAt) && (
               <span className="ml-2 rounded bg-neutral-100 px-2 py-1 text-xs text-neutral-500">
-                삭제됨
+                {preset.deletedAt ? '삭제됨' : '수정 전'}
               </span>
             )}
           </>

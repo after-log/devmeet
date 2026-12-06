@@ -40,6 +40,7 @@ interface AppState {
   people: Person[];
   liked: string[];
   remaining: number;
+  nextRefreshAt: string | null;
   index: number;
   connections: Connections;
   demoMessages: Record<string, Message[]>;
@@ -72,6 +73,7 @@ export const useApp = create<AppState>()((set, get) => ({
   people: [],
   liked: [],
   remaining: 3,
+  nextRefreshAt: null,
   index: 0,
   connections: emptyConnections(),
   demoMessages: {},
@@ -93,6 +95,7 @@ export const useApp = create<AppState>()((set, get) => ({
         people: r.people,
         liked: r.liked,
         remaining: r.remaining,
+        nextRefreshAt: r.nextRefreshAt ?? null,
         connections,
         index: Math.min(s.index, Math.max(0, r.people.length - 1)),
         user,
@@ -107,7 +110,13 @@ export const useApp = create<AppState>()((set, get) => ({
           await clearQueryScope('member');
           queryClient.setQueryData(sessionQuery.queryKey, { user: null });
         }
-        set({ user: null, people: [], liked: [], connections: emptyConnections() });
+        set({
+          user: null,
+          people: [],
+          liked: [],
+          nextRefreshAt: null,
+          connections: emptyConnections(),
+        });
       }
     }
   },
@@ -136,6 +145,7 @@ export const useApp = create<AppState>()((set, get) => ({
     set({
       demoValueAnswers: {},
       demo: true,
+      nextRefreshAt: null,
       people: demoPeople,
       liked: [],
       remaining: 3,
@@ -148,6 +158,7 @@ export const useApp = create<AppState>()((set, get) => ({
   exitDemo: () => {
     set({
       demo: false,
+      nextRefreshAt: null,
       people: [],
       liked: [],
       remaining: 3,
@@ -168,6 +179,7 @@ export const useApp = create<AppState>()((set, get) => ({
     queryClient.setQueryData(sessionQuery.queryKey, { user: null });
     set({
       user: null,
+      nextRefreshAt: null,
       people: [],
       liked: [],
       remaining: 3,

@@ -5,14 +5,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const format = (left: number) =>
   `${pad(Math.floor(left / 3600))}:${pad(Math.floor((left % 3600) / 60))}:${pad(left % 60)}`;
 
-/** 내일 추천까지 남은 시간을 픽셀 숫자로 보여 준다. 초 단위만 조용히 바뀐다. */
-const PixelCountdown = ({ label = '내일 새 추천까지' }: { label?: string }) => {
+const secondsUntilRefresh = (nextRefreshAt: string | null) => {
+  const next = nextRefreshAt ? Date.parse(nextRefreshAt) : NaN;
+  if (Number.isNaN(next)) return secondsToKstMidnight();
+  return Math.max(0, Math.ceil((next - Date.now()) / 1000));
+};
+
+/** 다음 추천까지 남은 시간을 픽셀 숫자로 보여 준다. */
+const PixelCountdown = ({ nextRefreshAt }: { nextRefreshAt: string | null }) => {
+  const label = '새 추천까지';
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [left, setLeft] = useState(secondsToKstMidnight);
+  const [left, setLeft] = useState(() => secondsUntilRefresh(nextRefreshAt));
   useEffect(() => {
-    const id = setInterval(() => setLeft(secondsToKstMidnight()), 1000);
+    const update = () => setLeft(secondsUntilRefresh(nextRefreshAt));
+    update();
+    const id = setInterval(update, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [nextRefreshAt]);
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx) return;
