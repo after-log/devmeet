@@ -47,12 +47,11 @@ const QUESTIONS: Question[] = [
     id: 'role',
     title: (
       <>
-        어떤 인연을
+        개발자로
         <br />
-        찾고 있나요?
+        일하고 있나요?
       </>
     ),
-    hint: '나에게 맞는 사람을 소개하는 데 써요.',
     fields: ['role'],
     auto: true,
   },
@@ -87,7 +86,7 @@ const QUESTIONS: Question[] = [
     id: 'contact',
     title: (
       <>
-        연락은 어떤 리듬이
+        어떻게 연락하는 게
         <br />
         편한가요?
       </>
@@ -95,11 +94,11 @@ const QUESTIONS: Question[] = [
     fields: ['contact'],
     auto: true,
   },
-  { id: 'preference', title: '어떤 사람을 만나고 싶나요?', fields: [], auto: true, devOnly: true },
+  { id: 'preference', title: '어떤 직군의 분을 만나고 싶나요?', fields: [], auto: true, devOnly: true },
   {
     id: 'habits',
     title: '생활 습관을 알려 주세요.',
-    hint: '서로 맞는지 보는 데 써요.',
+    hint: '흡연, 음주, 종교를 하나씩 골라 주세요.',
     fields: ['smoking', 'drinking', 'religion'],
   },
   {
@@ -111,7 +110,7 @@ const QUESTIONS: Question[] = [
   {
     id: 'intro',
     title: '나를 소개해 주세요.',
-    hint: '추천받은 사람에게 보여요.',
+    hint: '함께 해 보고 싶은 데이트를 적어 보세요.',
     fields: ['intro'],
   },
 ];
@@ -120,13 +119,13 @@ const ROLE_OPTIONS = [
   {
     value: 'developer',
     title: '저는 개발자예요',
-    description: '개발자와 비개발자를 소개받을 수 있어요.',
+    description: '다른 개발자도, 다른 직군의 분도 만날 수 있어요.',
     Icon: Keyboard,
   },
   {
     value: 'non-developer',
-    title: '개발자를 만나고 싶어요',
-    description: '개발자 역할을 선택한 분을 소개해요.',
+    title: '저는 개발자가 아니에요',
+    description: 'GitHub 인증을 마친 개발자를 소개해 드려요.',
     Icon: Sparkles,
   },
 ] as const;
@@ -364,7 +363,7 @@ const OnboardingPage = () => {
           ))}
         </div>
         <p className="footnote mt-5 text-left">
-          개발자는 가입 뒤 내 정보에서 GitHub 인증을 할 수 있어요.
+          개발자는 가입 후 내 정보에서 GitHub 인증을 마쳐야 추천을 받을 수 있어요.
         </p>
       </>
     ),
@@ -461,7 +460,7 @@ const OnboardingPage = () => {
             className="min-h-36"
             maxLength={1000}
             autoFocus
-            placeholder="주말엔 뭘 하는지, 요즘 빠져 있는 것, 어떤 사람과 잘 맞는지 들려주세요."
+            placeholder="주말엔 동네 빵집을 찾아다녀요. 같이 빵 사서 한강에 피크닉 가실래요?"
             {...form.register('intro', {
               onChange: (event) => setDraft({ intro: event.target.value }),
             })}
