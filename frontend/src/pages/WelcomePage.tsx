@@ -95,11 +95,6 @@ const IntroSlides = () => {
       onTouchEnd={onTouchEnd}
     >
       <div className="tour-top">
-        {step < LAST && (
-          <button type="button" className="tour-skip" onClick={() => go(LAST)}>
-            건너뛰기
-          </button>
-        )}
         <div className="tour-dots" aria-label="소개 순서">
           {SLIDES.map((item, index) => (
             <button
@@ -130,9 +125,14 @@ const IntroSlides = () => {
 
       <div className="tour-actions">
         {step < LAST ? (
-          <button type="button" className="tour-next" onClick={() => go(step + 1)}>
-            다음
-          </button>
+          <>
+            <button type="button" className="tour-next" onClick={() => go(step + 1)}>
+              다음
+            </button>
+            <button type="button" className="tour-skip" onClick={() => go(LAST)}>
+              건너뛰기
+            </button>
+          </>
         ) : (
           <>
             <SocialButtons />
