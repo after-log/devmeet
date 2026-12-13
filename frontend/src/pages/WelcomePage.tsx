@@ -12,22 +12,22 @@ const secondaryAction =
 const SLIDES: { title: string; lead: string[]; scene: SceneName }[] = [
   {
     title: '새로운 연결',
-    lead: ['개발자와 개발자를 만나고 싶은', '사람을 위한, 하루 세 번의 가능성.'],
+    lead: ['개발자, 그리고 개발자를', '만나고 싶은 사람을 이어 줘요.'],
     scene: 'welcome',
   },
   {
+    title: '진짜 개발자',
+    lead: ['개발자는 GitHub로 확인된', '사람만 추천에 나와요.'],
+    scene: 'profile',
+  },
+  {
     title: '하루 세 사람',
-    lead: ['매일 세 사람만 소개해요.', '소개는 그날 하루 동안 유지돼요.'],
+    lead: ['연락하고 만나는 리듬이 맞는', '세 사람을 매일 골라 드려요.'],
     scene: 'discover',
   },
   {
-    title: '리듬이 맞는 사람',
-    lead: ['만남과 연락의 리듬이 맞는', '사람을 먼저 보여 줘요.'],
-    scene: 'chat',
-  },
-  {
     title: '서로 좋아요면 대화',
-    lead: ['서로 좋아요를 보냈을 때만', '대화가 열려요.'],
+    lead: ['둘 다 좋아요를 눌러야 대화가 열려요.', '원하지 않는 메시지는 오지 않아요.'],
     scene: 'like',
   },
 ];
