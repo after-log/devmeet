@@ -40,7 +40,8 @@
   /* 서브색: 강조용 흰색 (예전 주황 #e8554a) */
   --color-sub: #ffffff;
   --color-danger: #e8554a;
-  --color-page: #18191b;
+  /* 앱 바깥 배경: 앱 영역(canvas)보다 확실히 어둡게 */
+  --color-page: #0c0d0f;
   --color-nav: #242529f5;
   --color-line: #363940;
   --color-line-strong: #43464e;
@@ -1009,7 +1010,7 @@
     @apply grid min-h-4.75 min-w-4.75 place-items-center rounded-md bg-point px-1 font-mono text-[10px] text-on-accent;
   }
   .chat-detail-layout {
-    @apply flex h-dvh min-h-0 flex-col overflow-hidden min-[650px]:h-[calc(100dvh-35px)] min-[650px]:min-h-0;
+    @apply flex h-dvh min-h-0 flex-col overflow-hidden;
   }
   .chat-detail-layout > header {
     @apply shrink-0;
