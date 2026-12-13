@@ -27,8 +27,8 @@ const SLIDES: { title: string; lead: [string, string]; closing?: string; scene: 
     scene: 'discover',
   },
   {
-    title: '서로 원할 때만 열리는 채팅',
-    lead: ['두 사람 모두 좋아요를 보낸 뒤에만', '주고받을 수 있는 메시지'],
+    title: '마음이 통하면 찌릿',
+    lead: ['내가 좋아요를 보낸 사람도', '나를 좋아한다는 걸 알게 된 순간'],
     scene: 'like',
   },
 ];
