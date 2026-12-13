@@ -116,7 +116,7 @@ const IntroSlides = () => {
           {slide.title}
           <i aria-hidden="true">.</i>
         </h2>
-        <p className="tour-lead break-keep text-balance">
+        <p className="tour-lead text-balance break-keep">
           {slide.lead[0]}
           <br />
           {slide.lead[1]}
@@ -125,6 +125,11 @@ const IntroSlides = () => {
         <PageScene name={slide.scene} className="tour-scene" />
       </div>
 
+      {/* 버튼은 화면 아래에 늘 붙어 있다. 그 높이만큼 빈 자리를 둬 그림이 가리지 않게 한다 */}
+      <div
+        className={step < LAST ? 'tour-actions-space' : 'tour-actions-space last'}
+        aria-hidden="true"
+      />
       <div className="tour-actions">
         {step < LAST ? (
           <>
@@ -188,8 +193,7 @@ const SignedUpWelcome = () => {
       </h2>
       <p className="onboard-lead">
         어떤 데이트를 좋아하는지 알려 주세요.
-        <br />
-        잘 맞는 분을 찾는 데 도움이 돼요.
+        <br />잘 맞는 분을 찾는 데 도움이 돼요.
       </p>
       <PageScene name="welcome" className="mt-6" />
       <ul className="checks">

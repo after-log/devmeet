@@ -685,8 +685,15 @@
   .tour-scene .page-scene-sprite {
     width: min(100%, 360px);
   }
+  /* 소개 화면 버튼: 화면 아래 고정. 앱 폭(480px) 안에서만 붙는다 */
   .tour-actions {
-    @apply pt-4 pb-2;
+    @apply fixed bottom-0 z-5 -mx-6 w-120 max-w-full bg-linear-to-t from-canvas from-80% to-transparent px-6 pt-6 pb-[max(12px,env(safe-area-inset-bottom))] max-[480px]:-mx-5 max-[480px]:w-full max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
+  }
+  .tour-actions-space {
+    @apply h-36 shrink-0;
+  }
+  .tour-actions-space.last {
+    @apply h-56;
   }
   .tour-next {
     @apply min-h-14 w-full rounded-full border border-line-strong bg-transparent text-base font-semibold text-fg transition-colors hover:bg-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-point;
