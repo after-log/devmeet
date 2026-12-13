@@ -4,7 +4,6 @@ import AppLayout from '@/components/layout/AppLayout';
 import { useApp } from './stores/app';
 import WelcomePage from './pages/WelcomePage';
 import AuthPage from './pages/AuthPage';
-import RecoveryPage from './pages/RecoveryPage';
 import OnboardingPage from './pages/OnboardingPage';
 import TodayPage from './pages/TodayPage';
 import PersonPage from './pages/PersonPage';
@@ -40,7 +39,7 @@ const App = () => (
       <Route path="auth/:mode" element={<AuthPage />} />
       <Route path="auth/forgot" element={<Navigate to="/auth/login" replace />} />
       <Route path="auth/reset" element={<Navigate to="/auth/login" replace />} />
-      <Route path="auth/verify" element={<RecoveryPage />} />
+      <Route path="auth/verify" element={<Navigate to="/" replace />} />
       <Route path="onboarding" element={<OnboardingPage />} />
       <Route
         path="today"

@@ -1,13 +1,6 @@
 import { z } from 'zod';
 import { parseForm } from './forms';
-import {
-  adminLoginSchema,
-  loginSchema,
-  recoveryEmailSchema,
-  registrationSchema,
-  resetPasswordSchema,
-  verificationTokenSchema,
-} from './auth';
+import { adminLoginSchema, loginSchema, registrationSchema } from './auth';
 import {
   companyDomainActivationSchema,
   companyDomainRegistrationSchema,
@@ -39,9 +32,6 @@ const routes: { method: string; path: RegExp; schema: z.ZodType }[] = [
   { method: 'POST', path: /^\/work-email\/request$/, schema: workEmailRequestSchema },
   { method: 'POST', path: /^\/work-email\/verify$/, schema: workEmailCodeSchema },
   { method: 'POST', path: /^\/work-email\/company-review$/, schema: companyEmailReviewSchema },
-  { method: 'POST', path: /^\/auth\/password\/request$/, schema: recoveryEmailSchema },
-  { method: 'POST', path: /^\/auth\/password\/reset$/, schema: resetPasswordSchema },
-  { method: 'POST', path: /^\/auth\/email\/verify$/, schema: verificationTokenSchema },
   { method: 'POST', path: /^\/messages\/[^/]+$/, schema: messageSchema },
   { method: 'POST', path: /^\/report$/, schema: reportSchema },
   { method: 'POST', path: /^\/(?:likes|block)$/, schema: targetSchema },

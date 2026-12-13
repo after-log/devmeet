@@ -198,7 +198,7 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 
 - `useMemberSession`: 세션과 추천·연결 조회, 초기 진입 준비 및 30초 갱신
 - `useProfileMutations`, `useSafetyMutations`: 프로필·가치관·사진, 차단·신고
-- `useWorkEmail`, `useWorkEmailMutations`, `useSocialAuth`, `useRecovery`: 인증
+- `useWorkEmail`, `useWorkEmailMutations`, `useSocialAuth`: 인증
 - `useChatRooms`, `useChatActions`: 대화 조회·전송·이전 기록, SSE 갱신과 메시지 중복 병합
 - 관리자 `hooks`: 세션, 회원/신고/문항, 통계, 기업 인증, 매칭 설정
 
