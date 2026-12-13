@@ -478,7 +478,14 @@
     @apply rounded-full bg-point px-2 py-0.5 text-[11px] font-semibold text-on-accent;
   }
   .btn.person-cta {
-    @apply mb-6 min-h-14 w-full rounded-full text-base;
+    @apply min-h-14 w-full rounded-full text-base;
+  }
+  /* 화면 아래 고정 버튼 자리: 앱 폭(480px) 안에서만 붙는다 */
+  .person-cta-space {
+    @apply h-24;
+  }
+  .person-cta-bar {
+    @apply fixed bottom-0 z-5 -mx-6 w-120 max-w-full bg-linear-to-t from-canvas from-70% to-transparent px-6 pt-6 pb-[max(16px,env(safe-area-inset-bottom))] max-[480px]:-mx-5 max-[480px]:w-full max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
   }
   .profile {
     @apply overflow-hidden rounded-xl border border-border bg-canvas;
