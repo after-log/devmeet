@@ -658,6 +658,52 @@
   .onboard-lead {
     @apply mb-6 text-[13px] leading-[1.8] text-fg-3;
   }
+  /* 처음 온 사람 소개: 위 점 · 큰 제목(끝 점만 초록) · 설명 · 아래 픽셀 그림 · 아래 버튼 */
+  .tour {
+    @apply flex min-h-[calc(100dvh-160px)] flex-col max-[480px]:min-h-[calc(100dvh-110px)];
+  }
+  .tour-top {
+    @apply flex min-h-10 items-center;
+  }
+  .tour-skip {
+    @apply -ml-1 rounded-md px-1 py-2 text-sm text-fg-3 hover:text-fg focus-visible:outline-2 focus-visible:outline-point;
+  }
+  .tour-dots {
+    @apply ml-auto flex items-center;
+  }
+  .tour-dots button {
+    @apply grid h-8 min-w-5 place-items-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-point;
+  }
+  .tour-dots span {
+    @apply block size-2 rounded-full bg-line-strong transition-all duration-300;
+  }
+  .tour-dots button[aria-current='step'] span {
+    @apply w-5 bg-fg;
+  }
+  .tour-slide {
+    @apply flex flex-1 flex-col pt-9 motion-safe:animate-[onboard-in_.32s_ease-out];
+  }
+  .tour-title {
+    @apply m-0 font-display text-[40px] leading-[1.15] tracking-[-.01em] break-keep max-[360px]:text-[34px];
+  }
+  .tour-title i {
+    @apply text-point not-italic;
+  }
+  .tour-lead {
+    @apply mt-5 mb-0 text-base leading-[1.75] text-fg-2;
+  }
+  .tour-scene {
+    @apply mt-auto mb-2 pt-6;
+  }
+  .tour-scene .page-scene-sprite {
+    width: min(100%, 360px);
+  }
+  .tour-actions {
+    @apply pt-4 pb-2;
+  }
+  .tour-next {
+    @apply min-h-14 w-full rounded-full border border-line-strong bg-transparent text-base font-semibold text-fg transition-colors hover:bg-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-point;
+  }
   /* 프로필 만들기: 한 화면에 질문 하나 */
   .onboard {
     @apply flex min-h-[calc(100dvh-108px)] flex-col max-[480px]:min-h-[calc(100dvh-100px)];
