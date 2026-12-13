@@ -299,10 +299,10 @@
   .cover-frame.dragging .cover-arrow {
     @apply cursor-grabbing;
   }
-  /* PC: 카드 왼쪽·오른쪽 절반에 마우스를 올리면 커서가 ‹ › 동그라미로 바뀌고, 누르면 넘어간다.
-     아래쪽 이름 부분은 그대로 눌러 프로필을 연다. 터치 화면에서는 숨긴다 */
+  /* PC: 카드 왼쪽·오른쪽 가장자리(각 28%)에 마우스를 올리면 커서가 ‹ › 동그라미로 바뀌고, 누르면 넘어간다.
+     가운데와 아래쪽 이름 부분은 그대로 눌러 프로필 상세를 연다. 터치 화면에서는 숨긴다 */
   .cover-arrow {
-    @apply absolute top-0 bottom-[30%] z-20 grid w-1/2 place-items-center rounded-none border-0 bg-transparent p-0 text-white shadow-none [@media(hover:none)]:hidden;
+    @apply absolute top-0 bottom-[30%] z-20 grid w-[28%] place-items-center rounded-none border-0 bg-transparent p-0 text-white shadow-none [@media(hover:none)]:hidden;
   }
   .cover-arrow svg {
     @apply opacity-0 drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)];
