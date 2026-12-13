@@ -4,7 +4,7 @@ import type { Person, Role } from '@/types';
 
 const photo = (id: string) =>
   `https://images.unsplash.com/photo-${id}?w=800&q=80&auto=format&fit=crop&crop=faces`;
-export const demoProfilePhoto = photo('1535713875002-d1d0cf377fde');
+export const demoProfilePhoto = new URL('./demo-photos/self.jpg', import.meta.url).href;
 const W = [
   '1494790108377-be9c29b29330',
   '1534528741775-53994a69daeb',
@@ -149,6 +149,8 @@ export const members: Member[] = [
 ];
 
 /** 화면 둘러보기용 가상 인물 3명 */
-export const demoPeople: Person[] = [members[1], members[13], members[6]].map(
-  ({ likesYou: _l, joined: _j, ...p }) => p,
-);
+export const demoPeople: Person[] = [
+  { ...members[1], photo: new URL('./demo-photos/riverside.jpg', import.meta.url).href },
+  { ...members[3], photo: new URL('./demo-photos/tram-stop.jpg', import.meta.url).href },
+  { ...members[6], photo: new URL('./demo-photos/cafe.jpg', import.meta.url).href },
+].map(({ likesYou: _l, joined: _j, ...p }) => p);
