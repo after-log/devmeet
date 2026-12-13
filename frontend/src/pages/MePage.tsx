@@ -33,7 +33,7 @@ const MePage = () => {
       <div className="profile-self">
         <div className="shrink-0">
           <Avatar
-            person={{ name, photo: p?.photos?.[0] || p?.photo || (demo ? demoProfilePhoto : '') }}
+            person={{ name, photo: demo ? demoProfilePhoto : p?.photos?.[0] || p?.photo || '' }}
             size={56}
           />
         </div>
