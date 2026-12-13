@@ -140,18 +140,20 @@ const PersonPage = () => {
           )}
         </section>
       </article>
-      {matched ? (
-        <button className="btn person-cta" onClick={() => navigate(`/chat/${p.id}`)}>
-          대화하기 <ArrowRight className="ico" aria-hidden="true" />
-        </button>
-      ) : (
-        <span className="mt-8 block">
-          <LikeButton person={p} disabled={sent || !inToday} className="btn person-cta" />
-        </span>
-      )}
       {!inToday && !sent && !matched && (
         <p className="footnote">오늘의 추천에 포함된 사람에게만 좋아요를 보낼 수 있어요.</p>
       )}
+      {/* 대화하기·좋아요 버튼은 화면 아래에 늘 붙어 있다 */}
+      <div className="person-cta-space" aria-hidden="true" />
+      <div className="person-cta-bar">
+        {matched ? (
+          <button className="btn person-cta" onClick={() => navigate(`/chat/${p.id}`)}>
+            대화하기 <ArrowRight className="ico" aria-hidden="true" />
+          </button>
+        ) : (
+          <LikeButton person={p} disabled={sent || !inToday} className="btn person-cta" />
+        )}
+      </div>
     </>
   );
 };
