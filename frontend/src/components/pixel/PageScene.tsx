@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 
 const labels = {
-  discover: '헤드폰을 쓴 사람과 안경을 쓴 사람이 손을 흔드는 모습',
-  like: '두 사람 사이에 떠오른 하트 편지',
+  discover: '긴 머리 여성과 안경을 쓴 남성이 손을 흔드는 모습',
+  like: '여성에게서 남성에게로 천천히 날아가는 하트',
   chat: '말풍선으로 대화하는 두 사람',
-  profile: '내 얼굴과 인증 배지가 담긴 프로필 카드',
-  welcome: '두 사람 사이에서 하트를 띄운 레트로 컴퓨터',
+  profile: '안경 쓴 남성과 인증 배지가 담긴 프로필 카드',
+  welcome: '두 사람 사이에서 하트를 띄운 스마트폰',
 };
 export type SceneName = keyof typeof labels;
 
@@ -15,7 +15,14 @@ const ink = '#101c1a',
   shade = '#87db76';
 const heart = ['01100110', '11111111', '11111111', '01111110', '00111100', '00011000'];
 // All drawing coordinates are whole cells, including the depth offsets.
-function paint(canvas: HTMLCanvasElement, name: SceneName, dx: number, dy: number, beat: number) {
+function paint(
+  canvas: HTMLCanvasElement,
+  name: SceneName,
+  dx: number,
+  dy: number,
+  beat: number,
+  flight: number,
+) {
   const c = canvas.getContext('2d')!;
   const green = getComputedStyle(canvas).backgroundColor;
   const unit = Math.max(1, Math.floor(Math.min(canvas.width / 106, canvas.height / 43)));
@@ -129,18 +136,7 @@ function paint(canvas: HTMLCanvasElement, name: SceneName, dx: number, dy: numbe
     box(-2, 22, 4, 1);
     box(2, 21, 1, 1);
     c.restore();
-    if (girl) {
-      box(-7, 0, 14, 1);
-      for (const s of [-1, 1]) {
-        for (let i = 0; i < 5; i++) box(s * (7 + i), 1 + i, 1, 1, shade);
-        box(s * 12, 7, 1, 10);
-        panel(s * 12 - 2, 13, 5, 9, green);
-        box(s * 12 - 1, 15, 2, 5);
-      }
-    } else {
-      box(10, 18, 1, 3, light);
-      box(10, 21, 1, 1);
-    }
+    box(10, 18, 1, 4, light);
     c.restore();
   }
   const bounce = beat === 1 ? -1 : 0;
@@ -157,7 +153,7 @@ function paint(canvas: HTMLCanvasElement, name: SceneName, dx: number, dy: numbe
     c.rect(25, 8, 29, 28);
     c.clip();
     c.translate(0, 3);
-    person(39, true);
+    person(39, false);
     c.restore();
     box(58, 12, 12, 3);
     box(58, 18, 19, 1);
@@ -179,30 +175,34 @@ function paint(canvas: HTMLCanvasElement, name: SceneName, dx: number, dy: numbe
   c.save();
   c.translate(dx * 2, dy * 2 + bounce);
   if (name === 'welcome') {
-    box(42 - dx, 14 - dy, 26, 17);
-    panel(39, 11, 26, 18);
-    box(42, 14, 20, 11);
-    stamp(48, 16, heart, green);
-    box(60, 26, 3, 1);
-    box(49, 29, 7, 3);
-    box(44, 32, 17, 1);
-    box(46, 33, 17, 1, deep);
-    box(51, 6, 1, 5);
-    box(50, 5, 3, 2);
+    panel(47 - dx, 10 - dy, 15, 26, ink);
+    panel(45, 8, 15, 26, light);
+    box(47, 10, 11, 21);
+    box(50, 10, 5, 1, light);
+    stamp(49, 17, heart, green);
+    box(51, 31, 3, 1);
   } else if (name === 'like') {
-    box(43 - dx, 21 - dy, 24, 14);
-    panel(41, 19, 24, 14);
-    for (let i = 0; i < 10; i++) {
-      box(42 + i, 20 + Math.floor(i * 0.65), 1, 1);
-      box(63 - i, 20 + Math.floor(i * 0.65), 1, 1);
+    // 60 steps in flight, then a short pause before the next heart.
+    if (flight < 68) {
+      const t = Math.min(flight / 60, 1);
+      const x = Math.round(36 + 34 * t);
+      const y = Math.round(31 - 19 * Math.sin(Math.PI * t));
+      const size = flight < 10 || flight >= 51 ? 1 : 2;
+      c.save();
+      c.translate(x - 4 * size, y - 3 * size);
+      c.scale(size, size);
+      for (const [sx, sy] of [
+        [0, 1],
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+      ])
+        stamp(sx, sy, heart, green);
+      stamp(0, 0, heart);
+      box(1, 1, 2, 1, light);
+      c.restore();
+      if (flight >= 60) stamp(x + 3, y - 9, star);
     }
-    box(51, 26, 4, 1);
-    c.save();
-    c.translate(45, 7 + bounce);
-    c.scale(2, 2);
-    stamp(0, 0, heart);
-    box(1, 1, 2, 1, light);
-    c.restore();
   } else if (name === 'chat') {
     panel(39, 7, 22, 12);
     box(43, 18, 4, 2);
@@ -256,7 +256,10 @@ export default function PageScene({
       y = 0,
       beat = 0;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const draw = () => paint(el, name, x, y, beat);
+    const steps = name === 'like' ? 4 : 1;
+    let frame = 0;
+    const draw = () => paint(el, name, x, y, beat, reduced.matches ? 30 : frame % 80);
+    reduced.addEventListener('change', draw);
     const observer = new ResizeObserver(() => {
       el.width = Math.round(el.clientWidth * devicePixelRatio);
       el.height = Math.round(el.clientHeight * devicePixelRatio);
@@ -279,11 +282,13 @@ export default function PageScene({
     el.addEventListener('pointercancel', reset);
     const timer = setInterval(() => {
       if (!reduced.matches && !document.hidden) {
-        beat = (beat + 1) % 12;
+        frame++;
+        beat = Math.floor(frame / steps) % 12;
         draw();
       }
-    }, 220);
+    }, 220 / steps);
     return () => {
+      reduced.removeEventListener('change', draw);
       observer.disconnect();
       clearInterval(timer);
       el.removeEventListener('pointermove', move);
