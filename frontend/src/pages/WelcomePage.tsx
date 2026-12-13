@@ -22,8 +22,8 @@ const SLIDES: { title: string; lead: [string, string]; closing?: string; scene: 
     scene: 'profile',
   },
   {
-    title: '연락 스타일이 맞는 사람',
-    lead: ['얼마나 자주 만나고 싶은지도 고려해', '하루 세 명씩 추천'],
+    title: '하루 세 명, 나와 잘 맞는 사람',
+    lead: ['연애 가치관과 생활 습관을 고려해', '매일 세 명씩 소개'],
     scene: 'discover',
   },
   {
