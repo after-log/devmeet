@@ -564,39 +564,18 @@
   .eyebrow {
     @apply mt-0 mb-3.75 font-mono text-xs leading-[normal] tracking-normal text-fg-4;
   }
-  /* 배경·테두리 없이 페이지 위에 놓는 투명 픽셀 캐릭터. */
   .page-scene {
     @apply m-0 mb-6;
   }
   .page-scene-sprite {
+    display: block;
     width: min(100%, 328px);
-    aspect-ratio: var(--scene-ratio);
+    height: auto;
+    aspect-ratio: 108 / 44;
     margin-inline: auto;
-    background-image: url('/scenes/people-motion.png');
-    background-size: 300% var(--scene-size);
-    background-position: 100% var(--scene-row);
-    background-repeat: no-repeat;
+    background: var(--color-point);
+    border-radius: 12px;
     image-rendering: pixelated;
-    animation: people-scene 2.4s steps(1, end) 2 both;
-  }
-  @keyframes people-scene {
-    0%,
-    24% {
-      background-position: 0% var(--scene-row);
-    }
-    25%,
-    44% {
-      background-position: 50% var(--scene-row);
-    }
-    45%,
-    100% {
-      background-position: 100% var(--scene-row);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .page-scene-sprite {
-      animation: none;
-    }
   }
   .intro {
     @apply mt-3 mb-6.75 text-[13px] text-fg-3;
