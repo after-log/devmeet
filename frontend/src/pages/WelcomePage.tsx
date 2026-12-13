@@ -9,25 +9,26 @@ const secondaryAction =
   'inline-flex min-h-10 items-center rounded-sm text-xs text-fg-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-point';
 
 /** 처음 온 사람에게 한 장씩 보여 주는 소개. 제목 끝 점만 초록으로 강조한다 */
-const SLIDES: { title: string; lead: string[]; scene: SceneName }[] = [
+const SLIDES: { title: string; lead: [string, string]; closing?: string; scene: SceneName }[] = [
   {
-    title: '새로운 연결',
-    lead: ['개발자, 그리고 개발자를', '만나고 싶은 사람을 이어 줘요.'],
+    title: '개발자와의 소개팅',
+    lead: ['같은 일을 해서 더 잘 통하는 사람도', '다른 일을 해서 더 궁금한 사람도'],
+    closing: '서로의 하루가 궁금해지는 만남',
     scene: 'welcome',
   },
   {
-    title: '진짜 개발자',
-    lead: ['개발자는 GitHub로 확인된', '사람만 추천에 나와요.'],
+    title: '한눈에 보이는 GitHub 인증',
+    lead: ['본인 계정 인증을 마친 개발자의', '이름 옆에 표시되는 초록색 배지'],
     scene: 'profile',
   },
   {
-    title: '하루 세 사람',
-    lead: ['연락하고 만나는 리듬이 맞는', '세 사람을 매일 골라 드려요.'],
+    title: '연락 스타일이 맞는 사람',
+    lead: ['얼마나 자주 만나고 싶은지도 고려해', '하루 세 명씩 추천'],
     scene: 'discover',
   },
   {
-    title: '서로 좋아요면 대화',
-    lead: ['둘 다 좋아요를 눌러야 대화가 열려요.', '원하지 않는 메시지는 오지 않아요.'],
+    title: '서로 원할 때만 열리는 채팅',
+    lead: ['두 사람 모두 좋아요를 보낸 뒤에만', '주고받을 수 있는 메시지'],
     scene: 'like',
   },
 ];
@@ -111,14 +112,15 @@ const IntroSlides = () => {
       </div>
 
       <div className="tour-slide" key={step} aria-live="polite">
-        <h2 className="tour-title">
+        <h2 className="tour-title text-balance">
           {slide.title}
           <i aria-hidden="true">.</i>
         </h2>
-        <p className="tour-lead">
+        <p className="tour-lead break-keep text-balance">
           {slide.lead[0]}
           <br />
           {slide.lead[1]}
+          {slide.closing && <span className="mt-7 block">{slide.closing}</span>}
         </p>
         <PageScene name={slide.scene} className="tour-scene" />
       </div>
@@ -180,25 +182,25 @@ const SignedUpWelcome = () => {
   return (
     <>
       <h2 className="onboard-hero">
-        당신의 일상에,
+        프로필을
         <br />
-        새로운 연결.
+        완성해 주세요.
       </h2>
       <p className="onboard-lead">
-        개발자와 개발자를 만나고 싶은 사람을 위한,
+        어떤 데이트를 좋아하는지 알려 주세요.
         <br />
-        하루 세 번의 새로운 가능성.
+        잘 맞는 분을 찾는 데 도움이 돼요.
       </p>
       <PageScene name="welcome" className="mt-6" />
       <ul className="checks">
         <li>
-          <b>01</b>매일 세 사람만 소개하고, 그날 하루 동안 유지돼요
+          <b>01</b>매일 세 명씩 새로 소개해 드려요
         </li>
         <li>
-          <b>02</b>만남·연락의 리듬이 맞는 사람을 먼저 보여 줘요
+          <b>02</b>연락과 데이트 빈도가 비슷한 분부터 소개해요
         </li>
         <li>
-          <b>03</b>서로 좋아요를 보냈을 때만 대화가 열려요
+          <b>03</b>서로 좋아요를 보내면 채팅이 열려요
         </li>
       </ul>
       <div className="mt-4 space-y-2">
