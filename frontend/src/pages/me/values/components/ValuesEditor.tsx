@@ -14,7 +14,7 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
     answered,
     total,
     publicCount,
-    saving,
+    isPending,
     update,
     togglePublic,
     saveProps,
@@ -64,7 +64,7 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
               question={question}
               index={index}
               answer={answers[question.id]}
-              saving={saving}
+              isPending={isPending}
               onChoice={(choice) => update(question.id, { choice })}
               onTogglePublic={() => togglePublic(question.id)}
             />
@@ -81,7 +81,11 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
         )}
       </div>
 
-      <ValuesSaveBar publicCount={publicCount} saving={saving} {...saveProps} />
+      <ValuesSaveBar
+        publicCount={publicCount}
+        isPending={isPending}
+        {...saveProps}
+      />
     </div>
   );
 };

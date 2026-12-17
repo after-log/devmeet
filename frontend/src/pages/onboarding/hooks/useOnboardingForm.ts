@@ -1,3 +1,4 @@
+import { usePhotoUpload } from '@/hooks/queries/profile/usePhotoUpload';
 import { useShallow } from 'zustand/react/shallow';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -9,10 +10,9 @@ import { QUESTIONS } from '../constants/questions';
 import type { OnboardingFormProps } from './useOnboarding';
 
 export const useOnboardingForm = ({
-  saving,
+  isPending,
   save,
   photos,
-  uploadPhoto,
 }: OnboardingFormProps) => {
   const { draft, setDraft, step, setStep } = useOnboardingStore(
     useShallow(({ draft, setDraft, step, setStep }) => ({
@@ -27,7 +27,6 @@ export const useOnboardingForm = ({
       setDraft(splitLocation(draft.location));
   }, [draft.city, draft.location, setDraft]);
   const [error, setError] = useState('');
-  const [uploading, setUploading] = useState(false);
   const questions = QUESTIONS.filter(
     (q) => !q.devOnly || draft.role === 'developer',
   );
@@ -74,9 +73,15 @@ export const useOnboardingForm = ({
     return value === undefined || value === null || String(value).trim() === '';
   }).length;
 
+  const updatePhotos = (next: string[]) => {
+    setDraft({ photos: next, photo: next[0] ?? '' });
+    form.setValue('photos', next, { shouldValidate: attempted });
+  };
+  const uploadPhotos = usePhotoUpload(photos, updatePhotos);
+
   const next = async (event?: FormEvent) => {
     event?.preventDefault();
-    if (uploading || saving) return;
+    if (uploadPhotos.isPending || isPending) return;
     setError('');
     setAttempted(true);
     if (!(await form.trigger(undefined, { shouldFocus: true }))) return;
@@ -93,10 +98,6 @@ export const useOnboardingForm = ({
     form.setValue('district', '', { shouldValidate: attempted });
     setDraft({ city, district: '' });
   };
-  const updatePhotos = (next: string[]) => {
-    setDraft({ photos: next, photo: next[0] ?? '' });
-    form.setValue('photos', next, { shouldValidate: attempted });
-  };
   return {
     question,
     index,
@@ -107,8 +108,8 @@ export const useOnboardingForm = ({
     error,
     form,
     next,
-    saving,
-    uploading,
+    isPending,
+    uploadPhotos,
     fields: {
       form,
       draft,
@@ -118,11 +119,9 @@ export const useOnboardingForm = ({
       selectCity,
       photoProps: {
         photos,
-        uploading,
-        saving,
+        disabled: isPending,
         onChange: updatePhotos,
-        uploadPhoto,
-        onUploadingChange: setUploading,
+        uploadPhotos,
         onError: setError,
         showHint: false,
       },

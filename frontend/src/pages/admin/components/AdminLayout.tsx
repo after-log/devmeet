@@ -10,9 +10,9 @@ import AdminDialogs from '../dialogs/AdminDialogs';
 export default function AdminLayout() {
   const {
     authenticated,
-    booting,
+    isSessionPending,
     loading,
-    busy,
+    isPending,
     username,
     notice,
     error,
@@ -30,7 +30,7 @@ export default function AdminLayout() {
         companies: '기업 이메일 인증',
       } as Record<string, string>
     )[pathname.split('/')[2]] ?? '대시보드';
-  if (booting)
+  if (isSessionPending)
     return (
       <AdminSurface className="grid min-h-dvh place-items-center bg-white">
         <p>
@@ -53,14 +53,14 @@ export default function AdminLayout() {
             <span>{username}</span>
             <IconButton
               aria-label="데이터 새로고침"
-              disabled={loading || busy}
+              disabled={loading || isPending}
               onClick={() => void refresh()}
             >
               <RefreshCw size={16} />
             </IconButton>
             <IconButton
               aria-label="로그아웃"
-              disabled={busy}
+              disabled={isPending}
               onClick={() => void logout()}
             >
               <LogOut size={16} />
@@ -83,10 +83,10 @@ export default function AdminLayout() {
               </button>
             </div>
           )}
-          {(loading || busy) && (
+          {(loading || isPending) && (
             <p className="mb-4! text-sm text-neutral-600">
               <PixelLoader
-                label={busy ? '변경 사항 저장 중' : '데이터를 불러오는 중'}
+                label={isPending ? '변경 사항 저장 중' : '데이터를 불러오는 중'}
               />
             </p>
           )}

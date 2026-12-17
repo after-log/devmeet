@@ -24,13 +24,13 @@ export default function AdminMatchingPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <AdminButton
-            disabled={dialogs.busy || settings.loading || !settings.data}
+            disabled={dialogs.isPending || settings.loading || !settings.data}
             onClick={(event) => dialogs.openPicker(event.currentTarget)}
           >
             프리셋 선택
           </AdminButton>
           <AdminButton
-            disabled={dialogs.busy || !settings.data}
+            disabled={dialogs.isPending || !settings.data}
             onClick={(event) =>
               dialogs.startDraft(undefined, 'copy', event.currentTarget)
             }
@@ -43,7 +43,7 @@ export default function AdminMatchingPage() {
         <MatchingScheduleForm
           time={settings.data.refreshTime}
           nextRefreshAt={settings.data.nextRefreshAt}
-          saving={settings.schedule.isPending}
+          isPending={settings.schedule.isPending}
           error={settings.schedule.error?.message ?? ''}
           saved={settings.schedule.isSuccess}
           onSave={(time, onSuccess) =>
@@ -54,7 +54,7 @@ export default function AdminMatchingPage() {
       {settings.activePreset && (
         <ActiveMatchingPreset
           preset={settings.activePreset}
-          busy={dialogs.busy}
+          isPending={dialogs.isPending}
           loading={settings.loading}
           onClone={(trigger) =>
             dialogs.startDraft(settings.activePreset, 'copy', trigger)
@@ -70,14 +70,14 @@ export default function AdminMatchingPage() {
         error={settings.error}
         notice={settings.notice}
         loading={settings.loading}
-        busy={dialogs.busy}
+        isPending={dialogs.isPending}
         refresh={settings.refresh}
       />
       <MatchingPresetLibrary
         presets={settings.visiblePresets}
         activeId={settings.data?.activeId ?? ''}
         heading={dialogs.libraryTitle}
-        busy={dialogs.busy}
+        isPending={dialogs.isPending}
         onEdit={(preset, trigger) =>
           dialogs.startDraft(preset, 'edit', trigger)
         }

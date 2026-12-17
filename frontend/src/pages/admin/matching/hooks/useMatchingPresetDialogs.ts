@@ -15,20 +15,24 @@ const useMatchingPresetDialogs = ({
   data,
   setNotice,
 }: ReturnType<typeof useMatchingSettings>) => {
-  const { mutateAsync: create } = useCreateMatchingPreset();
-  const { mutateAsync: edit } = useEditMatchingPreset();
-  const { mutateAsync: remove } = useDeleteMatchingPreset();
-  const { mutateAsync: activate } = useActivateMatchingPreset();
+  const create = useCreateMatchingPreset();
+  const edit = useEditMatchingPreset();
+  const remove = useDeleteMatchingPreset();
+  const activate = useActivateMatchingPreset();
 
   const [draft, setDraft] = useState<MatchingPresetDraft>(
     createMatchingPresetDraft,
   );
   const [editingPreset, setEditingPreset] = useState<MatchingPreset>();
-  const [busy, setBusy] = useState(false);
+  const isPending =
+    create.isPending ||
+    edit.isPending ||
+    remove.isPending ||
+    activate.isPending;
   const [workspace, setWorkspace] = useState<'edit' | 'select' | null>(null);
   const [selectedPresetId, setSelectedPresetId] = useState('');
   const [workspaceError, setWorkspaceError] = useState('');
-  const [pending, setPending] = useState<Confirmation | null>(null);
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [dialogError, setDialogError] = useState('');
   const libraryTitle = useRef<HTMLHeadingElement>(null);
   const workspaceTitle = useRef<HTMLHeadingElement>(null);
@@ -60,13 +64,12 @@ const useMatchingPresetDialogs = ({
   const save = async (input: MatchingPresetDraft) => {
     if (!isMatchingPresetDraftValid(input) || inFlight.current) return;
     inFlight.current = true;
-    setBusy(true);
     setWorkspaceError('');
     setNotice('');
     try {
       const saved = editingPreset
-        ? await edit({ id: editingPreset.id, draft: input })
-        : await create(input);
+        ? await edit.mutateAsync({ id: editingPreset.id, draft: input })
+        : await create.mutateAsync(input);
       setDraft(createMatchingPresetDraft());
       setSelectedPresetId(saved.id);
       setWorkspace('select');
@@ -81,7 +84,6 @@ const useMatchingPresetDialogs = ({
       );
     } finally {
       inFlight.current = false;
-      setBusy(false);
     }
   };
   const openConfirmation = (
@@ -91,18 +93,17 @@ const useMatchingPresetDialogs = ({
   ) => {
     dialogTrigger.current = trigger;
     setDialogError('');
-    setPending({ action, preset });
+    setConfirmation({ action, preset });
   };
   const confirm = async () => {
-    if (!pending || inFlight.current) return;
-    const { action, preset } = pending;
+    if (!confirmation || inFlight.current) return;
+    const { action, preset } = confirmation;
     inFlight.current = true;
-    setBusy(true);
     setDialogError('');
     setNotice('');
     try {
       if (action === 'delete') {
-        await remove(preset.id);
+        await remove.mutateAsync(preset.id);
         if (draft.baseId === preset.id) setDraft(createMatchingPresetDraft());
         if (selectedPresetId === preset.id)
           setSelectedPresetId(data?.activeId ?? '');
@@ -110,13 +111,13 @@ const useMatchingPresetDialogs = ({
           `${preset.name} v${preset.version}을 삭제했어요. 과거 성과 기록은 유지됩니다.`,
         );
       } else {
-        await activate(preset.id);
+        await activate.mutateAsync(preset.id);
         setWorkspace(null);
         setNotice(
           `${preset.name} v${preset.version}을 적용했어요. 이미 배정된 오늘의 추천은 유지됩니다.`,
         );
       }
-      setPending(null);
+      setConfirmation(null);
     } catch (error) {
       setDialogError(
         error instanceof Error
@@ -125,7 +126,6 @@ const useMatchingPresetDialogs = ({
       );
     } finally {
       inFlight.current = false;
-      setBusy(false);
     }
   };
   const restoreWorkspaceFocus = () => {
@@ -141,10 +141,10 @@ const useMatchingPresetDialogs = ({
     else restoreWorkspaceFocus();
   };
   const closeWorkspace = () => {
-    if (!inFlight.current && !pending) setWorkspace(null);
+    if (!inFlight.current && !confirmation) setWorkspace(null);
   };
   const closeConfirmation = () => {
-    if (!inFlight.current) setPending(null);
+    if (!inFlight.current) setConfirmation(null);
   };
   const cancelEditor = () => {
     if (!inFlight.current)
@@ -153,12 +153,12 @@ const useMatchingPresetDialogs = ({
   return {
     draft,
     editingPreset,
-    busy,
+    isPending,
     workspace,
     selectedPresetId,
     setSelectedPresetId,
     workspaceError,
-    pending,
+    confirmation,
     dialogError,
     libraryTitle,
     workspaceTitle,

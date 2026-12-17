@@ -16,8 +16,8 @@ export default function OnboardingForm(props: OnboardingFormProps) {
     error,
     form,
     next,
-    saving,
-    uploading,
+    isPending,
+    uploadPhotos,
     fields,
   } = useOnboardingForm(props);
   return (
@@ -52,10 +52,10 @@ export default function OnboardingForm(props: OnboardingFormProps) {
           <button
             type="submit"
             className="btn full"
-            disabled={uploading || saving}
+            disabled={uploadPhotos.isPending || isPending}
             aria-disabled={missing > 0}
           >
-            {saving ? (
+            {isPending ? (
               <PixelLoader label="저장 중" />
             ) : (
               <>

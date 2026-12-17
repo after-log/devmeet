@@ -10,13 +10,11 @@ export default function WorkEmailRequestForm({
   status,
   disabled,
   resendSeconds,
-  onBusyChange,
   onComplete,
 }: {
   status: WorkEmailStatus;
   disabled: boolean;
   resendSeconds: number;
-  onBusyChange: (busy: boolean) => void;
   onComplete: (status: WorkEmailStatus) => void;
 }) {
   const { mutateAsync: send } = useRequestWorkEmail();
@@ -31,7 +29,6 @@ export default function WorkEmailRequestForm({
   const submit = form.handleSubmit(async (input) => {
     if (inFlight.current || disabled || resendSeconds > 0) return;
     inFlight.current = true;
-    onBusyChange(true);
     form.clearErrors('root');
     try {
       onComplete(await send(input));
@@ -39,7 +36,6 @@ export default function WorkEmailRequestForm({
       setFormError(form.setError, error);
     } finally {
       inFlight.current = false;
-      onBusyChange(false);
     }
   });
   return (

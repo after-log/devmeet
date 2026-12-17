@@ -10,7 +10,6 @@ export default function WorkEmailCodeForm({
   pending,
   expired,
   disabled,
-  onBusyChange,
   onComplete,
   onRefresh,
   onError,
@@ -18,7 +17,6 @@ export default function WorkEmailCodeForm({
   pending: NonNullable<WorkEmailStatus['pending']>;
   expired: boolean;
   disabled: boolean;
-  onBusyChange: (busy: boolean) => void;
   onComplete: (status: WorkEmailStatus) => void;
   onRefresh: () => Promise<unknown>;
   onError: (message: string) => void;
@@ -32,7 +30,6 @@ export default function WorkEmailCodeForm({
   const submit = form.handleSubmit(async (input) => {
     if (inFlight.current || disabled || expired) return;
     inFlight.current = true;
-    onBusyChange(true);
     onError('');
     try {
       onComplete(await verify(input));
@@ -45,7 +42,6 @@ export default function WorkEmailCodeForm({
       }
     } finally {
       inFlight.current = false;
-      onBusyChange(false);
     }
   });
   return (

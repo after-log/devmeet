@@ -11,7 +11,7 @@ import MatchingWeightField from './MatchingWeightField';
 export default function MatchingPresetForm({
   draft,
   editing,
-  busy,
+  isPending,
   ready,
   error,
   backLabel,
@@ -20,7 +20,7 @@ export default function MatchingPresetForm({
 }: {
   draft: MatchingPresetDraft;
   editing: boolean;
-  busy: boolean;
+  isPending: boolean;
   ready: boolean;
   error: string;
   backLabel: string;
@@ -29,7 +29,7 @@ export default function MatchingPresetForm({
 }) {
   const form = useSchemaForm(matchingPresetSchema, { values: draft });
   const total = matchingWeightTotal(form.watch());
-  const submitting = busy || form.formState.isSubmitting;
+  const submitting = isPending || form.formState.isSubmitting;
   return (
     <form noValidate onSubmit={form.handleSubmit(onSave)} className="p-5">
       <FormErrors

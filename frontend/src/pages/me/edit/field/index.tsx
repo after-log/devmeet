@@ -33,8 +33,7 @@ function ProfileFieldForm({
   photoReviewReason?: string;
 }) {
   const config = profileEditFields[field];
-  const { mutateAsync: updateProfileField } = useUpdateProfileField();
-  const { mutateAsync: photo } = usePhotoUpload();
+  const updateProfileField = useUpdateProfileField();
   const navigate = useNavigate();
   const { state } = useLocation();
   const fixedPreference =
@@ -49,14 +48,12 @@ function ProfileFieldForm({
   );
   const [photos, setPhotos] = useState(() => profilePhotos(profile));
   const [error, setError] = useState('');
-  const [uploading, setUploading] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const uploadPhotos = usePhotoUpload(photos, setPhotos);
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (uploading || saving) return;
+    if (uploadPhotos.isPending || updateProfileField.isPending) return;
     setError('');
-    setSaving(true);
     try {
       let input: unknown = value;
       switch (config.kind) {
@@ -78,14 +75,12 @@ function ProfileFieldForm({
           input = photos;
           break;
       }
-      await updateProfileField({ field, value: input });
+      await updateProfileField.mutateAsync({ field, value: input });
       toast('프로필을 저장했어요.');
       if (state?.fromMe || state?.fromProfileEdit) navigate(-1);
       else navigate('/me/edit', { replace: true });
     } catch (error) {
       setError(formErrorMessage(error));
-    } finally {
-      setSaving(false);
     }
   };
 
@@ -103,11 +98,9 @@ function ProfileFieldForm({
             )}
             <ProfilePhotoFields
               photos={photos}
-              saving={saving}
-              uploading={uploading}
+              disabled={updateProfileField.isPending}
               onChange={setPhotos}
-              uploadPhoto={photo}
-              onUploadingChange={setUploading}
+              uploadPhotos={uploadPhotos}
               onError={setError}
             />
           </>
@@ -125,7 +118,7 @@ function ProfileFieldForm({
                 placeholder="시·도 선택"
                 options={Object.keys(REGIONS)}
                 onValueChange={(city) => setLocation({ city, district: '' })}
-                disabled={saving}
+                disabled={updateProfileField.isPending}
               />
             </div>
             <div>
@@ -140,7 +133,7 @@ function ProfileFieldForm({
                 onValueChange={(district) =>
                   setLocation({ ...location, district })
                 }
-                disabled={saving || !location.city}
+                disabled={updateProfileField.isPending || !location.city}
               />
             </div>
           </div>
@@ -153,7 +146,7 @@ function ProfileFieldForm({
             options={config.options}
             value={value}
             onValueChange={setValue}
-            disabled={saving}
+            disabled={updateProfileField.isPending}
           />
         );
       case 'select': {
@@ -169,7 +162,7 @@ function ProfileFieldForm({
               value={value}
               options={value && !hasValue ? [value, ...options] : options}
               onValueChange={setValue}
-              disabled={saving || fixedPreference}
+              disabled={updateProfileField.isPending || fixedPreference}
             />
             {fixedPreference && (
               <p className="mt-2 text-sm text-fg-3">
@@ -187,7 +180,7 @@ function ProfileFieldForm({
             maxLength={1000}
             value={value}
             onChange={(event) => setValue(event.currentTarget.value)}
-            disabled={saving}
+            disabled={updateProfileField.isPending}
           />
         );
       case 'number':
@@ -200,7 +193,7 @@ function ProfileFieldForm({
             max={config.max}
             value={value}
             onChange={(event) => setValue(event.currentTarget.value)}
-            disabled={saving}
+            disabled={updateProfileField.isPending}
           />
         );
       case 'tags':
@@ -213,7 +206,7 @@ function ProfileFieldForm({
               maxLength={config.kind === 'tags' ? 120 : config.maxLength}
               value={value}
               onChange={(event) => setValue(event.currentTarget.value)}
-              disabled={saving}
+              disabled={updateProfileField.isPending}
             />
             {config.kind === 'tags' && (
               <p className="mt-2 text-sm text-fg-3">
@@ -244,9 +237,13 @@ function ProfileFieldForm({
         <button
           className="btn full mt-5"
           type="submit"
-          disabled={uploading || saving}
+          disabled={uploadPhotos.isPending || updateProfileField.isPending}
         >
-          {saving ? <PixelLoader label="저장 중" /> : '저장하기'}
+          {updateProfileField.isPending ? (
+            <PixelLoader label="저장 중" />
+          ) : (
+            '저장하기'
+          )}
         </button>
       )}
     </form>

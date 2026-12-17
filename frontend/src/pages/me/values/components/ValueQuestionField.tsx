@@ -6,7 +6,7 @@ type Props = {
   question: ValueQuestion;
   index: number;
   answer?: ValueAnswer;
-  saving: boolean;
+  isPending: boolean;
   onChoice: (choice: string) => void;
   onTogglePublic: () => void;
 };
@@ -14,13 +14,13 @@ const ValueQuestionField = ({
   question,
   index,
   answer,
-  saving,
+  isPending,
   onChoice,
   onTogglePublic,
 }: Props) => {
   const isPublic = answer?.choice != null && !answer.private;
   return (
-    <fieldset className="min-w-0 border-0 p-0" disabled={saving}>
+    <fieldset className="min-w-0 border-0 p-0" disabled={isPending}>
       <legend className="value-statement">
         <span className="value-statement-meta">
           <span className="font-mono">

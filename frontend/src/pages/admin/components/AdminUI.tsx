@@ -190,7 +190,7 @@ export function Modal({
   children: ReactNode;
   close: () => void;
 }) {
-  const { busy, error } = useAdmin();
+  const { isPending, error } = useAdmin();
   return (
     <Dialog.Root
       open
@@ -212,15 +212,15 @@ export function Modal({
                 </Dialog.Description>
               </div>
               <Dialog.Close asChild>
-                <IconButton aria-label="닫기" disabled={busy}>
+                <IconButton aria-label="닫기" disabled={isPending}>
                   <X size={20} />
                 </IconButton>
               </Dialog.Close>
             </header>
             <fieldset
               className="m-0 min-w-0 border-0 p-0"
-              disabled={busy}
-              aria-busy={busy}
+              disabled={isPending}
+              aria-busy={isPending}
             >
               {error && (
                 <p

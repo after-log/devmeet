@@ -12,7 +12,7 @@ import type { MatchingPreset } from '../../types';
 export default function MatchingPresetDialog({
   action,
   preset,
-  busy,
+  isPending,
   error,
   close,
   confirm,
@@ -20,7 +20,7 @@ export default function MatchingPresetDialog({
 }: {
   action: 'apply' | 'delete';
   preset: MatchingPreset;
-  busy: boolean;
+  isPending: boolean;
   error: string;
   close: () => void;
   confirm: () => void;
@@ -32,14 +32,14 @@ export default function MatchingPresetDialog({
     <Dialog.Root
       open
       onOpenChange={(open) => {
-        if (!open && !busy) close();
+        if (!open && !isPending) close();
       }}
     >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-70 bg-[#17171770] backdrop-blur-sm" />
         <Dialog.Content
           role="alertdialog"
-          aria-busy={busy}
+          aria-busy={isPending}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             cancel.current?.focus();
@@ -49,10 +49,10 @@ export default function MatchingPresetDialog({
             restoreFocus();
           }}
           onEscapeKeyDown={(event) => {
-            if (busy) event.preventDefault();
+            if (isPending) event.preventDefault();
           }}
           onPointerDownOutside={(event) => {
-            if (busy) event.preventDefault();
+            if (isPending) event.preventDefault();
           }}
           className="fixed top-1/2 left-1/2 z-71 max-h-[90dvh] w-[calc(100%-36px)] max-w-120 -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl bg-white p-6 shadow-[0_24px_100px_#17171730]"
         >
@@ -62,7 +62,7 @@ export default function MatchingPresetDialog({
                 프리셋을 {deleting ? '삭제' : '적용'}할까요?
               </Dialog.Title>
               <Dialog.Close asChild>
-                <IconButton aria-label="닫기" disabled={busy}>
+                <IconButton aria-label="닫기" disabled={isPending}>
                   <X size={18} />
                 </IconButton>
               </Dialog.Close>
@@ -99,7 +99,7 @@ export default function MatchingPresetDialog({
               <button
                 ref={cancel}
                 type="button"
-                disabled={busy}
+                disabled={isPending}
                 onClick={close}
                 className="min-h-11 rounded-lg border border-neutral-200 bg-white px-4 text-sm font-medium text-neutral-600 hover:bg-neutral-50"
               >
@@ -107,10 +107,10 @@ export default function MatchingPresetDialog({
               </button>
               <AdminButton
                 variant={deleting ? 'danger' : 'primary'}
-                disabled={busy}
+                disabled={isPending}
                 onClick={confirm}
               >
-                {busy ? (
+                {isPending ? (
                   <PixelLoader label="처리 중" />
                 ) : deleting ? (
                   '삭제'

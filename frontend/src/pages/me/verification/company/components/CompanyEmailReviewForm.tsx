@@ -11,12 +11,10 @@ export default function CompanyEmailReviewForm({
   status,
   onComplete,
   disabled,
-  onBusyChange,
 }: {
   status: WorkEmailStatus;
   onComplete: (status: WorkEmailStatus) => void;
   disabled: boolean;
-  onBusyChange: (busy: boolean) => void;
 }) {
   const { mutateAsync: review } = useRequestCompanyReview();
   const form = useSchemaForm(companyEmailReviewSchema, {
@@ -31,7 +29,6 @@ export default function CompanyEmailReviewForm({
   const submit = form.handleSubmit(async (input) => {
     if (inFlight.current || disabled) return;
     inFlight.current = true;
-    onBusyChange(true);
     form.clearErrors('root');
     try {
       onComplete(await review(input));
@@ -39,7 +36,6 @@ export default function CompanyEmailReviewForm({
       setFormError(form.setError, error);
     } finally {
       inFlight.current = false;
-      onBusyChange(false);
     }
   });
   return (

@@ -15,7 +15,7 @@ export default function OnboardingPage() {
     return (
       <ProfileBuilt profile={built} onContinue={() => navigate('/today')} />
     );
-  if (user.profile && !formProps.saving)
+  if (user.profile && !formProps.isPending)
     return <Navigate to="/me/edit" replace />;
   return <OnboardingForm {...formProps} />;
 }

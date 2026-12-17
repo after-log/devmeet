@@ -27,7 +27,7 @@ export const useValueCatalog = (demo = false) => {
   });
   return {
     sections: demo ? demoSections : (query.data?.sections ?? []),
-    loading: !demo && query.isPending,
+    isPending: !demo && query.isPending,
     error: demo ? '' : (query.error?.message ?? ''),
     refresh: () => query.refetch(),
   };

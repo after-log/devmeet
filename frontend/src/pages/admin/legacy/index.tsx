@@ -10,7 +10,7 @@ const AdminPage = () => {
   const user = useSessionUser();
   const [page, setPage] = useState(0);
   const { data, error } = useLegacyAdmin(page, !!user?.admin);
-  const { isPending: busy, mutateAsync: saveAction } = useUpdateLegacyAdmin();
+  const { isPending, mutateAsync: saveAction } = useUpdateLegacyAdmin();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [target, setTarget] = useState('');
   const [suspensionReason, setSuspensionReason] = useState('');
@@ -102,7 +102,7 @@ const AdminPage = () => {
                 <div className="flex gap-2">
                   <button
                     className="btn flex-1"
-                    disabled={busy || person.photos.length < 3}
+                    disabled={isPending || person.photos.length < 3}
                     onClick={() =>
                       void act('/admin/photos/' + person.id, {
                         status: 'APPROVED',
@@ -115,7 +115,7 @@ const AdminPage = () => {
                   </button>
                   <button
                     className="btn secondary flex-1"
-                    disabled={busy || !notes[person.id]?.trim()}
+                    disabled={isPending || !notes[person.id]?.trim()}
                     onClick={() =>
                       void act('/admin/photos/' + person.id, {
                         status: 'REJECTED',
@@ -153,7 +153,7 @@ const AdminPage = () => {
                   {(['VALID', 'DISMISSED'] as const).map((status) => (
                     <button
                       key={status}
-                      disabled={busy}
+                      disabled={isPending}
                       className="btn secondary flex-1"
                       onClick={() =>
                         void act('/admin/reports/' + report.id, {
@@ -206,7 +206,7 @@ const AdminPage = () => {
                 <button
                   key={String(suspended)}
                   className="btn secondary flex-1"
-                  disabled={busy || !target || !suspensionReason.trim()}
+                  disabled={isPending || !target || !suspensionReason.trim()}
                   onClick={() =>
                     void act('/admin/accounts/' + target, {
                       suspended,

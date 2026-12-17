@@ -1,3 +1,5 @@
+import { useIsMutating } from '@tanstack/react-query';
+import { mutationKeys } from '@/lib/query-keys';
 import PixelLoader from '@/components/pixel/PixelLoader';
 import { useWorkEmail } from '../hooks/useWorkEmail';
 import { useEffect, useState } from 'react';
@@ -7,8 +9,16 @@ import WorkEmailRequestForm from './WorkEmailRequestForm';
 import WorkEmailCodeForm from './WorkEmailCodeForm';
 
 export default function WorkEmailVerification() {
-  const { data: status, refetch, error: queryError } = useWorkEmail();
-  const [busy, setBusy] = useState(false);
+  const {
+    data: status,
+    refetch,
+    isFetching,
+    error: queryError,
+  } = useWorkEmail();
+  const requesting = useIsMutating(mutationKeys.member.workEmailRequest);
+  const verifying = useIsMutating(mutationKeys.member.workEmailVerify);
+  const reviewing = useIsMutating(mutationKeys.member.companyReview);
+  const busy = isFetching || requesting + verifying + reviewing > 0;
   const [formError, setError] = useState('');
   const error = formError || queryError?.message || '';
   const [notice, setNotice] = useState('');
@@ -126,7 +136,6 @@ export default function WorkEmailVerification() {
           key={emailVerified.email + emailVerified.verifiedAt}
           status={status}
           disabled={busy}
-          onBusyChange={setBusy}
           onComplete={(next) => {
             setOpenForm('closed');
             setNotice(
@@ -143,7 +152,11 @@ export default function WorkEmailVerification() {
         </p>
       )}
       {!status && error && (
-        <button className="btn secondary full" onClick={() => void refetch()}>
+        <button
+          className="btn secondary full"
+          disabled={busy}
+          onClick={() => void refetch()}
+        >
           다시 불러오기
         </button>
       )}
@@ -158,7 +171,6 @@ export default function WorkEmailVerification() {
             status={status}
             disabled={busy}
             resendSeconds={resendSeconds}
-            onBusyChange={setBusy}
             onComplete={() => {
               setNow(Date.now());
               setError('');
@@ -171,7 +183,6 @@ export default function WorkEmailVerification() {
               pending={pending}
               expired={expired}
               disabled={busy}
-              onBusyChange={setBusy}
               onRefresh={refetch}
               onError={setError}
               onComplete={() => {

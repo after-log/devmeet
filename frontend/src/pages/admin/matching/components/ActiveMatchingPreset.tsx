@@ -5,14 +5,14 @@ import { AdminButton } from '../../components/AdminUI';
 
 export default function ActiveMatchingPreset({
   preset,
-  busy,
+  isPending,
   loading,
   onClone,
   onEdit,
   onSelect,
 }: {
   preset: MatchingPreset;
-  busy: boolean;
+  isPending: boolean;
   loading: boolean;
   onClone: (trigger: HTMLElement) => void;
   onEdit: (trigger: HTMLElement) => void;
@@ -49,19 +49,19 @@ export default function ActiveMatchingPreset({
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <AdminButton
-              disabled={busy || loading}
+              disabled={isPending || loading}
               onClick={(event) => onEdit(event.currentTarget)}
             >
               프리셋 수정
             </AdminButton>
             <AdminButton
-              disabled={busy}
+              disabled={isPending}
               onClick={(event) => onClone(event.currentTarget)}
             >
               <Copy size={15} /> 이 설정 복제
             </AdminButton>
             <AdminButton
-              disabled={busy || loading}
+              disabled={isPending || loading}
               onClick={(event) => onSelect(event.currentTarget)}
             >
               다른 프리셋 선택

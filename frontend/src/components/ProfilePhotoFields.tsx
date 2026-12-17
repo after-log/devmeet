@@ -7,44 +7,35 @@ import { photoUploadCountSchema } from '@/validation/profile';
 
 export default function ProfilePhotoFields({
   photos,
-  uploading,
-  saving,
+  disabled,
   onChange,
-  uploadPhoto,
-  onUploadingChange,
+  uploadPhotos,
   onError,
   showHint = true,
 }: {
   photos: string[];
-  uploading: boolean;
-  saving: boolean;
+  disabled: boolean;
   onChange: (photos: string[]) => void;
-  uploadPhoto: (file: File) => Promise<{ photo: string }>;
-  onUploadingChange: (uploading: boolean) => void;
+  uploadPhotos: {
+    isPending: boolean;
+    mutateAsync: (files: File[]) => Promise<void>;
+  };
   onError: (message: string) => void;
   /** 위에서 이미 안내했으면 false로 안내 문장을 숨긴다 */
   showHint?: boolean;
 }) {
   const inputId = useId();
-  const busy = uploading || saving;
+  const busy = uploadPhotos.isPending || disabled;
 
   const upload = async (files: File[]) => {
     if (!files.length) return;
     onError('');
     try {
       parseForm(photoUploadCountSchema, photos.length + files.length);
-      onUploadingChange(true);
-      const uploaded = [...photos];
-      for (const file of files) {
-        const { photo } = await uploadPhoto(file);
-        uploaded.push(photo);
-        onChange([...uploaded]);
-      }
+      await uploadPhotos.mutateAsync(files);
       toast('사진을 등록했어요. 저장하면 검수가 시작돼요.');
     } catch (error) {
       onError(formErrorMessage(error));
-    } finally {
-      onUploadingChange(false);
     }
   };
 
@@ -111,14 +102,14 @@ export default function ProfilePhotoFields({
               }
               aria-hidden={first ? undefined : true}
             >
-              {first && uploading ? (
+              {first && uploadPhotos.isPending ? (
                 <PixelLoader label="올리는 중" iconOnly />
               ) : (
                 <Plus className="size-5" aria-hidden="true" />
               )}
               {first && (
-                <span aria-hidden={uploading}>
-                  {uploading ? '올리는 중' : '사진 추가'}
+                <span aria-hidden={uploadPhotos.isPending}>
+                  {uploadPhotos.isPending ? '올리는 중' : '사진 추가'}
                 </span>
               )}
             </label>

@@ -8,7 +8,7 @@ export default function MatchingPresetPicker({
   presets,
   activeId,
   selectedId,
-  busy,
+  disabled,
   loading,
   notice,
   error,
@@ -23,7 +23,7 @@ export default function MatchingPresetPicker({
   presets: MatchingPreset[];
   activeId: string;
   selectedId: string;
-  busy: boolean;
+  disabled: boolean;
   loading: boolean;
   notice: string;
   error: string;
@@ -47,7 +47,7 @@ export default function MatchingPresetPicker({
             {error}
             <button
               type="button"
-              disabled={busy || loading}
+              disabled={disabled || loading}
               onClick={retry}
               className="ml-2 underline"
             >
@@ -72,12 +72,12 @@ export default function MatchingPresetPicker({
           <p className="text-sm text-neutral-600">
             사용 가능한 프리셋 {presets.length}개
           </p>
-          <AdminButton disabled={busy} onClick={create}>
+          <AdminButton disabled={disabled} onClick={create}>
             <Plus size={15} /> 새 프리셋
           </AdminButton>
         </div>
         <fieldset
-          disabled={busy}
+          disabled={disabled}
           className="m-0 min-w-0 space-y-3 border-0 p-0"
         >
           <legend className="sr-only">적용할 프리셋 선택</legend>
@@ -116,14 +116,14 @@ export default function MatchingPresetPicker({
               <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-3">
                 <AdminButton
                   aria-label={`${preset.name} v${preset.version} 수정`}
-                  disabled={busy || loading}
+                  disabled={disabled || loading}
                   onClick={() => edit(preset, 'edit')}
                 >
                   수정
                 </AdminButton>
                 <AdminButton
                   aria-label={`${preset.name} v${preset.version} 복제`}
-                  disabled={busy}
+                  disabled={disabled}
                   onClick={() => edit(preset, 'copy')}
                 >
                   <Copy size={14} /> 복제
@@ -131,7 +131,7 @@ export default function MatchingPresetPicker({
                 {!preset.legacyScoring && (
                   <AdminButton
                     aria-label={`${preset.name} v${preset.version}에서 새 버전 만들기`}
-                    disabled={busy}
+                    disabled={disabled}
                     onClick={() => edit(preset, 'version')}
                   >
                     새 버전
@@ -146,7 +146,7 @@ export default function MatchingPresetPicker({
                       ? '다른 프리셋을 적용한 뒤 삭제할 수 있습니다.'
                       : undefined
                   }
-                  disabled={busy || loading || activeId === preset.id}
+                  disabled={disabled || loading || activeId === preset.id}
                   onClick={(event) => remove(preset, event.currentTarget)}
                 >
                   <Trash2 size={14} /> 삭제
@@ -173,12 +173,14 @@ export default function MatchingPresetPicker({
           )}
         </p>
         <div className="flex gap-2">
-          <AdminButton disabled={busy} onClick={close}>
+          <AdminButton disabled={disabled} onClick={close}>
             닫기
           </AdminButton>
           <AdminButton
             variant="primary"
-            disabled={busy || loading || !selected || selected.id === activeId}
+            disabled={
+              disabled || loading || !selected || selected.id === activeId
+            }
             onClick={(event) => {
               if (selected) apply(selected, event.currentTarget);
             }}

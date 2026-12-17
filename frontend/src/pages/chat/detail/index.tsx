@@ -1,6 +1,4 @@
 import { useMemberId } from '@/hooks/queries/session/useMemberId';
-import { useSendMessage } from './hooks/useSendMessage';
-import { useLoadOlderMessages } from './hooks/useLoadOlderMessages';
 import { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { chatKey, useChatsStore } from '@/stores/chats';
@@ -9,20 +7,18 @@ import ChatThread from './components/ChatThread';
 
 const ChatPage = () => {
   const { profileId } = useParams();
-  const { rooms, profiles, error, loading } = useChatRooms(profileId);
+  const { rooms, profiles, error, isPending } = useChatRooms(profileId);
   const room = rooms.find((room) => room.profileId === profileId);
   const profile = profiles.find((profile) => profile.id === profileId);
-  const { mutateAsync: sendMessage } = useSendMessage(profileId ?? '');
-  const { mutateAsync: loadOlder } = useLoadOlderMessages(profileId ?? '');
   const owner = useMemberId();
   const cursor = useChatsStore((s) =>
     owner && profileId ? s.cursors[chatKey(owner, profileId)] : null,
   );
 
   useEffect(() => {
-    if (profileId && room && !loading)
+    if (profileId && room && !isPending)
       useChatsStore.getState().markRead(profileId);
-  }, [profileId, room?.messages.length, loading]);
+  }, [profileId, room?.messages.length, isPending]);
 
   if (!room || !profile) return <Navigate to="/chat" replace />;
   return (
@@ -30,11 +26,9 @@ const ChatPage = () => {
       key={profileId}
       room={room}
       profile={profile}
-      loading={loading}
+      isPending={isPending}
       error={error}
-      onSend={(text) => sendMessage(text)}
       hasOlder={!!cursor}
-      onLoadOlder={() => loadOlder()}
     />
   );
 };

@@ -23,8 +23,8 @@ import {
 export default function AdminLoginPage() {
   const {
     authenticated,
-    booting,
-    busy,
+    isSessionPending,
+    isPending,
     login,
     error: sessionError,
     initialize,
@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
     defaultValues: { id: '', password: '' },
   });
   const [showPassword, setShowPassword] = useState(false);
-  if (booting)
+  if (isSessionPending)
     return (
       <AdminSurface className="grid min-h-dvh place-items-center bg-white">
         <p>
@@ -136,11 +136,11 @@ export default function AdminLoginPage() {
           />
           <AdminButton
             type="submit"
-            disabled={busy}
+            disabled={isPending}
             variant="primary"
             className="mt-6.25 w-full justify-between px-4.25 py-3"
           >
-            {busy ? <PixelLoader label="로그인 중" /> : '로그인'}{' '}
+            {isPending ? <PixelLoader label="로그인 중" /> : '로그인'}{' '}
             <ArrowRight size={17} />
           </AdminButton>
           {sessionError && (

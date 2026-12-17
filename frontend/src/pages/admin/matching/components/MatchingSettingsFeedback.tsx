@@ -4,13 +4,13 @@ export default function MatchingSettingsFeedback({
   error,
   notice,
   loading,
-  busy,
+  isPending,
   refresh,
 }: {
   error: string;
   notice: string;
   loading: boolean;
-  busy: boolean;
+  isPending: boolean;
   refresh: () => void;
 }) {
   return (
@@ -23,7 +23,7 @@ export default function MatchingSettingsFeedback({
           {error}
           <button
             className="ml-3 underline"
-            disabled={busy || loading}
+            disabled={isPending || loading}
             onClick={refresh}
           >
             다시 불러오기

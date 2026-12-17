@@ -27,8 +27,7 @@ const MePage = () => {
   const { demo, demoValueAnswers } = useDemoStore(
     useShallow(({ demo, demoValueAnswers }) => ({ demo, demoValueAnswers })),
   );
-  const { sections: valueSections, loading: catalogLoading } =
-    useValueCatalog(demo);
+  const { sections: valueSections, isPending } = useValueCatalog(demo);
   const questions = valueSections.flatMap((section) => section.questions);
   const p = user?.profile;
   const name = p?.name ?? '체험 계정';
@@ -108,8 +107,8 @@ const MePage = () => {
             일상부터 연애까지, 나다운 답을 골라보세요.
           </span>
           <span className="mt-3 block font-mono text-[11px] text-point">
-            {answered} / {catalogLoading && !total ? '…' : total} 답변 · 프로필
-            공개 {publicAnswers.length} / {PUBLIC_VALUE_LIMIT}
+            {answered} / {isPending && !total ? '…' : total} 답변 · 프로필 공개{' '}
+            {publicAnswers.length} / {PUBLIC_VALUE_LIMIT}
           </span>
         </span>
         <ChevronRight className="size-5 text-fg-3" aria-hidden="true" />

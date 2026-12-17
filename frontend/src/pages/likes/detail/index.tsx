@@ -6,7 +6,6 @@ import { usePerson } from '@/hooks/queries/recommendation/usePerson';
 import { useLike } from '@/hooks/queries/connection/useLike';
 import { useDemoStore } from '@/stores/demo';
 import { reasonFor } from '@/lib/reason-for';
-import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useLikes } from '../hooks/useLikes';
@@ -14,14 +13,13 @@ import LikeProfile from './components/LikeProfile';
 
 const LikeDetailPage = () => {
   const { profileId } = useParams();
-  const { mutateAsync: like } = useLike();
+  const { mutateAsync: like, isPending } = useLike();
   const navigate = useNavigate();
   const entries = useLikes();
   const { people, liked, remaining } = useRecommendations();
   const connections = useConnections();
   const demo = useDemoStore((s) => s.demo);
   const user = useSessionUser();
-  const [pending, setPending] = useState(false);
   const profile = usePerson(profileId);
   const entry = entries.find((entry) => entry.profileId === profileId);
   const matched = connections.matches.some((p) => p.id === profileId);
@@ -39,9 +37,9 @@ const LikeDetailPage = () => {
       matched={matched}
       demo={demo}
       reason={reasonFor(profile, user?.profile ?? undefined)}
-      canAccept={!sent && inToday && remaining > 0 && !pending}
+      canAccept={!sent && inToday && remaining > 0 && !isPending}
       acceptLabel={
-        pending ? (
+        isPending ? (
           <PixelLoader label="호감을 보내는 중" />
         ) : sent ? (
           '호감을 보냈어요 · 답변 대기 중'
@@ -56,8 +54,7 @@ const LikeDetailPage = () => {
       onBack={() => navigate('/likes')}
       onChat={() => navigate(`/chat/${profile.id}`)}
       onAccept={async () => {
-        if (pending || sent || !inToday || remaining <= 0) return;
-        setPending(true);
+        if (isPending || sent || !inToday || remaining <= 0) return;
         try {
           if (await like(profile)) {
             toast(`${profile.name}님과 마음이 통했어요. 첫 인사를 건네보세요!`);
@@ -65,8 +62,6 @@ const LikeDetailPage = () => {
           } else toast('호감을 보냈어요. 서로의 마음이 닿으면 대화가 열려요.');
         } catch (err) {
           toast((err as Error).message);
-        } finally {
-          setPending(false);
         }
       }}
     />

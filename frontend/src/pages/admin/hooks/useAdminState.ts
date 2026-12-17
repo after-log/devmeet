@@ -31,10 +31,8 @@ export const useAdminState = () => {
   const reports = directory.data?.reports ?? [];
   const questions = directory.data?.questions ?? [];
   const categories = directory.data?.categories ?? [];
-  const booting = session.isPending;
   const loading = directory.isFetching;
   const action = useAdminAction();
-  const busy = action.isPending;
   const [dialog, setDialog] = useState<AdminDialog>(null);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -129,9 +127,9 @@ export const useAdminState = () => {
   };
   return {
     authenticated,
-    booting,
+    isSessionPending: session.isPending,
     loading,
-    busy,
+    isPending: action.isPending,
     username,
     members,
     reports,

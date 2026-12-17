@@ -12,7 +12,7 @@ import { createValueAnswersSchema } from '@/validation/profile';
 import { normalizeValueAnswers, publicValueAnswers } from '@/lib/value-answers';
 
 export const useValuesForm = (sections: ValueSection[]) => {
-  const { mutateAsync: saveValues } = useSaveValues();
+  const { mutateAsync: saveValues, isPending } = useSaveValues();
   const questions = sections.flatMap((section) => section.questions);
   const total = questions.length;
   const user = useSessionUser();
@@ -29,7 +29,6 @@ export const useValuesForm = (sections: ValueSection[]) => {
   });
   const answers = form.watch('valueAnswers');
 
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const counts = sections.map(
     (section) =>
@@ -64,7 +63,6 @@ export const useValuesForm = (sections: ValueSection[]) => {
     update(id, { private: !answer.private });
   };
   const save = form.handleSubmit(async ({ valueAnswers: answers }) => {
-    setSaving(true);
     setError('');
     try {
       let savedAnswers = answers;
@@ -80,8 +78,6 @@ export const useValuesForm = (sections: ValueSection[]) => {
       toast(demo ? '체험용 답변을 저장했어요.' : '가치관을 저장했어요.');
     } catch (err) {
       setError((err as Error).message);
-    } finally {
-      setSaving(false);
     }
   });
 
@@ -91,7 +87,7 @@ export const useValuesForm = (sections: ValueSection[]) => {
     answered,
     total,
     publicCount,
-    saving,
+    isPending,
     update,
     togglePublic,
     saveProps: {

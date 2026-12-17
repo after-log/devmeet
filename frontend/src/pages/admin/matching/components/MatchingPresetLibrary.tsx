@@ -9,13 +9,13 @@ export default function MatchingPresetLibrary({
   presets,
   activeId,
   heading,
-  busy,
+  isPending,
   onEdit,
 }: {
   presets: MatchingPreset[];
   activeId: string;
   heading: RefObject<HTMLHeadingElement | null>;
-  busy: boolean;
+  isPending: boolean;
   onEdit: (preset: MatchingPreset, trigger: HTMLElement) => void;
 }) {
   return (
@@ -62,7 +62,7 @@ export default function MatchingPresetLibrary({
                   {adminDate(preset.createdAt)} 저장
                 </span>
                 <AdminButton
-                  disabled={busy}
+                  disabled={isPending}
                   aria-label={`${preset.name} v${preset.version} 수정`}
                   onClick={(event) => onEdit(preset, event.currentTarget)}
                 >

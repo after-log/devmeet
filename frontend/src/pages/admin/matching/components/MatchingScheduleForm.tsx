@@ -6,14 +6,14 @@ import { AdminButton, Panel } from '../../components/AdminUI';
 export default function MatchingScheduleForm({
   time,
   nextRefreshAt,
-  saving,
+  isPending,
   error,
   saved,
   onSave,
 }: {
   time: string;
   nextRefreshAt: string;
-  saving: boolean;
+  isPending: boolean;
   error: string;
   saved: boolean;
   onSave: (time: string, onSaved: () => void) => void;
@@ -31,7 +31,7 @@ export default function MatchingScheduleForm({
         className="mt-4 flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          if (!saving && value && value !== time)
+          if (!isPending && value && value !== time)
             onSave(value, () => setDraft(null));
         }}
       >
@@ -41,7 +41,7 @@ export default function MatchingScheduleForm({
             type="time"
             required
             value={value}
-            disabled={saving}
+            disabled={isPending}
             onChange={(event) => setDraft(event.target.value)}
             className="mt-1 block w-auto rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900"
           />
@@ -49,9 +49,9 @@ export default function MatchingScheduleForm({
         <AdminButton
           type="submit"
           variant="primary"
-          disabled={saving || !value || value === time}
+          disabled={isPending || !value || value === time}
         >
-          {saving ? <PixelLoader label="저장 중" /> : '시간 저장'}
+          {isPending ? <PixelLoader label="저장 중" /> : '시간 저장'}
         </AdminButton>
       </form>
       {error && (

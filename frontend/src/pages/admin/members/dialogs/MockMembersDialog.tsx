@@ -46,14 +46,13 @@ export default function MockMembersDialog({
       await refresh();
     },
   });
-  const busy = action.isPending;
   const state = status.data;
   const error = action.error ?? status.error;
   return (
     <AdminFormDialog
       title="테스트 계정 관리"
       description="가상 회원 30명과 프로필 사진을 등록하고 테스트 계정의 사용 여부를 관리해요."
-      busy={busy}
+      busy={action.isPending}
       heading={heading}
       close={close}
       restoreFocus={restoreFocus}
@@ -71,7 +70,7 @@ export default function MockMembersDialog({
                 등록 {state.count}명 · {state.enabled ? '활성' : '비활성'}
               </p>
               <AdminButton
-                disabled={busy || confirmDelete}
+                disabled={action.isPending || confirmDelete}
                 onClick={() =>
                   action.mutate(state.enabled ? 'disable' : 'enable')
                 }
@@ -90,7 +89,7 @@ export default function MockMembersDialog({
                 className="space-y-3"
                 onSubmit={(event) => {
                   event.preventDefault();
-                  if (!busy) action.mutate('create');
+                  if (!action.isPending) action.mutate('create');
                 }}
               >
                 <label className="block text-sm font-medium">
@@ -102,15 +101,19 @@ export default function MockMembersDialog({
                     minLength={10}
                     maxLength={72}
                     value={password}
-                    disabled={busy}
+                    disabled={action.isPending}
                     onChange={(event) => setPassword(event.target.value)}
                   />
                 </label>
                 <p className="text-xs text-neutral-600">
                   비밀번호는 새로 등록하는 회원에게만 적용돼요.
                 </p>
-                <AdminButton type="submit" variant="primary" disabled={busy}>
-                  {busy && action.variables === 'create' ? (
+                <AdminButton
+                  type="submit"
+                  variant="primary"
+                  disabled={action.isPending}
+                >
+                  {action.isPending && action.variables === 'create' ? (
                     <PixelLoader label="등록 중" />
                   ) : (
                     '등록하기'
@@ -126,17 +129,21 @@ export default function MockMembersDialog({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <AdminButton
-                    disabled={busy}
+                    disabled={action.isPending}
                     onClick={() => setConfirmDelete(false)}
                   >
                     취소
                   </AdminButton>
                   <AdminButton
                     variant="danger"
-                    disabled={busy}
+                    disabled={action.isPending}
                     onClick={() => action.mutate('delete')}
                   >
-                    {busy ? <PixelLoader label="삭제 중" /> : '영구 삭제'}
+                    {action.isPending ? (
+                      <PixelLoader label="삭제 중" />
+                    ) : (
+                      '영구 삭제'
+                    )}
                   </AdminButton>
                 </div>
               </div>
@@ -144,7 +151,7 @@ export default function MockMembersDialog({
               state.count > 0 && (
                 <AdminButton
                   variant="danger"
-                  disabled={busy}
+                  disabled={action.isPending}
                   onClick={() => setConfirmDelete(true)}
                 >
                   테스트 계정 삭제

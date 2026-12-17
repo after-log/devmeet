@@ -29,7 +29,7 @@ export const useChatRooms = (profileId?: string) => {
       refetchInterval: 30_000,
     })),
   });
-  const loading = !demo && queries.some((query) => query.isPending);
+  const isPending = !demo && queries.some((query) => query.isPending);
   const error = queries.find((query) => query.error)?.error?.message ?? '';
   const revision = queries
     .map((query, index) => `${targets[index].id}:${query.dataUpdatedAt}`)
@@ -63,5 +63,5 @@ export const useChatRooms = (profileId?: string) => {
       })),
     };
   });
-  return { rooms, profiles: connections.matches, error, loading };
+  return { rooms, profiles: connections.matches, error, isPending };
 };

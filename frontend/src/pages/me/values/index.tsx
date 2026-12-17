@@ -20,7 +20,7 @@ const ValuesPage = () => {
         </button>
       </div>
     );
-  if (catalog.loading && !total)
+  if (catalog.isPending && !total)
     return (
       <p>
         <PixelLoader label="가치관 문항을 불러오는 중" />

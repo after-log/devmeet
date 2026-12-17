@@ -5,7 +5,7 @@ import type { useValuesForm } from '../hooks/useValuesForm';
 
 type Props = ReturnType<typeof useValuesForm>['saveProps'] & {
   publicCount: number;
-  saving: boolean;
+  isPending: boolean;
 };
 const ValuesSaveBar = ({
   errors,
@@ -14,7 +14,7 @@ const ValuesSaveBar = ({
   dirty,
   save,
   publicCount,
-  saving,
+  isPending,
 }: Props) => (
   <div className="values-save">
     <FormErrors errors={errors} />
@@ -37,10 +37,10 @@ const ValuesSaveBar = ({
       <button
         type="button"
         className="btn shrink-0"
-        disabled={saving || !dirty}
+        disabled={isPending || !dirty}
         onClick={() => void save()}
       >
-        {saving ? <PixelLoader label="저장 중" /> : '저장하기'}
+        {isPending ? <PixelLoader label="저장 중" /> : '저장하기'}
       </button>
     </div>
   </div>
