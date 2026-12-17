@@ -1,7 +1,7 @@
 import { Heart, MessageSquare } from 'lucide-react';
 import type { Person } from '@/types';
 import type { LikeEntry } from '@/types/likes';
-import { RhythmBox, personRows } from '@/components/PersonCard';
+import { RhythmBox, personRows } from '@/components/profile/RhythmBox';
 
 interface LikeProfileProps {
   profile: Person;

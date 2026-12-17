@@ -1,7 +1,7 @@
 import type { ChatMessage } from '@/types/chats';
 import { chatTime } from '@/data/chats';
 import type { Person } from '@/types';
-import { Avatar } from '@/components/PersonCard';
+import { Avatar } from '@/components/profile/Avatar';
 
 interface ChatMessageBubbleProps {
   message: ChatMessage;

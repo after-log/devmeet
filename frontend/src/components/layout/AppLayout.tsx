@@ -4,13 +4,13 @@ import { useRouteTyping } from '@/lib/typewriter';
 import { useApp } from '../../stores/app';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
-import AppSheets from '@/components/AppSheets';
+import AppSheets from './AppSheets';
 import { Toaster } from '@/components/ui/sonner';
 import { useMemberSession } from '@/hooks/queries/useMemberSession';
 import { useMemberEvents } from '@/hooks/queries/useMemberEvents';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
-import { PwaInstallBanner } from '@/components/PwaInstall';
-import PwaUpdate from '@/components/PwaUpdate';
+import { PwaInstallBanner } from './PwaInstall';
+import PwaUpdate from './PwaUpdate';
 
 const TABS = ['/today', '/likes', '/chat', '/me'];
 

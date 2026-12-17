@@ -1,5 +1,5 @@
 import type { ChatRoom } from '@/types/chats';
-import { Avatar } from '@/components/PersonCard';
+import { Avatar } from '@/components/profile/Avatar';
 import { chatPreviewTime, lastActivity } from '@/data/chats';
 import type { Person } from '@/types';
 

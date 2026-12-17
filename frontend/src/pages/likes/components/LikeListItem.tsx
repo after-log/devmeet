@@ -1,6 +1,6 @@
 import { ChevronRight, Heart } from 'lucide-react';
 import type { Person } from '@/types';
-import { Avatar } from '@/components/PersonCard';
+import { Avatar } from '@/components/profile/Avatar';
 import type { LikeEntry } from '@/types/likes';
 import { chatPreviewTime } from '@/data/chats';
 

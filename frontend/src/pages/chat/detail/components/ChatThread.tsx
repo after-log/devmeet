@@ -7,7 +7,7 @@ import { ArrowUp, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { chatDate } from '@/data/chats';
 import type { Person } from '@/types';
 import ChatMessageBubble from './ChatMessageBubble';
-import PixelPlane from '@/components/pixel/PixelPlane';
+import PixelPlane from './PixelPlane';
 
 const ChatThread = ({
   room,

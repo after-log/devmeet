@@ -1,8 +1,8 @@
 import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, Ellipsis } from 'lucide-react';
 import { findPerson, useApp } from '@/stores/app';
-import { Avatar } from '@/components/PersonCard';
-import { isEditableProfileField, profileEditFields } from '@/pages/profile-edit/fields';
+import { Avatar } from '@/components/profile/Avatar';
+import { isEditableProfileField, profileEditFields } from '@/pages/me/edit/fields';
 
 const AppHeader = () => {
   const { pathname, state } = useLocation();

@@ -83,8 +83,9 @@ FE는 기본적으로 `/api/*`를 호출하며 Vite가 `127.0.0.1:8080`으로 �
 | ------------------------------- | -------------------------------------------------- |
 | `src/App.tsx`                   | 라우트와 회원 전용 화면 보호                       |
 | `src/pages/`                    | 라우트별 화면                                      |
-| `src/components/PersonCard.tsx` | 사진을 넣은 코드 카드, 목록 행, 빈 화면            |
-| `src/components/AppSheets.tsx`  | 추천 조건·안전·신고·차단·안내 시트                 |
+| `src/pages/today/components/`   | 오늘의 추천 카드, 캐러셀, 카운트다운               |
+| `src/components/profile/`       | 여러 화면에서 쓰는 아바타, 인증 배지, 프로필 정보  |
+| `src/components/layout/`        | 공통 레이아웃, 내비게이션, 앱 시트, PWA 안내       |
 | `src/stores/app.ts`             | 로그인·추천·좋아요·가입 초안·둘러보기 상태         |
 | `src/lib/api.ts`                | 서버 HTTP API 클라이언트                           |
 | `src/data/`                     | 선택지(지역·학력·음주 등)와 가상 회원              |
@@ -92,6 +93,49 @@ FE는 기본적으로 `/api/*`를 호출하며 Vite가 `127.0.0.1:8080`으로 �
 | `src/style.css`                 | 다크 팔레트와 Galmuri/JetBrains Mono 디자인 |
 | `data/value-questions.json`     | 가치관 문항 뱅크 80개 (현재 화면에서는 쓰지 않음)  |
 | `src/data/value-questions.json` | 노션 기준 5개 섹션의 단일 선택 문항 80개           |
+
+페이지는 `src/pages/<페이지>/index.tsx`를 진입점으로 사용합니다. 하위 화면은 URL 계층에
+맞춰 폴더를 중첩하며, 동적 상세 화면은 `detail/`, 프로필 편집 항목 화면은 `field/`로
+구분합니다. 페이지 전용 컴포넌트와 훅은 해당 폴더의 `components/`, `hooks/`에 둡니다.
+여러 페이지가 함께 쓰는 UI는 `src/components/`에서 관리합니다.
+예를 들어 회사 이메일 인증 폼은 `src/pages/me/verification/company/components/`에 있습니다.
+관리자 메뉴별 화면 요소는 `src/pages/admin/<메뉴>/components/`와 `dialogs/`에 두고,
+관리자 전체에서 사용하는 표와 대화상자는 `src/pages/admin/components/`와 `src/pages/admin/dialogs/`에 둡니다.
+
+```text
+src/pages/
+  welcome/index.tsx                 # /
+  auth/index.tsx                    # /auth/:mode
+    verify/index.tsx                # /auth/verify
+  onboarding/index.tsx              # /onboarding
+  today/index.tsx                   # /today
+  people/detail/index.tsx           # /people/:id
+  match/detail/index.tsx            # /match/:id
+  likes/index.tsx                   # /likes
+    detail/index.tsx                # /likes/:profileId
+  chat/index.tsx                    # /chat
+    detail/index.tsx                # /chat/:profileId
+  me/index.tsx                      # /me
+    edit/index.tsx                  # /me/edit
+      field/index.tsx               # /me/edit/:field
+    verification/index.tsx          # /me/verification
+      company/index.tsx             # /me/verification/company
+      github/index.tsx              # /me/verification/github
+    values/index.tsx                # /me/values
+  admin/index.tsx                   # 관리자 라우터
+    overview/index.tsx              # /admin
+    login/index.tsx                 # /admin/login
+    profiles/index.tsx              # /admin/profiles
+    members/index.tsx               # /admin/members
+    companies/index.tsx             # /admin/companies
+    matching/index.tsx              # /admin/matching
+    values/index.tsx                # /admin/values
+    legacy/index.tsx                # 이전 관리자 화면 (라우트 미연결)
+  not-found/index.tsx               # 알 수 없는 URL
+```
+
+폴더 구조가 라우트를 자동 생성하지는 않습니다. 새 페이지는 `src/App.tsx` 또는
+관리자 라우터 `src/pages/admin/index.tsx`에도 연결합니다.
 
 내 정보의 **나의 가치관**에서 섹션별로 답변하고 저장할 수 있습니다. 문항마다 건너뛰기와
 공개 설정을 지원하며, 새 답변은 기본 비공개입니다. 프로필에는 최대 10개까지 직접 골라

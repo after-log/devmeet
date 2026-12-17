@@ -2,7 +2,7 @@ import type { ChatRoom } from '@/types/chats';
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Person } from '@/types';
-import { Avatar } from '@/components/PersonCard';
+import { Avatar } from '@/components/profile/Avatar';
 import { lastActivity } from '@/data/chats';
 import ChatListItem from './ChatListItem';
 import { FilterTabs } from '@/components/ui/filter-tabs';
