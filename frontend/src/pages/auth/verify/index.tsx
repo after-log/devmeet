@@ -4,7 +4,7 @@ import { setFormError } from '@/hooks/setFormError';
 import { recoveryFormSchema } from '@/validation/auth';
 import { FormErrors } from '@/components/ui/form-errors';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { useRecovery } from '@/hooks/queries/useRecovery';
+import { useRecovery } from './hooks/useRecovery';
 
 export default function RecoveryPage() {
   const recovery = useRecovery();

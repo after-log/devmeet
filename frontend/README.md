@@ -236,7 +236,10 @@ SSE 구독은 `EventSource`를 사용합니다.
 ## 서버 데이터와 훅
 
 TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공통 클라이언트를 제공합니다.
-컴포넌트는 API를 직접 호출하지 않고 `src/hooks/queries` 또는 기능 폴더의 `hooks`를 사용합니다.
+페이지 전용 훅은 해당 페이지의 `hooks/`에 둡니다. 예를 들어 회사 이메일 인증은
+`src/pages/me/verification/company/hooks/`, 관리자 매칭 설정은 `src/pages/admin/matching/hooks/`에서 찾을 수 있습니다.
+채팅 목록과 상세가 공유하는 `useChatRooms`는 `src/pages/chat/hooks/`에, 상세 화면에서만 쓰는
+`useChatActions`는 `src/pages/chat/detail/hooks/`에 둡니다. 앱 전반에서 쓰는 쿼리 훅은 `src/hooks/queries/`에 둡니다.
 조회는 `useQuery`/`useQueries`, 변경은 `useMutation`으로 처리합니다.
 프로필, 차단, 관리자 승인 및 매칭 프리셋 저장 후 관련 쿼리를 무효화해 화면을 갱신합니다.
 

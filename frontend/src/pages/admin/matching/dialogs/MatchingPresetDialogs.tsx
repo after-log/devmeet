@@ -1,5 +1,5 @@
-import type useMatchingSettings from '../../hooks/useMatchingSettings';
-import type useMatchingPresetDialogs from '../../hooks/useMatchingPresetDialogs';
+import type useMatchingSettings from '../hooks/useMatchingSettings';
+import type useMatchingPresetDialogs from '../hooks/useMatchingPresetDialogs';
 import AdminFormDialog from '../../components/AdminFormDialog';
 import MatchingPresetDialog from '../components/MatchingPresetDialog';
 import MatchingPresetPicker from '../components/MatchingPresetPicker';

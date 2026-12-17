@@ -1,6 +1,6 @@
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyDomainActivationSchema } from '@/validation/companyEmail';
-import { useCompanyEmailMutations } from '../../hooks/useAdminQueries';
+import { useCompanyEmailMutations } from '../hooks/useCompanyEmailMutations';
 import type { CompanyEmailDomain } from '../../types';
 import CompanyEmailActionDialog, {
   type CompanyEmailDialogCallbacks,

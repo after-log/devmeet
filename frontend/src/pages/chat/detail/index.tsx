@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { chatKey, useChatsStore } from '@/stores/chats';
 import { useApp } from '@/stores/app';
-import { useChatActions } from '../hooks/useChatActions';
+import { useChatActions } from './hooks/useChatActions';
 import { useChatRooms } from '../hooks/useChatRooms';
 import ChatThread from './components/ChatThread';
 

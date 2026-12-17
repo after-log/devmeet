@@ -1,5 +1,5 @@
 import { useAdmin } from '../hooks/useAdmin';
-import { useTableFilters } from '../hooks/useTableFilters';
+import { useTableFilters } from './hooks/useTableFilters';
 import { EmptyState, Pager, ResultCount, reviewLabels, Tabs, Toolbar } from '../components/AdminUI';
 import ProfileCard from './components/ProfileCard';
 

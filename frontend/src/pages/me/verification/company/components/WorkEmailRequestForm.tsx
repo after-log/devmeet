@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
 import { workEmailRequestSchema } from '@/validation/companyEmail';
-import { useWorkEmailMutations } from '@/hooks/queries/useWorkEmail';
+import { useWorkEmailMutations } from '../hooks/useWorkEmail';
 import type { WorkEmailStatus } from '@/lib/workEmail';
 import { FormErrors } from '@/components/ui/form-errors';
 

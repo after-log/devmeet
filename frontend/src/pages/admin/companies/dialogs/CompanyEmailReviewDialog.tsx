@@ -1,6 +1,6 @@
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyEmailDecisionSchema } from '@/validation/companyEmail';
-import { useCompanyEmailMutations } from '../../hooks/useAdminQueries';
+import { useCompanyEmailMutations } from '../hooks/useCompanyEmailMutations';
 import { canReviewCompanyEmail } from '../../companyEmail';
 import type { CompanyEmailRequest } from '../../types';
 import { Field } from '../../components/AdminUI';

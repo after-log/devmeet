@@ -7,8 +7,8 @@ import MatchingSettingsFeedback from './components/MatchingSettingsFeedback';
 import MatchingSettingsGuide from './components/MatchingSettingsGuide';
 import MatchingScheduleForm from './components/MatchingScheduleForm';
 import MatchingPresetDialogs from './dialogs/MatchingPresetDialogs';
-import useMatchingSettings from '../hooks/useMatchingSettings';
-import useMatchingPresetDialogs from '../hooks/useMatchingPresetDialogs';
+import useMatchingSettings from './hooks/useMatchingSettings';
+import useMatchingPresetDialogs from './hooks/useMatchingPresetDialogs';
 
 export default function AdminMatchingPage() {
   const settings = useMatchingSettings();

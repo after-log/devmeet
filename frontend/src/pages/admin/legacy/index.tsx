@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useLegacyAdmin } from '@/hooks/queries/useLegacyAdmin';
+import { useLegacyAdmin } from './hooks/useLegacyAdmin';
 import { useApp } from '@/stores/app';
 import { toast } from 'sonner';
 

@@ -3,7 +3,7 @@ import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
 import { companyEmailReviewSchema } from '@/validation/companyEmail';
 import { FormErrors } from '@/components/ui/form-errors';
-import { useWorkEmailMutations } from '@/hooks/queries/useWorkEmail';
+import { useWorkEmailMutations } from '../hooks/useWorkEmail';
 import type { WorkEmailStatus } from '@/lib/workEmail';
 
 export default function CompanyEmailReviewForm({

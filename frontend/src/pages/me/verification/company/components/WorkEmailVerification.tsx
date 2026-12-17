@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useWorkEmail } from '@/hooks/queries/useWorkEmail';
+import { useWorkEmail } from '../hooks/useWorkEmail';
 
 import CompanyEmailReviewForm from './CompanyEmailReviewForm';
 import WorkEmailRequestForm from './WorkEmailRequestForm';

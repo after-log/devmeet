@@ -1,8 +1,8 @@
 import { mutationKeys, queryKeys } from '@/lib/query-keys';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { adminApi } from '../api';
-import { useAdmin } from './useAdmin';
+import { adminApi } from '../../api';
+import { useAdmin } from '../../hooks/useAdmin';
 
 export default function useMatchingSettings() {
   const { authenticated, username } = useAdmin();

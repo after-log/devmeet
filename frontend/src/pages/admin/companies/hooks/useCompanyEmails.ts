@@ -1,8 +1,8 @@
 import { queryKeys } from '@/lib/query-keys';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { adminApi } from '../api';
-import { useAdmin } from './useAdmin';
+import { adminApi } from '../../api';
+import { useAdmin } from '../../hooks/useAdmin';
 
 export default function useCompanyEmails() {
   const { authenticated, username } = useAdmin();

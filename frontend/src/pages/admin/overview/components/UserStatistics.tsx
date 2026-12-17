@@ -13,7 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import { adminDate } from '../../api';
-import { useAdminStatistics } from '../../hooks/useAdminQueries';
+import { useAdminStatistics } from '../hooks/useAdminStatistics';
 
 const number = new Intl.NumberFormat('ko-KR');
 const axis = { tickLine: false, axisLine: false, tick: { fill: '#737373', fontSize: 12 } };

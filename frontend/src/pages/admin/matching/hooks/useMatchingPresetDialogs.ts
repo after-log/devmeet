@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { useMatchingMutations } from './useAdminQueries';
-import { createMatchingPresetDraft, isMatchingPresetDraftValid } from '../matchingPresets';
-import type { MatchingPreset, MatchingPresetDraft } from '../types';
+import { useMatchingMutations } from './useMatchingMutations';
+import { createMatchingPresetDraft, isMatchingPresetDraftValid } from '../../matchingPresets';
+import type { MatchingPreset, MatchingPresetDraft } from '../../types';
 import type useMatchingSettings from './useMatchingSettings';
 
 type Confirmation = { action: 'apply' | 'delete'; preset: MatchingPreset };
