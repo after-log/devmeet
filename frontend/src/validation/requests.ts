@@ -36,23 +36,67 @@ const routes: { method: string; path: RegExp; schema: z.ZodType }[] = [
     path: /^\/profile\/values$/,
     schema: z.object({ valueAnswers: valueAnswersSchema }),
   },
-  { method: 'POST', path: /^\/work-email\/request$/, schema: workEmailRequestSchema },
-  { method: 'POST', path: /^\/work-email\/verify$/, schema: workEmailCodeSchema },
-  { method: 'POST', path: /^\/work-email\/company-review$/, schema: companyEmailReviewSchema },
-  { method: 'POST', path: /^\/auth\/password\/request$/, schema: recoveryEmailSchema },
-  { method: 'POST', path: /^\/auth\/password\/reset$/, schema: resetPasswordSchema },
-  { method: 'POST', path: /^\/auth\/email\/verify$/, schema: verificationTokenSchema },
+  {
+    method: 'POST',
+    path: /^\/work-email\/request$/,
+    schema: workEmailRequestSchema,
+  },
+  {
+    method: 'POST',
+    path: /^\/work-email\/verify$/,
+    schema: workEmailCodeSchema,
+  },
+  {
+    method: 'POST',
+    path: /^\/work-email\/company-review$/,
+    schema: companyEmailReviewSchema,
+  },
+  {
+    method: 'POST',
+    path: /^\/auth\/password\/request$/,
+    schema: recoveryEmailSchema,
+  },
+  {
+    method: 'POST',
+    path: /^\/auth\/password\/reset$/,
+    schema: resetPasswordSchema,
+  },
+  {
+    method: 'POST',
+    path: /^\/auth\/email\/verify$/,
+    schema: verificationTokenSchema,
+  },
   { method: 'POST', path: /^\/messages\/[^/]+$/, schema: messageSchema },
   { method: 'POST', path: /^\/report$/, schema: reportSchema },
   { method: 'POST', path: /^\/(?:likes|block)$/, schema: targetSchema },
   { method: 'POST', path: /^\/admin\/auth\/login$/, schema: adminLoginSchema },
-  { method: 'PUT', path: /^\/admin\/photos\/[^/]+$/, schema: photoReviewSchema },
-  { method: 'PUT', path: /^\/admin\/reports\/[^/]+$/, schema: reportReviewSchema },
-  { method: 'PUT', path: /^\/admin\/accounts\/[^/]+$/, schema: suspensionSchema },
+  {
+    method: 'PUT',
+    path: /^\/admin\/photos\/[^/]+$/,
+    schema: photoReviewSchema,
+  },
+  {
+    method: 'PUT',
+    path: /^\/admin\/reports\/[^/]+$/,
+    schema: reportReviewSchema,
+  },
+  {
+    method: 'PUT',
+    path: /^\/admin\/accounts\/[^/]+$/,
+    schema: suspensionSchema,
+  },
   { method: 'POST', path: /^\/admin\/questions$/, schema: questionDraftSchema },
-  { method: 'PUT', path: /^\/admin\/questions\/[^/]+$/, schema: questionActivationSchema },
+  {
+    method: 'PUT',
+    path: /^\/admin\/questions\/[^/]+$/,
+    schema: questionActivationSchema,
+  },
   { method: 'POST', path: /^\/admin\/matching$/, schema: matchingPresetSchema },
-  { method: 'PUT', path: /^\/admin\/matching\/active$/, schema: matchingActivationSchema },
+  {
+    method: 'PUT',
+    path: /^\/admin\/matching\/active$/,
+    schema: matchingActivationSchema,
+  },
   {
     method: 'POST',
     path: /^\/admin\/company-email\/domains$/,
@@ -69,7 +113,11 @@ const routes: { method: string; path: RegExp; schema: z.ZodType }[] = [
     schema: companyEmailDecisionSchema,
   },
 ];
-export function validateRequestBody(path: string, method: string, body: unknown) {
+export function validateRequestBody(
+  path: string,
+  method: string,
+  body: unknown,
+) {
   const route = routes.find(
     (route) => route.method === method && route.path.test(path.split('?')[0]),
   );

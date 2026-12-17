@@ -19,7 +19,7 @@ export type ValueSection = {
   description: string;
   questions: ValueQuestion[];
 };
-export function useValueCatalog(demo = false) {
+export const useValueCatalog = (demo = false) => {
   const query = useQuery({
     queryKey: queryKeys.public.valueCatalog.queryKey,
     queryFn: () => request<{ sections: ValueSection[] }>('/value-questions'),
@@ -27,8 +27,8 @@ export function useValueCatalog(demo = false) {
   });
   return {
     sections: demo ? demoSections : (query.data?.sections ?? []),
-    loading: !demo && query.isPending,
+    isPending: !demo && query.isPending,
     error: demo ? '' : (query.error?.message ?? ''),
     refresh: () => query.refetch(),
   };
-}
+};

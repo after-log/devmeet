@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { Heart, MessageSquare } from 'lucide-react';
 import type { Person } from '@/types';
 import type { LikeEntry } from '@/types/likes';
-import { RhythmBox, personRows } from '@/components/PersonCard';
+import { RhythmBox, personRows } from '@/components/profile/RhythmBox';
 
 interface LikeProfileProps {
   profile: Person;
@@ -10,7 +11,7 @@ interface LikeProfileProps {
   demo: boolean;
   reason: string;
   canAccept: boolean;
-  acceptLabel: string;
+  acceptLabel: ReactNode;
   onBack: () => void;
   onChat: () => void;
   onAccept: () => Promise<void>;
@@ -30,7 +31,10 @@ const LikeProfile = ({
 }: LikeProfileProps) => (
   <>
     <p className="eyebrow mt-3">
-      // {entry.direction === 'received' ? 'someone likes you' : 'a little courage'}
+      //{' '}
+      {entry.direction === 'received'
+        ? 'someone likes you'
+        : 'a little courage'}
     </p>
     <h2>
       {matched
@@ -48,7 +52,11 @@ const LikeProfile = ({
           : `${profile.name}님에게 호감을 보냈어요. 답변을 기다려 주세요.`}
     </p>
     <article className="profile">
-      <img className="detail-photo" src={profile.photo} alt={`${profile.name} 프로필 사진`} />
+      <img
+        className="detail-photo"
+        src={profile.photo}
+        alt={`${profile.name} 프로필 사진`}
+      />
       <div className="profile-heading">
         <div className="min-w-0">
           <div className="profile-name">
@@ -76,11 +84,16 @@ const LikeProfile = ({
           </div>
           <p>{reason}</p>
         </div>
-        <div className="verified">{demo ? '가상 프로필' : '본인 입력 정보 · 인증 전'}</div>
+        <div className="verified">
+          {demo ? '가상 프로필' : '본인 입력 정보 · 인증 전'}
+        </div>
       </div>
     </article>
     {matched ? (
-      <button className="btn full flex items-center justify-center gap-2" onClick={onChat}>
+      <button
+        className="btn full flex items-center justify-center gap-2"
+        onClick={onChat}
+      >
         <MessageSquare size={16} />
         대화 이어가기
       </button>
@@ -100,7 +113,10 @@ const LikeProfile = ({
           </button>
         </div>
         {!canAccept && (
-          <p className="footnote" role="status">
+          <p
+            className="footnote"
+            role={typeof acceptLabel === 'string' ? 'status' : undefined}
+          >
             {acceptLabel}
           </p>
         )}
@@ -110,7 +126,9 @@ const LikeProfile = ({
         호감을 보냈어요 · 답변 대기 중
       </button>
     )}
-    <p className="footnote">서로 좋아요를 보내면 대화가 열려요. · 하루 최대 3회</p>
+    <p className="footnote">
+      서로 좋아요를 보내면 대화가 열려요. · 하루 최대 3회
+    </p>
     <p className="footnote">목업 화면이에요. 실제 상대에게 전달되지 않아요.</p>
   </>
 );

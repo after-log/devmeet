@@ -21,10 +21,16 @@ export default function ReportReviewDialog({ report }: { report: Report }) {
   });
   const submitReview = (status: 'VALID' | 'DISMISSED') => {
     form.setValue('status', status);
-    void form.handleSubmit((input) => reviewReport(report, input.status, input.note))();
+    void form.handleSubmit((input) =>
+      reviewReport(report, input.status, input.note),
+    )();
   };
   return (
-    <Modal title="신고 내역 확인" description={`${report.id} · ${report.date}`} close={closeDialog}>
+    <Modal
+      title="신고 내역 확인"
+      description={`${report.id} · ${report.date}`}
+      close={closeDialog}
+    >
       <Badge status={report.status} />
       <DetailList
         items={[
@@ -44,7 +50,10 @@ export default function ReportReviewDialog({ report }: { report: Report }) {
           placeholder="확인한 내용과 처리 사유를 입력해 주세요."
         />
       </Field>
-      <FormErrors errors={form.formState.errors} className="mt-3 text-sm text-red-700" />
+      <FormErrors
+        errors={form.formState.errors}
+        className="mt-3 text-sm text-red-700"
+      />
       {report.status === 'OPEN' && (
         <ModalActions>
           <AdminButton

@@ -1,4 +1,6 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import PixelLoader from '@/components/pixel/PixelLoader';
+import PageOutlet from '@/components/layout/PageOutlet';
+import { Navigate, useLocation } from 'react-router-dom';
 import { Check, ChevronRight, LogOut, RefreshCw } from 'lucide-react';
 import { useAdmin } from '../hooks/useAdmin';
 import AdminSidebar from './AdminSidebar';
@@ -6,8 +8,17 @@ import { AdminAvatar, AdminSurface, IconButton } from './AdminUI';
 import AdminDialogs from '../dialogs/AdminDialogs';
 
 export default function AdminLayout() {
-  const { authenticated, booting, loading, busy, username, notice, error, refresh, logout } =
-    useAdmin();
+  const {
+    authenticated,
+    isSessionPending,
+    loading,
+    isPending,
+    username,
+    notice,
+    error,
+    refresh,
+    logout,
+  } = useAdmin();
   const { pathname } = useLocation();
   const title =
     (
@@ -19,10 +30,12 @@ export default function AdminLayout() {
         companies: '기업 이메일 인증',
       } as Record<string, string>
     )[pathname.split('/')[2]] ?? '대시보드';
-  if (booting)
+  if (isSessionPending)
     return (
       <AdminSurface className="grid min-h-dvh place-items-center bg-white">
-        <p role="status">관리자 데이터를 불러오는 중…</p>
+        <p>
+          <PixelLoader label="관리자 데이터를 불러오는 중" />
+        </p>
       </AdminSurface>
     );
   if (!authenticated) return <Navigate to="/admin/login" replace />;
@@ -40,12 +53,16 @@ export default function AdminLayout() {
             <span>{username}</span>
             <IconButton
               aria-label="데이터 새로고침"
-              disabled={loading || busy}
+              disabled={loading || isPending}
               onClick={() => void refresh()}
             >
               <RefreshCw size={16} />
             </IconButton>
-            <IconButton aria-label="로그아웃" disabled={busy} onClick={() => void logout()}>
+            <IconButton
+              aria-label="로그아웃"
+              disabled={isPending}
+              onClick={() => void logout()}
+            >
               <LogOut size={16} />
             </IconButton>
           </div>
@@ -57,17 +74,23 @@ export default function AdminLayout() {
               className="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
             >
               {error}
-              <button className="ml-3 underline" onClick={() => void refresh()} disabled={loading}>
+              <button
+                className="ml-3 underline"
+                onClick={() => void refresh()}
+                disabled={loading}
+              >
                 다시 불러오기
               </button>
             </div>
           )}
-          {(loading || busy) && (
-            <p role="status" className="mb-4! text-sm text-neutral-600">
-              {busy ? '변경 사항 저장 중…' : '데이터를 불러오는 중…'}
+          {(loading || isPending) && (
+            <p className="mb-4! text-sm text-neutral-600">
+              <PixelLoader
+                label={isPending ? '변경 사항 저장 중' : '데이터를 불러오는 중'}
+              />
             </p>
           )}
-          <Outlet />
+          <PageOutlet />
         </main>
       </div>
       <AdminDialogs />

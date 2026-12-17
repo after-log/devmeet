@@ -13,7 +13,14 @@ const ink = '#101c1a',
   light = '#e4ffda',
   deep = '#267348',
   shade = '#87db76';
-const heart = ['01100110', '11111111', '11111111', '01111110', '00111100', '00011000'];
+const heart = [
+  '01100110',
+  '11111111',
+  '11111111',
+  '01111110',
+  '00111100',
+  '00011000',
+];
 // All drawing coordinates are whole cells, including the depth offsets.
 function paint(
   canvas: HTMLCanvasElement,
@@ -25,7 +32,10 @@ function paint(
 ) {
   const c = canvas.getContext('2d')!;
   const green = getComputedStyle(canvas).backgroundColor;
-  const unit = Math.max(1, Math.floor(Math.min(canvas.width / 106, canvas.height / 43)));
+  const unit = Math.max(
+    1,
+    Math.floor(Math.min(canvas.width / 106, canvas.height / 43)),
+  );
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.clearRect(0, 0, canvas.width, canvas.height);
   c.setTransform(
@@ -68,7 +78,8 @@ function paint(
     box(-3, 23, 6, 6, shade);
     box(-2, 29, 4, 1, light);
     for (const side of [-1, 1]) {
-      for (let i = 0; i < 5; i++) box(side * (7 - i), 28 + i, 1, 1, girl ? green : light);
+      for (let i = 0; i < 5; i++)
+        box(side * (7 - i), 28 + i, 1, 1, girl ? green : light);
       box(side * 5, 32, 1, 2, light);
     }
     c.translate(0, dy);
@@ -207,7 +218,8 @@ function paint(
     panel(39, 7, 22, 12);
     box(43, 18, 4, 2);
     box(43, 20, 2, 2);
-    for (let i = 0; i < 3; i++) box(45 + 4 * i, 12 - (beat === i ? 1 : 0), 2, 2);
+    for (let i = 0; i < 3; i++)
+      box(45 + 4 * i, 12 - (beat === i ? 1 : 0), 2, 2);
     panel(48, 21, 19, 11, ink);
     box(60, 31, 4, 2);
     box(62, 33, 2, 2);
@@ -258,7 +270,8 @@ export default function PageScene({
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const steps = name === 'like' ? 4 : 1;
     let frame = 0;
-    const draw = () => paint(el, name, x, y, beat, reduced.matches ? 30 : frame % 80);
+    const draw = () =>
+      paint(el, name, x, y, beat, reduced.matches ? 30 : frame % 80);
     reduced.addEventListener('change', draw);
     const observer = new ResizeObserver(() => {
       el.width = Math.round(el.clientWidth * devicePixelRatio);
@@ -299,7 +312,12 @@ export default function PageScene({
   }, [name]);
   return (
     <figure className={`page-scene ${className}`}>
-      <canvas ref={ref} className="page-scene-sprite" role="img" aria-label={labels[name]} />
+      <canvas
+        ref={ref}
+        className="page-scene-sprite"
+        role="img"
+        aria-label={labels[name]}
+      />
     </figure>
   );
 }

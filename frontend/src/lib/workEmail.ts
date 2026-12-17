@@ -14,7 +14,12 @@ export type CompanyEmailReview = {
 export type WorkEmailStatus = {
   available: boolean;
   verified: { company: string; email: string; verifiedAt: string } | null;
-  pending: { company: string; email: string; expiresAt: string; resendAt: string } | null;
+  pending: {
+    company: string;
+    email: string;
+    expiresAt: string;
+    resendAt: string;
+  } | null;
   companyReview: CompanyEmailReview | null;
   sharedDomain: boolean;
 };

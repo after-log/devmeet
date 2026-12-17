@@ -1,31 +1,33 @@
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useDemoStore } from '@/stores/demo';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from '@/components/layout/AppLayout';
-import { useApp } from './stores/app';
-import WelcomePage from './pages/WelcomePage';
-import AuthPage from './pages/AuthPage';
-import RecoveryPage from './pages/RecoveryPage';
-import OnboardingPage from './pages/OnboardingPage';
-import TodayPage from './pages/TodayPage';
-import PersonPage from './pages/PersonPage';
-import MatchPage from './pages/MatchPage';
+import WelcomePage from './pages/welcome';
+import AuthPage from './pages/auth';
+import RecoveryPage from './pages/auth/verify';
+import OnboardingPage from './pages/onboarding';
+import TodayPage from './pages/today';
+import PersonPage from './pages/people/detail';
+import MatchPage from './pages/match/detail';
 import LikesPage from './pages/likes';
 import LikeDetailPage from './pages/likes/detail';
 import ChatsPage from './pages/chat';
 import ChatPage from './pages/chat/detail';
-import MePage from './pages/MePage';
-import ProfileEditPage from './pages/profile-edit';
-import ProfileFieldPage from './pages/profile-edit/FieldPage';
-import VerificationPage from './pages/VerificationPage';
-import CompanyVerificationPage from './pages/CompanyVerificationPage';
-import GithubVerificationPage from './pages/GithubVerificationPage';
-import ValuesPage from './pages/ValuesPage';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import NotFoundPage from './pages/NotFoundPage';
+import MePage from './pages/me';
+import ProfileEditPage from './pages/me/edit';
+import ProfileFieldPage from './pages/me/edit/field';
+import VerificationPage from './pages/me/verification';
+import CompanyVerificationPage from './pages/me/verification/company';
+import GithubVerificationPage from './pages/me/verification/github';
+import ValuesPage from './pages/me/values';
+import AdminDashboard from './pages/admin';
+import NotFoundPage from './pages/not-found';
 
 /** 프로필을 만든 회원 또는 둘러보기 중일 때만 들어갈 수 있는 화면 */
 const Member = ({ children }: { children: ReactNode }) => {
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
   if (demo) return children;
   if (!user) return <Navigate to="/" replace />;
   if (!user.profile) return <Navigate to="/onboarding" replace />;
@@ -38,8 +40,14 @@ const App = () => (
     <Route element={<AppLayout />}>
       <Route index element={<WelcomePage />} />
       <Route path="auth/:mode" element={<AuthPage />} />
-      <Route path="auth/forgot" element={<Navigate to="/auth/login" replace />} />
-      <Route path="auth/reset" element={<Navigate to="/auth/login" replace />} />
+      <Route
+        path="auth/forgot"
+        element={<Navigate to="/auth/login" replace />}
+      />
+      <Route
+        path="auth/reset"
+        element={<Navigate to="/auth/login" replace />}
+      />
       <Route path="auth/verify" element={<RecoveryPage />} />
       <Route path="onboarding" element={<OnboardingPage />} />
       <Route
@@ -155,7 +163,10 @@ const App = () => (
         }
       />
       {/* 예전 주소 호환 */}
-      <Route path="me/work-email" element={<Navigate to="/me/verification/company" replace />} />
+      <Route
+        path="me/work-email"
+        element={<Navigate to="/me/verification/company" replace />}
+      />
       <Route path="discover" element={<Navigate to="/today" replace />} />
       <Route path="signup" element={<Navigate to="/" replace />} />
       <Route path="*" element={<NotFoundPage />} />

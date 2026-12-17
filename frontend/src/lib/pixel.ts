@@ -1,8 +1,10 @@
 // 픽셀 인터랙션 공용 도구. 색은 style.css의 다크 테마 토큰에서 읽는다.
 // 움직임은 계단식(프레임 단위)으로만 그리고, 모션 줄이기 설정이면 끝 상태만 보여 준다.
-import { useEffect, useState } from 'react';
 
-export type Palette = Record<'b' | 'g' | 'p' | 'o' | 'f' | 'k' | 's' | 'l', string>;
+export type Palette = Record<
+  'b' | 'g' | 'p' | 'o' | 'f' | 'k' | 's' | 'l',
+  string
+>;
 
 export const palette = (): Palette => {
   const css = getComputedStyle(document.documentElement);
@@ -20,23 +22,14 @@ export const palette = (): Palette => {
 };
 
 export const prefersReducedMotion = () =>
-  typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export const useReducedMotion = () => {
-  const [reduce, setReduce] = useState(prefersReducedMotion);
-  useEffect(() => {
-    const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    const on = () => setReduce(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduce;
-};
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** 취소 가능한 대기. 화면이 바뀌면 AbortSignal로 남은 프레임을 멈춘다. */
 export const frame = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
-    if (signal.aborted) return reject(new DOMException('aborted', 'AbortError'));
+    if (signal.aborted)
+      return reject(new DOMException('aborted', 'AbortError'));
     const id = setTimeout(resolve, ms);
     signal.addEventListener('abort', () => {
       clearTimeout(id);
@@ -87,7 +80,8 @@ export const loadImage = (src: string) => {
   return images.get(src)!;
 };
 
-const scratch = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+const scratch =
+  typeof document !== 'undefined' ? document.createElement('canvas') : null;
 /**
  * 사진을 n칸 모자이크로 그린다. n이 0이면 선명하게. 목표 비율에 맞춰 가운데(얼굴이 있는 위쪽)를 자른다.
  * 픽셀 값을 읽지 않으므로 다른 도메인 사진이어도 CORS 문제가 없다.
@@ -160,5 +154,8 @@ export const DIGITS: Record<string, string[]> = {
 /** 한국 시간 자정까지 남은 초 */
 export const secondsToKstMidnight = (now = Date.now()) => {
   const kst = new Date(now + 9 * 3600_000);
-  return 86400 - (kst.getUTCHours() * 3600 + kst.getUTCMinutes() * 60 + kst.getUTCSeconds());
+  return (
+    86400 -
+    (kst.getUTCHours() * 3600 + kst.getUTCMinutes() * 60 + kst.getUTCSeconds())
+  );
 };

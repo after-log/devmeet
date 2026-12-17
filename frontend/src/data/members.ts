@@ -4,7 +4,10 @@ import type { Person, Role } from '@/types';
 
 const photo = (id: string) =>
   `https://images.unsplash.com/photo-${id}?w=800&q=80&auto=format&fit=crop&crop=faces`;
-export const demoProfilePhoto = new URL('./demo-photos/self.jpg', import.meta.url).href;
+export const demoProfilePhoto = new URL(
+  './demo-photos/self.jpg',
+  import.meta.url,
+).href;
 const W = [
   '1494790108377-be9c29b29330',
   '1534528741775-53994a69daeb',
@@ -128,12 +131,21 @@ const make = (gender: 'f' | 'm', i: number): Member => {
     height: gender === 'f' ? 158 + ((i * 2) % 12) : 170 + ((i * 3) % 14),
     location: pick(areas, i + shift),
     job: dev ? pick(devJobs, i) : pick(nonJobs, i),
-    education: pick(['대학교 졸업', '대학교 졸업', '대학원 졸업', '전문대학교 졸업'], i),
+    education: pick(
+      ['대학교 졸업', '대학교 졸업', '대학원 졸업', '전문대학교 졸업'],
+      i,
+    ),
     role: (dev ? 'developer' : 'non-developer') as Role,
     meeting: pick(['주말에 1–2번', '주 2–3번', '상황에 맞춰 유연하게'], i),
-    contact: pick(['틈틈이 자주', '바쁜 날에도 짧은 안부', '할 말이 있을 때 편하게'], i + 1),
+    contact: pick(
+      ['틈틈이 자주', '바쁜 날에도 짧은 안부', '할 말이 있을 때 편하게'],
+      i + 1,
+    ),
     smoking: i % 6 === 5 ? '흡연' : '비흡연',
-    drinking: pick(['마시지 않아요', '거의 안 마셔요', '가끔', '주 1–2회', '주 3회 이상'], i),
+    drinking: pick(
+      ['마시지 않아요', '거의 안 마셔요', '가끔', '주 1–2회', '주 3회 이상'],
+      i,
+    ),
     religion: pick(['무교', '무교', '기독교', '천주교', '불교'], i),
     intro: pick(intros, i + (gender === 'f' ? 0 : 3)),
     tags: pick(tagSets, i + (gender === 'f' ? 1 : 4)),
@@ -150,7 +162,16 @@ export const members: Member[] = [
 
 /** 화면 둘러보기용 가상 인물 3명 */
 export const demoPeople: Person[] = [
-  { ...members[1], photo: new URL('./demo-photos/riverside.jpg', import.meta.url).href },
-  { ...members[3], photo: new URL('./demo-photos/tram-stop.jpg', import.meta.url).href },
-  { ...members[6], photo: new URL('./demo-photos/cafe.jpg', import.meta.url).href },
+  {
+    ...members[1],
+    photo: new URL('./demo-photos/riverside.jpg', import.meta.url).href,
+  },
+  {
+    ...members[3],
+    photo: new URL('./demo-photos/tram-stop.jpg', import.meta.url).href,
+  },
+  {
+    ...members[6],
+    photo: new URL('./demo-photos/cafe.jpg', import.meta.url).href,
+  },
 ].map(({ likesYou: _l, joined: _j, ...p }) => p);

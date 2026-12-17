@@ -4,12 +4,16 @@ import { loadTypeScript } from './helpers/load-typescript.mjs';
 import { mockClient } from './helpers/mock-axios.mjs';
 
 const { preparePhotoUpload } = await loadTypeScript(
-  new URL('../src/hooks/queries/usePhotoUpload.ts', import.meta.url),
+  new URL('../src/lib/preparePhotoUpload.ts', import.meta.url),
 );
 
 function stubGlobal(t, name, value) {
   const previous = Object.getOwnPropertyDescriptor(globalThis, name);
-  Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+  Object.defineProperty(globalThis, name, {
+    configurable: true,
+    writable: true,
+    value,
+  });
   t.after(() => {
     if (previous) Object.defineProperty(globalThis, name, previous);
     else delete globalThis[name];
@@ -21,7 +25,8 @@ function setupImage(t, width, height, contextAvailable = true) {
   const image = { width, height, close: () => operations.push('close') };
   const context = {
     fillStyle: '',
-    fillRect: (...args) => operations.push(['fill', context.fillStyle, ...args]),
+    fillRect: (...args) =>
+      operations.push(['fill', context.fillStyle, ...args]),
     drawImage: (...args) => operations.push(['draw', ...args]),
   };
   const canvas = {
@@ -88,12 +93,18 @@ test('canvas failures release the bitmap and report a usable error', async (t) =
 
 test('photo API uploads prepared multipart data without requiring browser image APIs', async () => {
   const form = new FormData();
-  form.append('file', new Blob(['jpeg'], { type: 'image/jpeg' }), 'profile.jpg');
+  form.append(
+    'file',
+    new Blob(['jpeg'], { type: 'image/jpeg' }),
+    'profile.jpg',
+  );
   const { api } = await mockClient(
     new URL('../src/lib/api.ts', import.meta.url),
     async (path, options) => {
       if (path === '/api/csrf')
-        return new Response(JSON.stringify({ token: 'token', headerName: 'X-CSRF-TOKEN' }));
+        return new Response(
+          JSON.stringify({ token: 'token', headerName: 'X-CSRF-TOKEN' }),
+        );
       assert.equal(path, '/api/photo');
       assert.equal(options.method, 'POST');
       assert.equal(options.body, form);

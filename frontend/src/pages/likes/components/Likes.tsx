@@ -14,7 +14,13 @@ interface LikesProps {
   onDiscover: () => void;
 }
 
-const Likes = ({ entries, profiles, matchedIds, onOpen, onDiscover }: LikesProps) => {
+const Likes = ({
+  entries,
+  profiles,
+  matchedIds,
+  onOpen,
+  onDiscover,
+}: LikesProps) => {
   const [direction, setDirection] = useState<LikeDirection>('received');
   const [matchedOnly, setMatchedOnly] = useState(false);
   const received = entries.filter((entry) => entry.direction === 'received');
@@ -49,9 +55,15 @@ const Likes = ({ entries, profiles, matchedIds, onOpen, onDiscover }: LikesProps
           서로 호감만 보기
         </label>
       </div>
-      <div aria-label={direction === 'received' ? '받은 호감 목록' : '보낸 호감 목록'}>
+      <div
+        aria-label={
+          direction === 'received' ? '받은 호감 목록' : '보낸 호감 목록'
+        }
+      >
         {visible.map((entry) => {
-          const profile = profiles.find((profile) => profile.id === entry.profileId);
+          const profile = profiles.find(
+            (profile) => profile.id === entry.profileId,
+          );
           return profile ? (
             <LikeListItem
               key={`${entry.direction}-${entry.profileId}`}
@@ -81,12 +93,16 @@ const Likes = ({ entries, profiles, matchedIds, onOpen, onDiscover }: LikesProps
                 : '마음이 가는 사람에게 호감을 보내보세요.'}
           </p>
           {matchedOnly ? (
-            <button className="btn secondary full" onClick={() => setMatchedOnly(false)}>
+            <button
+              className="btn secondary full"
+              onClick={() => setMatchedOnly(false)}
+            >
               모든 호감 보기
             </button>
           ) : (
             <button className="btn full" onClick={onDiscover}>
-              오늘의 인연 만나기 <ArrowUpRight size={15} className="ml-2 inline" />
+              오늘의 인연 만나기{' '}
+              <ArrowUpRight size={15} className="ml-2 inline" />
             </button>
           )}
         </div>

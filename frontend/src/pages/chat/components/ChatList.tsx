@@ -2,7 +2,7 @@ import type { ChatRoom } from '@/types/chats';
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Person } from '@/types';
-import { Avatar } from '@/components/PersonCard';
+import { Avatar } from '@/components/profile/Avatar';
 import { lastActivity } from '@/data/chats';
 import ChatListItem from './ChatListItem';
 import { FilterTabs } from '@/components/ui/filter-tabs';
@@ -24,7 +24,10 @@ const ChatList = ({
   const newMatches = rooms.filter((room) => room.messages.length === 0);
   const visibleRooms = rooms
     .filter((room) => !unreadOnly || room.unread > 0)
-    .sort((a, b) => (Date.parse(lastActivity(b)) || 0) - (Date.parse(lastActivity(a)) || 0));
+    .sort(
+      (a, b) =>
+        (Date.parse(lastActivity(b)) || 0) - (Date.parse(lastActivity(a)) || 0),
+    );
 
   return (
     <>
@@ -34,14 +37,21 @@ const ChatList = ({
       {newMatches.length > 0 && (
         <section className="chat-matches" aria-labelledby="new-matches-title">
           <div className="flex items-center justify-between gap-2">
-            <h3 id="new-matches-title" className="m-0 font-mono text-xs font-normal text-fg-3">
+            <h3
+              id="new-matches-title"
+              className="m-0 font-mono text-xs font-normal text-fg-3"
+            >
               새로 연결된 인연
             </h3>
-            <span className="text-[11px] text-point">새로운 인연 {newMatches.length}</span>
+            <span className="text-[11px] text-point">
+              새로운 인연 {newMatches.length}
+            </span>
           </div>
           <div className="mt-4 flex gap-4 overflow-x-auto pb-1">
             {newMatches.map((room) => {
-              const profile = profiles.find((profile) => profile.id === room.profileId)!;
+              const profile = profiles.find(
+                (profile) => profile.id === room.profileId,
+              )!;
               return (
                 <button
                   key={room.profileId}
@@ -69,7 +79,12 @@ const ChatList = ({
         label="대화 필터"
         options={[
           { value: 'all', label: '전체', count: rooms.length },
-          { value: 'unread', label: '안 읽음', count: unreadCount, countTone: 'accent' },
+          {
+            value: 'unread',
+            label: '안 읽음',
+            count: unreadCount,
+            countTone: 'accent',
+          },
         ]}
         value={unreadOnly ? 'unread' : 'all'}
         onValueChange={(value) => setUnreadOnly(value === 'unread')}
@@ -94,12 +109,16 @@ const ChatList = ({
               : '서로 호감을 보내면 대화를 시작할 수 있어요.'}
           </p>
           {unreadOnly ? (
-            <button className="btn secondary full" onClick={() => setUnreadOnly(false)}>
+            <button
+              className="btn secondary full"
+              onClick={() => setUnreadOnly(false)}
+            >
               전체 대화 보기
             </button>
           ) : (
             <button className="btn full" onClick={onDiscover}>
-              인연 만나러 가기 <ArrowUpRight size={16} className="ml-2 inline" />
+              인연 만나러 가기{' '}
+              <ArrowUpRight size={16} className="ml-2 inline" />
             </button>
           )}
         </div>

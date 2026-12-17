@@ -1,6 +1,7 @@
+import { useMemberId } from '@/hooks/queries/session/useMemberId';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { useApp } from '@/stores/app';
 import { Heart, House, MessageCircle, User } from 'lucide-react';
 // 떠 있는 둥근 탭 막대. 지금 탭은 밝은 칸 위에 채운 아이콘, 나머지는 회색 선 아이콘
 const tabs = [
@@ -12,8 +13,8 @@ const tabs = [
 /** 받은 좋아요 중 아직 좋아요 탭에서 보지 않은 것이 있으면 true. 본 목록은 회원별로 이 브라우저에 기억한다. */
 const useNewLikes = () => {
   const { pathname } = useLocation();
-  const userId = useApp((s) => s.user?.id);
-  const received = useApp((s) => s.connections.received);
+  const userId = useMemberId();
+  const received = useConnections().received;
   const key = userId ? `devmeet.seenLikes.${userId}` : '';
   const ids = received.map((p) => p.id);
   const read = () => {
@@ -43,7 +44,11 @@ const BottomNav = () => {
     <nav className="bottom-nav" aria-label="주요 메뉴">
       <div className="bottom-nav-bar">
         {tabs.map((tab) => (
-          <NavLink key={tab.page} to={`/${tab.page}`} className="bottom-nav-tab">
+          <NavLink
+            key={tab.page}
+            to={`/${tab.page}`}
+            className="bottom-nav-tab"
+          >
             {({ isActive }) => (
               <>
                 <span className="relative">
@@ -54,7 +59,11 @@ const BottomNav = () => {
                     aria-hidden="true"
                   />
                   {tab.page === 'likes' && fresh && (
-                    <i className="pixel-new-dot" role="img" aria-label="새 좋아요" />
+                    <i
+                      className="pixel-new-dot"
+                      role="img"
+                      aria-label="새 좋아요"
+                    />
                   )}
                 </span>
                 {tab.label}

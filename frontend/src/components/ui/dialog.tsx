@@ -25,7 +25,9 @@ export const DialogContent = ({
   children,
   showCloseButton = true,
   ...props
-}: ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) => (
+}: ComponentProps<typeof DialogPrimitive.Content> & {
+  showCloseButton?: boolean;
+}) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -49,15 +51,25 @@ export const DialogContent = ({
   </DialogPortal>
 );
 
-export const DialogHeader = ({ className, ...props }: ComponentProps<'div'>) => (
+export const DialogHeader = ({
+  className,
+  ...props
+}: ComponentProps<'div'>) => (
   <div
     data-slot="dialog-header"
     className={cn('flex flex-col gap-2 text-left', className)}
     {...props}
   />
 );
-export const DialogFooter = ({ className, ...props }: ComponentProps<'div'>) => (
-  <div data-slot="dialog-footer" className={cn('flex flex-col gap-2', className)} {...props} />
+export const DialogFooter = ({
+  className,
+  ...props
+}: ComponentProps<'div'>) => (
+  <div
+    data-slot="dialog-footer"
+    className={cn('flex flex-col gap-2', className)}
+    {...props}
+  />
 );
 export const DialogTitle = ({
   className,

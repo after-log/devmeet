@@ -5,9 +5,17 @@ import vm from 'node:vm';
 
 const dist = new URL('../../dist/', import.meta.url);
 // This suite deliberately inspects production output. Run npm run build first.
-const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest', dist), 'utf8'));
+const manifest = JSON.parse(
+  await readFile(new URL('manifest.webmanifest', dist), 'utf8'),
+);
 const sw = await readFile(new URL('sw.js', dist), 'utf8');
-const calls = { precache: [], routes: [], messages: [], skipped: false, claimed: false };
+const calls = {
+  precache: [],
+  routes: [],
+  messages: [],
+  skipped: false,
+  claimed: false,
+};
 const workbox = {
   precacheAndRoute: (entries) => {
     calls.precache = entries;
@@ -26,7 +34,8 @@ const workbox = {
 };
 const swContext = {
   define: (_dependencies, factory) => factory(workbox),
-  addEventListener: (event, callback) => calls.messages.push({ event, callback }),
+  addEventListener: (event, callback) =>
+    calls.messages.push({ event, callback }),
   skipWaiting: () => {
     calls.skipped = true;
   },
@@ -40,7 +49,11 @@ test('manifest launches a standalone app with valid standard and maskable PNG ic
   assert.equal(manifest.scope, '/');
   assert.equal(manifest.start_url, '/');
   assert.ok(manifest.icons.some((icon) => icon.sizes === '192x192'));
-  assert.ok(manifest.icons.some((icon) => icon.sizes === '512x512' && icon.purpose === 'maskable'));
+  assert.ok(
+    manifest.icons.some(
+      (icon) => icon.sizes === '512x512' && icon.purpose === 'maskable',
+    ),
+  );
   for (const icon of manifest.icons) {
     const png = await readFile(new URL(icon.src.slice(1), dist));
     assert.equal(png.subarray(1, 4).toString(), 'PNG');
@@ -51,7 +64,10 @@ test('manifest launches a standalone app with valid standard and maskable PNG ic
 test('offline cache contains existing app assets and excludes API data and user photos', async () => {
   assert.ok(calls.precache.some((entry) => entry.url === 'index.html'));
   assert.ok(calls.precache.some((entry) => entry.url.startsWith('assets/')));
-  assert.equal(new Set(calls.precache.map((entry) => entry.url)).size, calls.precache.length);
+  assert.equal(
+    new Set(calls.precache.map((entry) => entry.url)).size,
+    calls.precache.length,
+  );
   for (const entry of calls.precache) {
     assert.match(
       entry.url,
@@ -78,7 +94,13 @@ test('navigation fallback excludes API and OAuth routes while allowing applicati
       path,
     );
   }
-  for (const path of ['/', '/today', '/chat/123', '/auth/login', '/me/values']) {
+  for (const path of [
+    '/',
+    '/today',
+    '/chat/123',
+    '/auth/login',
+    '/me/values',
+  ]) {
     assert.equal(
       denylist.some((rule) => rule.test(path)),
       false,

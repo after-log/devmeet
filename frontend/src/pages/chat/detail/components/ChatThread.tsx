@@ -1,3 +1,6 @@
+import { useSendMessage } from '../hooks/useSendMessage';
+import { useLoadOlderMessages } from '../hooks/useLoadOlderMessages';
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { messageSchema } from '@/validation/community';
 import { FormErrors } from '@/components/ui/form-errors';
@@ -7,31 +10,27 @@ import { ArrowUp, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { chatDate } from '@/data/chats';
 import type { Person } from '@/types';
 import ChatMessageBubble from './ChatMessageBubble';
-import PixelPlane from '@/components/pixel/PixelPlane';
+import PixelPlane from './PixelPlane';
 
 const ChatThread = ({
   room,
   profile,
-  onSend,
-  loading,
+  isPending,
   error,
   hasOlder,
-  onLoadOlder,
 }: {
   room: ChatRoom;
   profile: Person;
-  onSend: (message: string) => Promise<void>;
-  loading: boolean;
+  isPending: boolean;
   error: string;
   hasOlder: boolean;
-  onLoadOlder: () => Promise<void>;
 }) => {
   const form = useSchemaForm(messageSchema, { defaultValues: { text: '' } });
   const draft = form.watch('text');
   const textRegistration = form.register('text');
-  const [loadingOlder, setLoadingOlder] = useState(false);
+  const loadOlder = useLoadOlderMessages(room.profileId);
   const preserveScroll = useRef(false);
-  const [sending, setSending] = useState(false);
+  const sendMessage = useSendMessage(room.profileId);
   const sendingRef = useRef(false);
   const [sendError, setSendError] = useState('');
   const [plane, setPlane] = useState(0);
@@ -52,22 +51,22 @@ const ChatThread = ({
   }, [room.messages.length]);
 
   const send = form.handleSubmit(async ({ text }) => {
-    if (sendingRef.current || loading) return;
+    if (sendingRef.current || isPending) return;
     // 대화방의 첫 메시지일 때만 종이비행기를 띄운다
     const first = room.messages.length === 0;
     sendingRef.current = true;
-    setSending(true);
     setSendError('');
     try {
-      await onSend(text);
+      await sendMessage.mutateAsync(text);
       if (first) setPlane((n) => n + 1);
       form.reset({ text: '' });
       input.current?.focus();
     } catch (err) {
-      setSendError(`전송 실패 · ${(err as Error).message} 입력 내용을 유지했어요.`);
+      setSendError(
+        `전송 실패 · ${(err as Error).message} 입력 내용을 유지했어요.`,
+      );
     } finally {
       sendingRef.current = false;
-      setSending(false);
     }
   });
 
@@ -78,33 +77,37 @@ const ChatThread = ({
         className="chat-history"
         onScroll={() => {
           const area = scrollArea.current;
-          if (area) setShowLatest(area.scrollHeight - area.scrollTop - area.clientHeight > 100);
+          if (area)
+            setShowLatest(
+              area.scrollHeight - area.scrollTop - area.clientHeight > 100,
+            );
         }}
       >
         {hasOlder && (
           <button
             className="btn secondary full my-4"
-            disabled={loadingOlder}
+            disabled={loadOlder.isPending}
             onClick={async () => {
-              setLoadingOlder(true);
               setSendError('');
               const area = scrollArea.current;
               const before = area?.scrollHeight ?? 0;
               preserveScroll.current = true;
               try {
-                await onLoadOlder();
+                await loadOlder.mutateAsync();
                 requestAnimationFrame(() => {
                   if (area) area.scrollTop += area.scrollHeight - before;
                 });
               } catch (err) {
                 setSendError((err as Error).message);
                 preserveScroll.current = false;
-              } finally {
-                setLoadingOlder(false);
               }
             }}
           >
-            {loadingOlder ? '불러오는 중…' : '이전 대화 불러오기'}
+            {loadOlder.isPending ? (
+              <PixelLoader label="불러오는 중" />
+            ) : (
+              '이전 대화 불러오기'
+            )}
           </button>
         )}
         <p className="tip my-5">
@@ -137,9 +140,9 @@ const ChatThread = ({
             </button>
           </div>
         </article>
-        {loading && (
-          <p className="tip" role="status">
-            대화를 불러오는 중…
+        {isPending && (
+          <p className="tip">
+            <PixelLoader label="대화를 불러오는 중" />
           </p>
         )}
         {error && (
@@ -147,9 +150,11 @@ const ChatThread = ({
             {error}
           </p>
         )}
-        {!loading && !error && room.messages.length === 0 && (
+        {!isPending && !error && room.messages.length === 0 && (
           <div className="py-7 text-center">
-            <p className="font-mono text-lg wrap-anywhere text-point">hello, {profile.name}_</p>
+            <p className="font-mono text-lg wrap-anywhere text-point">
+              hello, {profile.name}_
+            </p>
             <p className="text-xs leading-7 text-fg-4">
               거창한 인사가 아니어도 괜찮아요.
               <br />
@@ -157,12 +162,18 @@ const ChatThread = ({
             </p>
           </div>
         )}
-        <div role="log" aria-label="메시지" aria-live="polite" aria-relevant="additions">
+        <div
+          role="log"
+          aria-label="메시지"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
           {room.messages.map((message, index) => {
             const previous = room.messages[index - 1];
             const newDay =
               !previous ||
-              new Date(previous.sentAt).toDateString() !== new Date(message.sentAt).toDateString();
+              new Date(previous.sentAt).toDateString() !==
+                new Date(message.sentAt).toDateString();
             return (
               <Fragment key={message.id}>
                 {newDay && (
@@ -204,7 +215,7 @@ const ChatThread = ({
               textRegistration.ref(node);
             }}
             rows={2}
-            readOnly={sending}
+            readOnly={sendMessage.isPending}
             aria-label="메시지"
             placeholder="편하게 이야기를 건네보세요"
             maxLength={1000}
@@ -222,7 +233,11 @@ const ChatThread = ({
           />
           <button
             type="submit"
-            disabled={!messageSchema.safeParse({ text: draft }).success || sending || loading}
+            disabled={
+              !messageSchema.safeParse({ text: draft }).success ||
+              sendMessage.isPending ||
+              isPending
+            }
             aria-label="메시지 보내기"
           >
             <ArrowUp size={18} />

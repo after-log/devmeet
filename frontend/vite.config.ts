@@ -40,7 +40,11 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/oauth2(?:\/|$)/, /^\/login(?:\/|$)/],
+        navigateFallbackDenylist: [
+          /^\/api(?:\/|$)/,
+          /^\/oauth2(?:\/|$)/,
+          /^\/login(?:\/|$)/,
+        ],
       },
     }),
   ],

@@ -10,13 +10,20 @@ export const matchingPresetSchema = z
   .object({
     baseId: uuidSchema.nullable(),
     name: requiredText('프리셋 이름', 60),
-    description: z.string().trim().max(300, '설명은 300자 이내로 입력해 주세요.'),
+    description: z
+      .string()
+      .trim()
+      .max(300, '설명은 300자 이내로 입력해 주세요.'),
     valuesWeight: weight,
     meetingWeight: weight,
     contactWeight: weight,
   })
-  .refine((draft) => draft.valuesWeight + draft.meetingWeight + draft.contactWeight === 100, {
-    message: '가중치 합계를 100%로 맞춰 주세요.',
-    path: ['valuesWeight'],
-  });
+  .refine(
+    (draft) =>
+      draft.valuesWeight + draft.meetingWeight + draft.contactWeight === 100,
+    {
+      message: '가중치 합계를 100%로 맞춰 주세요.',
+      path: ['valuesWeight'],
+    },
+  );
 export const matchingActivationSchema = z.object({ id: uuidSchema });

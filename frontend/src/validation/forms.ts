@@ -14,7 +14,10 @@ export class FormValidationError extends Error {
     }
   }
 }
-export function parseForm<S extends z.ZodType>(schema: S, input: unknown): z.output<S> {
+export function parseForm<S extends z.ZodType>(
+  schema: S,
+  input: unknown,
+): z.output<S> {
   const result = schema.safeParse(input);
   if (!result.success) throw new FormValidationError(result.error.issues);
   return result.data;

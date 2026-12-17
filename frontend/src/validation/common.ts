@@ -45,4 +45,7 @@ export const requiredWebsiteSchema = httpWebsiteSchema.refine(
 
 export const photoUrlSchema = z
   .string()
-  .regex(/^\/api\/photos\/[0-9a-f-]{36}$/i, '업로드한 프로필 사진을 선택해 주세요.');
+  .regex(
+    /^\/api\/photos\/[0-9a-f-]{36}$/i,
+    '업로드한 프로필 사진을 선택해 주세요.',
+  );

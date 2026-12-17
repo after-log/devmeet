@@ -29,10 +29,15 @@ export const normalizeValueAnswers = (
   return Object.fromEntries(
     questions.flatMap((question) => {
       const answer = answers[question.id];
-      if (!answer || (answer.choice !== null && !question.options.includes(answer.choice)))
+      if (
+        !answer ||
+        (answer.choice !== null && !question.options.includes(answer.choice))
+      )
         return [];
       const isPublic =
-        answer.choice !== null && answer.private === false && publicCount < PUBLIC_VALUE_LIMIT;
+        answer.choice !== null &&
+        answer.private === false &&
+        publicCount < PUBLIC_VALUE_LIMIT;
       if (isPublic) publicCount++;
       return [[question.id, { choice: answer.choice, private: !isPublic }]];
     }),

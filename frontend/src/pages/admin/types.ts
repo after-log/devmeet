@@ -39,7 +39,10 @@ export type Question = {
   options: string[];
   active: boolean;
 };
-export type QuestionDraft = Pick<Question, 'section' | 'text' | 'purpose' | 'options'>;
+export type QuestionDraft = Pick<
+  Question,
+  'section' | 'text' | 'purpose' | 'options'
+>;
 export type Category = { id: string; label: string };
 
 export type AdminStatistics = {

@@ -43,7 +43,11 @@ const publicQueries = createQueryKeys('public', {
   valueCatalog: null,
 });
 
-export const queryKeys = mergeQueryKeys(memberQueries, adminQueries, publicQueries);
+export const queryKeys = mergeQueryKeys(
+  memberQueries,
+  adminQueries,
+  publicQueries,
+);
 
 const memberMutations = createMutationKeys('member', {
   like: null,
@@ -78,10 +82,16 @@ const publicMutations = createMutationKeys('public', {
   recovery: null,
 });
 
-export const mutationKeys = mergeQueryKeys(memberMutations, adminMutations, publicMutations);
+export const mutationKeys = mergeQueryKeys(
+  memberMutations,
+  adminMutations,
+  publicMutations,
+);
 export type AuthQueryScope = 'member' | 'admin';
 
-export function getAuthQueryScope(key?: readonly unknown[]): AuthQueryScope | undefined {
+export function getAuthQueryScope(
+  key?: readonly unknown[],
+): AuthQueryScope | undefined {
   if (key?.[0] === queryKeys.member._def[0]) return 'member';
   if (key?.[0] === queryKeys.admin._def[0]) return 'admin';
 }
@@ -91,6 +101,8 @@ export function isSessionQueryKey(key: readonly unknown[]) {
   return (
     !!scope &&
     key.length === queryKeys[scope].session.queryKey.length &&
-    key.every((part, index) => part === queryKeys[scope].session.queryKey[index])
+    key.every(
+      (part, index) => part === queryKeys[scope].session.queryKey[index],
+    )
   );
 }

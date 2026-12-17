@@ -7,10 +7,15 @@ async function sourceUrl(url, cache, version) {
   const pending = (async () => {
     const source = await readFile(url, 'utf8');
     let compiled = ts.transpileModule(source, {
-      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+      compilerOptions: {
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ES2022,
+      },
     }).outputText;
     const imports = [
-      ...compiled.matchAll(/\b(?:import|export)\s+(?:[^;\n]*?\s+from\s*)?['"]([^'"]+)['"]/g),
+      ...compiled.matchAll(
+        /\b(?:import|export)\s+(?:[^;\n]*?\s+from\s*)?['"]([^'"]+)['"]/g,
+      ),
     ];
     for (const match of imports) {
       const specifier = match[1];
@@ -44,7 +49,9 @@ let version = 0;
 export async function loadTypeScriptModules(urls) {
   const instance = version++;
   const cache = new Map();
-  return Promise.all(urls.map(async (url) => import(await sourceUrl(url, cache, instance))));
+  return Promise.all(
+    urls.map(async (url) => import(await sourceUrl(url, cache, instance))),
+  );
 }
 export async function loadTypeScript(url) {
   return (await loadTypeScriptModules([url]))[0];

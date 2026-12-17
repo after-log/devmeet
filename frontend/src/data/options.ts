@@ -63,15 +63,39 @@ export const REGIONS: Record<string, string[]> = {
     '화성시',
   ],
 };
-export const EDUCATION = ['고등학교 졸업', '전문대학교 졸업', '대학교 졸업', '대학원 졸업'];
+export const EDUCATION = [
+  '고등학교 졸업',
+  '전문대학교 졸업',
+  '대학교 졸업',
+  '대학원 졸업',
+];
 export const MEETING = ['주말에 1–2번', '주 2–3번', '상황에 맞춰 유연하게'];
-export const CONTACT = ['틈틈이 자주', '바쁜 날에도 짧은 안부', '할 말이 있을 때 편하게'];
+export const CONTACT = [
+  '틈틈이 자주',
+  '바쁜 날에도 짧은 안부',
+  '할 말이 있을 때 편하게',
+];
 export const PREFERENCE = ['상관없어요', '개발자', '비개발자'];
 export const SMOKING = ['비흡연', '흡연'];
-export const DRINKING = ['마시지 않아요', '거의 안 마셔요', '가끔', '주 1–2회', '주 3회 이상'];
+export const DRINKING = [
+  '마시지 않아요',
+  '거의 안 마셔요',
+  '가끔',
+  '주 1–2회',
+  '주 3회 이상',
+];
 export const RELIGION = ['무교', '기독교', '천주교', '불교', '기타'];
-export const OPENERS = ['안녕하세요! 반가워요.', '오늘 하루는 어떠셨어요?', '퇴근하셨나요?'];
-export const REPORT_REASONS = ['부적절한 메시지', '허위 프로필', '홍보 또는 금전 요구', '기타'];
+export const OPENERS = [
+  '안녕하세요! 반가워요.',
+  '오늘 하루는 어떠셨어요?',
+  '퇴근하셨나요?',
+];
+export const REPORT_REASONS = [
+  '부적절한 메시지',
+  '허위 프로필',
+  '홍보 또는 금전 요구',
+  '기타',
+];
 
 /** "서울 성동구", "서울시 성동구" 모두 시·도와 구·시로 나눈다. */
 export const splitLocation = (location = '') => {
@@ -82,5 +106,8 @@ export const splitLocation = (location = '') => {
       ? '경기도'
       : '';
   const district = rest.join(' ');
-  return { city, district: city && REGIONS[city].includes(district) ? district : '' };
+  return {
+    city,
+    district: city && REGIONS[city].includes(district) ? district : '',
+  };
 };

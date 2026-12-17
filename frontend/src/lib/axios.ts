@@ -14,15 +14,19 @@ declare module 'axios' {
 
 type Scope = 'member' | 'admin';
 type Csrf = { token: string; headerName: string; version: number };
-const csrf: Record<Scope, { version: number; promise: Promise<Csrf> | null }> = {
-  member: { version: 0, promise: null },
-  admin: { version: 0, promise: null },
-};
+const csrf: Record<Scope, { version: number; promise: Promise<Csrf> | null }> =
+  {
+    member: { version: 0, promise: null },
+    admin: { version: 0, promise: null },
+  };
 
 export const axios = axiosLibrary.create({
   baseURL: '/api',
   withCredentials: true,
-  headers: { Accept: 'application/json', 'Cache-Control': 'no-cache, no-store' },
+  headers: {
+    Accept: 'application/json',
+    'Cache-Control': 'no-cache, no-store',
+  },
 });
 
 function pathOf(config: InternalAxiosRequestConfig) {
@@ -34,9 +38,13 @@ function scopeOf(path: string): Scope {
 function isAuthenticationChange(config: InternalAxiosRequestConfig) {
   return (
     config.method?.toUpperCase() === 'POST' &&
-    ['/login', '/register', '/logout', '/admin/auth/login', '/admin/auth/logout'].includes(
-      pathOf(config),
-    )
+    [
+      '/login',
+      '/register',
+      '/logout',
+      '/admin/auth/login',
+      '/admin/auth/logout',
+    ].includes(pathOf(config))
   );
 }
 function invalidateCsrf(scope: Scope) {
@@ -48,7 +56,9 @@ function getCsrf(scope: Scope): Promise<Csrf> {
   if (!state.promise) {
     const version = state.version;
     state.promise = axios
-      .get<Omit<Csrf, 'version'>>(scope === 'admin' ? '/admin/auth/csrf' : '/csrf')
+      .get<Omit<Csrf, 'version'>>(
+        scope === 'admin' ? '/admin/auth/csrf' : '/csrf',
+      )
       .then(({ data }) => {
         if (
           typeof data?.token !== 'string' ||
@@ -56,7 +66,10 @@ function getCsrf(scope: Scope): Promise<Csrf> {
           typeof data.headerName !== 'string' ||
           !data.headerName
         )
-          throw new ApiError(0, '인증 정보를 불러오지 못했어요. 다시 시도해 주세요.');
+          throw new ApiError(
+            0,
+            '인증 정보를 불러오지 못했어요. 다시 시도해 주세요.',
+          );
         return { ...data, version };
       })
       .catch((error: unknown) => {
@@ -64,7 +77,9 @@ function getCsrf(scope: Scope): Promise<Csrf> {
         if (axiosLibrary.isCancel(error)) throw error;
         throw new ApiError(
           error instanceof ApiError ? error.status : 0,
-          scope === 'admin' ? '관리자 서버에 연결할 수 없어요.' : '서버에 연결할 수 없어요.',
+          scope === 'admin'
+            ? '관리자 서버에 연결할 수 없어요.'
+            : '서버에 연결할 수 없어요.',
         );
       });
   }
@@ -107,20 +122,30 @@ axios.interceptors.request.use(async (config) => {
 
 axios.interceptors.response.use(
   (response) => {
-    if (isAuthenticationChange(response.config)) invalidateCsrf(scopeOf(pathOf(response.config)));
+    if (isAuthenticationChange(response.config))
+      invalidateCsrf(scopeOf(pathOf(response.config)));
     if (response.status === 204) response.data = undefined;
     return response;
   },
   async (error: unknown) => {
     // Keep schema errors and cancellations intact for form handlers and callers.
-    if (!axiosLibrary.isAxiosError(error) || axiosLibrary.isCancel(error)) throw error;
+    if (!axiosLibrary.isAxiosError(error) || axiosLibrary.isCancel(error))
+      throw error;
     const config = error.config;
     const scope = config ? scopeOf(pathOf(config)) : 'member';
     const status = error.response?.status ?? 0;
     const payload = errorPayload(error.response?.data);
     const changing =
-      config && !['GET', 'HEAD', 'OPTIONS'].includes((config.method ?? 'GET').toUpperCase());
-    if (changing && status === 403 && payload.message?.includes('CSRF') && !config.csrfRetried) {
+      config &&
+      !['GET', 'HEAD', 'OPTIONS'].includes(
+        (config.method ?? 'GET').toUpperCase(),
+      );
+    if (
+      changing &&
+      status === 403 &&
+      payload.message?.includes('CSRF') &&
+      !config.csrfRetried
+    ) {
       config.csrfRetried = true;
       // Parallel failures for the same stale token share one refresh instead of invalidating each other.
       if (config.csrfVersion === csrf[scope].version) invalidateCsrf(scope);

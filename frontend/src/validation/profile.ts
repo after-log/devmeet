@@ -13,13 +13,18 @@ const height = z
   .int('키는 정수로 입력해 주세요.')
   .min(100, '키는 100cm 이상 입력해 주세요.')
   .max(250, '키는 250cm 이하로 입력해 주세요.');
-const role = z.enum(['developer', 'non-developer'], { error: '개발자 여부를 선택해 주세요.' });
+const role = z.enum(['developer', 'non-developer'], {
+  error: '개발자 여부를 선택해 주세요.',
+});
 const gender = z.enum(GENDERS, { error: '성별을 선택해 주세요.' });
 export const profilePhotosSchema = z
   .array(photoUrlSchema)
   .min(3, '프로필 사진을 최소 3장 등록해 주세요.')
   .max(6, '프로필 사진은 최대 6장까지 등록할 수 있어요.')
-  .refine((photos) => new Set(photos).size === photos.length, '서로 다른 사진을 등록해 주세요.');
+  .refine(
+    (photos) => new Set(photos).size === photos.length,
+    '서로 다른 사진을 등록해 주세요.',
+  );
 export const photoUploadCountSchema = z
   .number()
   .int()
@@ -31,13 +36,20 @@ export const photoFileSchema = z
     '사진 파일을 선택해 주세요.',
   )
   .refine(
-    (file) => !!file && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type),
+    (file) =>
+      !!file && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type),
     'JPEG·PNG·WebP 사진을 선택해 주세요.',
   )
-  .refine((file) => !!file && file.size <= 10 * 1024 * 1024, '사진은 10MB 이하로 선택해 주세요.');
+  .refine(
+    (file) => !!file && file.size <= 10 * 1024 * 1024,
+    '사진은 10MB 이하로 선택해 주세요.',
+  );
 export const photoDimensionsSchema = z
   .object({ width: z.number().positive(), height: z.number().positive() })
-  .refine((image) => image.width * image.height <= 40_000_000, '사진 해상도가 너무 커요.');
+  .refine(
+    (image) => image.width * image.height <= 40_000_000,
+    '사진 해상도가 너무 커요.',
+  );
 export const valueAnswersSchema = z
   .record(
     z.string(),
@@ -48,16 +60,22 @@ export const valueAnswersSchema = z
   )
   .refine(
     (answers) =>
-      Object.values(answers).filter((answer) => answer.choice !== null && !answer.private).length <=
-      PUBLIC_VALUE_LIMIT,
+      Object.values(answers).filter(
+        (answer) => answer.choice !== null && !answer.private,
+      ).length <= PUBLIC_VALUE_LIMIT,
     '프로필에는 가치관 답변을 최대 10개까지 공개할 수 있어요.',
   );
-export function createValueAnswersSchema(questions: readonly { id: string; options: string[] }[]) {
+export function createValueAnswersSchema(
+  questions: readonly { id: string; options: string[] }[],
+) {
   const catalog = new Map(questions.map((question) => [question.id, question]));
   return valueAnswersSchema.superRefine((answers, context) => {
     for (const [id, answer] of Object.entries(answers)) {
       const question = catalog.get(id);
-      if (!question || (answer.choice !== null && !question.options.includes(answer.choice)))
+      if (
+        !question ||
+        (answer.choice !== null && !question.options.includes(answer.choice))
+      )
         context.addIssue({
           code: 'custom',
           path: [id, 'choice'],
@@ -69,9 +87,14 @@ export function createValueAnswersSchema(questions: readonly { id: string; optio
 export const preferenceFieldsSchema = z.object({
   minAge: age.default(19),
   maxAge: age.default(60),
-  region: z.string().trim().max(40, '지역은 40자 이내로 입력해 주세요.').default(''),
+  region: z
+    .string()
+    .trim()
+    .max(40, '지역은 40자 이내로 입력해 주세요.')
+    .default(''),
 });
-const ageOrder = (input: { minAge: number; maxAge: number }) => input.minAge <= input.maxAge;
+const ageOrder = (input: { minAge: number; maxAge: number }) =>
+  input.minAge <= input.maxAge;
 export const preferencesSchema = preferenceFieldsSchema.refine(ageOrder, {
   message: '최소 나이는 최대 나이보다 작거나 같아야 해요.',
   path: ['maxAge'],
@@ -108,7 +131,10 @@ export const profileSchema = z
     photos: profilePhotosSchema,
     valueAnswers: valueAnswersSchema.optional(),
   })
-  .refine(ageOrder, { message: '최소 나이는 최대 나이보다 작거나 같아야 해요.', path: ['maxAge'] });
+  .refine(ageOrder, {
+    message: '최소 나이는 최대 나이보다 작거나 같아야 해요.',
+    path: ['maxAge'],
+  });
 export const onboardingStepSchemas = [
   z.object({ role }),
   z.object({
@@ -117,7 +143,10 @@ export const onboardingStepSchemas = [
     district: requiredText('시·군·구', 30),
   }),
   z.object(lifestyleFields),
-  z.object({ photos: profilePhotosSchema, intro: requiredText('자기소개', 1000) }),
+  z.object({
+    photos: profilePhotosSchema,
+    intro: requiredText('자기소개', 1000),
+  }),
 ];
 
 const onboardingDraftFields = z
@@ -149,7 +178,11 @@ export function createOnboardingSchema(step: number) {
       for (const issue of result?.error.issues ?? [
         { message: '가입 단계를 확인해 주세요.', path: [] },
       ])
-        context.addIssue({ code: 'custom', message: issue.message, path: issue.path });
+        context.addIssue({
+          code: 'custom',
+          message: issue.message,
+          path: issue.path,
+        });
   });
 }
 
@@ -178,7 +211,9 @@ export type OnboardingField =
   | 'intro';
 
 /** 한 화면에 질문 하나: 그 화면에 있는 항목만 검사한다 */
-export function createOnboardingFieldsSchema(fields: readonly OnboardingField[]) {
+export function createOnboardingFieldsSchema(
+  fields: readonly OnboardingField[],
+) {
   const picked = onboardingAllFields.pick(
     Object.fromEntries(fields.map((field) => [field, true])) as never,
   ) as z.ZodType;
@@ -186,6 +221,10 @@ export function createOnboardingFieldsSchema(fields: readonly OnboardingField[])
     const result = picked.safeParse(draft);
     if (!result.success)
       for (const issue of result.error.issues)
-        context.addIssue({ code: 'custom', message: issue.message, path: issue.path });
+        context.addIssue({
+          code: 'custom',
+          message: issue.message,
+          path: issue.path,
+        });
   });
 }

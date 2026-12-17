@@ -8,9 +8,10 @@
   font-weight: normal;
   font-display: swap;
   unicode-range:
-    U+00A9, U+00AE, U+203C, U+2049, U+2122, U+2139, U+2194-2199, U+21A9-21AA, U+231A-231B, U+2328,
-    U+23CF, U+23E9-23FA, U+24C2, U+25AA-25AB, U+25B6, U+25C0, U+25FB-25FE, U+2600-27BF, U+2934-2935,
-    U+2B05-2B07, U+2B1B-2B1C, U+2B50, U+2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+200D,
+    U+00A9, U+00AE, U+203C, U+2049, U+2122, U+2139, U+2194-2199, U+21A9-21AA,
+    U+231A-231B, U+2328, U+23CF, U+23E9-23FA, U+24C2, U+25AA-25AB, U+25B6,
+    U+25C0, U+25FB-25FE, U+2600-27BF, U+2934-2935, U+2B05-2B07, U+2B1B-2B1C,
+    U+2B50, U+2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+200D,
     U+1F000-1FAFF;
 }
 
@@ -63,10 +64,11 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --font-sans:
-    'Mona12Emoji', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
-    'Noto Sans KR', sans-serif;
+    'Mona12Emoji', 'Pretendard Variable', Pretendard, -apple-system,
+    BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
   /* 제목류는 Mona10 픽셀 글꼴 */
-  --font-display: 'Mona12Emoji', 'Mona10', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  --font-display:
+    'Mona12Emoji', 'Mona10', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   --font-mono: 'Mona12Emoji', 'JetBrains Mono', monospace;
 
   @keyframes pixel-load {
@@ -295,8 +297,8 @@
   .cover-frame {
     @apply relative touch-pan-y select-none;
   }
-  .cover-frame.dragging,
-  .cover-frame.dragging .cover-arrow {
+  .cover-frame:active,
+  .cover-frame:active .cover-arrow {
     @apply cursor-grabbing;
   }
   /* PC: 카드 왼쪽·오른쪽 가장자리(각 28%)에 마우스를 올리면 커서가 ‹ › 동그라미로 바뀌고, 누르면 넘어간다.
@@ -329,17 +331,20 @@
         16 16,
       e-resize;
   }
+  .cover-frame [data-slot='carousel-content'] {
+    @apply overflow-visible!;
+  }
+  /* Embla가 계산한 이동 거리를 각 카드의 3D 위치로 변환한다. */
   .cover-track {
-    @apply relative aspect-5/6 touch-pan-y outline-none select-none perspective-[1000px] transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
+    @apply aspect-5/6;
+    transform: none !important;
   }
-  /* 원근(perspective)은 카드 바로 위 상자에 둬야 양옆 카드가 실제로 비스듬해 보인다.
-     카드 너비 96% × 4:5 비율 = 무대 높이(5:6) */
   .cover-card {
-    @apply absolute inset-y-0 right-[2%] left-[2%] transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
+    @apply will-change-transform;
+    transform: var(--cover-transform) !important;
   }
-  .cover-frame.dragging .cover-card,
-  .cover-card.jump {
-    @apply transition-none;
+  .cover-card:not([style*='--cover-transform'])[aria-hidden='true'] {
+    visibility: hidden;
   }
   .cover-card[aria-hidden='true'] {
     @apply cursor-pointer;
@@ -348,7 +353,7 @@
     @apply pointer-events-none;
   }
   .cover-card-inner {
-    @apply h-full;
+    @apply mx-[2%] h-full;
   }
   .card-dots {
     @apply mt-4 flex justify-center;

@@ -15,7 +15,10 @@ const canonicalClasses = {
   },
   rules: {
     // Prettier owns ordering; ESLint normalizes equivalent class spellings.
-    'better-tailwindcss/enforce-canonical-classes': ['error', { collapse: false }],
+    'better-tailwindcss/enforce-canonical-classes': [
+      'error',
+      { collapse: false },
+    ],
   },
 };
 

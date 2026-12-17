@@ -83,10 +83,17 @@ export default function QuestionCreateDialog() {
         <p className="mt-2.5! text-[12px] text-neutral-600">
           추가된 문항은 활성 상태로 시작합니다.
         </p>
-        <FormErrors errors={form.formState.errors} className="mt-3 text-sm text-red-700" />
+        <FormErrors
+          errors={form.formState.errors}
+          className="mt-3 text-sm text-red-700"
+        />
         <ModalActions>
           <AdminButton onClick={closeDialog}>취소</AdminButton>
-          <AdminButton type="submit" variant="primary" disabled={form.formState.isSubmitting}>
+          <AdminButton
+            type="submit"
+            variant="primary"
+            disabled={form.formState.isSubmitting}
+          >
             <Plus size={16} /> 문항 추가
           </AdminButton>
         </ModalActions>

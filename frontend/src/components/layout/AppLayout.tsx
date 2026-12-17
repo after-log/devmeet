@@ -1,25 +1,31 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import PixelLoader from '@/components/pixel/PixelLoader';
+import PageOutlet from '@/components/layout/PageOutlet';
+import { useMemberSession } from '@/hooks/queries/session/useMemberSession';
+import { useMemberEvents } from '@/hooks/queries/session/useMemberEvents';
+import { useRouteTyping } from '@/hooks/useRouteTyping';
+import { refreshMember } from '@/lib/refreshMember';
+import { useDemoStore } from '@/stores/demo';
+import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCallback, useEffect, useRef } from 'react';
-import { useRouteTyping } from '@/lib/typewriter';
-import { useApp } from '../../stores/app';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
-import AppSheets from '@/components/AppSheets';
 import { Toaster } from '@/components/ui/sonner';
-import { useMemberSession } from '@/hooks/queries/useMemberSession';
-import { useMemberEvents } from '@/hooks/queries/useMemberEvents';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
-import { PwaInstallBanner } from '@/components/PwaInstall';
-import PwaUpdate from '@/components/PwaUpdate';
+import { PwaInstallBanner } from './PwaInstall';
+import PwaUpdate from './PwaUpdate';
 
 const TABS = ['/today', '/likes', '/chat', '/me'];
 
 const AppLayout = () => {
-  const { reconnect } = useMemberSession();
+  const { reconnect, ready, loadingSnapshot, error } = useMemberSession();
   const navigate = useNavigate();
   const installState = usePwaInstall();
-  const { booted, demo, error, exitDemo, step, openSheet, refresh } = useApp();
+  const demo = useDemoStore((s) => s.demo);
+  const step = useOnboardingStore((s) => s.step);
   const { pathname } = useLocation();
+  // 저장 직후 첫 추천을 읽는 동안 온보딩 완료 화면을 유지한다.
+  const booted = ready && (!loadingSnapshot || pathname === '/onboarding');
   // 라벨 → 제목 → 본문 타이핑. 상세 화면은 사람과 상관없이 한 화면으로 보고, 온보딩은 단계마다 따로 센다
   const mainRef = useRef<HTMLElement>(null);
   const getMain = useCallback(() => mainRef.current, []);
@@ -32,10 +38,9 @@ const AppLayout = () => {
   useMemberEvents();
   useEffect(() => {
     window.scrollTo(0, 0);
-    openSheet(null);
     // 탭으로 돌아올 때마다 추천·좋아요·매칭을 다시 불러온다
-    if (TABS.includes(pathname)) void refresh();
-  }, [pathname, step, openSheet, refresh]);
+    if (TABS.includes(pathname)) void refreshMember();
+  }, [pathname, step]);
   return (
     <>
       <div className="mx-auto max-w-120">
@@ -51,7 +56,7 @@ const AppLayout = () => {
               <span>둘러보기 중 · 실제로 보내지지 않아요</span>
               <button
                 onClick={() => {
-                  exitDemo();
+                  useDemoStore.getState().exitDemo();
                   navigate('/');
                 }}
               >
@@ -73,28 +78,25 @@ const AppLayout = () => {
                 className="mb-5 rounded-lg border border-danger p-3 text-xs text-danger"
               >
                 {error}
-                <button className="ml-3 underline" onClick={() => void reconnect()}>
+                <button
+                  className="ml-3 underline"
+                  onClick={() => void reconnect()}
+                >
                   다시 연결
                 </button>
               </div>
             )}
             {booted ? (
-              <Outlet />
+              <PageOutlet />
             ) : (
-              <p className="prompt flex items-center" role="status">
-                loading
-                <span className="pixel-dots" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
+              <p className="prompt">
+                <PixelLoader label="불러오는 중" />
               </p>
             )}
           </main>
           {TABS.some((t) => pathname === t) && <BottomNav />}
         </div>
       </div>
-      <AppSheets />
       <PwaUpdate />
       <Toaster />
     </>

@@ -1,6 +1,9 @@
 import type { CompanyEmailRequest } from './types';
 
-export const companyEmailStatusLabels: Record<CompanyEmailRequest['status'], string> = {
+export const companyEmailStatusLabels: Record<
+  CompanyEmailRequest['status'],
+  string
+> = {
   PENDING: '검토 대기',
   APPROVED: '승인',
   REJECTED: '반려',
