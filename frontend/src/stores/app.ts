@@ -12,15 +12,6 @@ import type {
   ValueAnswers,
 } from '@/types';
 
-export type Sheet =
-  | { kind: 'filters' }
-  | { kind: 'safety'; id: string }
-  | { kind: 'report'; id: string }
-  | { kind: 'blocked' }
-  | { kind: 'social' }
-  | { kind: 'privacy' }
-  | null;
-
 const emptyConnections = (): Connections => ({
   sent: [],
   received: [],
@@ -57,7 +48,6 @@ interface AppState {
   demoMessages: Record<string, Message[]>;
   draft: Draft;
   step: number;
-  sheet: Sheet;
   setUser: (user: User | null) => void;
   refresh: () => Promise<void>;
   setIndex: (index: number) => void;
@@ -67,7 +57,6 @@ interface AppState {
   setDraft: (patch: Draft) => void;
   resetDraft: (draft?: Draft) => void;
   setStep: (step: number) => void;
-  openSheet: (sheet: Sheet) => void;
   logout: () => Promise<void>;
   demoSend: (id: string, text: string) => void;
   demoBlock: (id: string) => void;
@@ -90,7 +79,6 @@ export const useApp = create<AppState>()((set, get) => ({
   demoMessages: {},
   draft: freshDraft(),
   step: 0,
-  sheet: null,
   setUser: (user) => set({ user }),
   refresh: async () => {
     if (get().demo || !get().user?.profile) return;
@@ -185,7 +173,6 @@ export const useApp = create<AppState>()((set, get) => ({
   setDraft: (patch) => set((s) => ({ draft: { ...s.draft, ...patch } })),
   resetDraft: (draft) => set({ draft: draft ?? freshDraft(), step: 0 }),
   setStep: (step) => set({ step }),
-  openSheet: (sheet) => set({ sheet }),
   logout: async () => {
     if (get().demo) return get().exitDemo();
     await api.logout();

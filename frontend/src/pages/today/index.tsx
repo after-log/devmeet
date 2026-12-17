@@ -1,3 +1,4 @@
+import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { SlidersHorizontal } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../stores/app';
@@ -9,16 +10,8 @@ import CoverCarousel from './components/CoverCarousel';
 
 const TodayPage = () => {
   const navigate = useNavigate();
-  const {
-    people,
-    index,
-    setIndex,
-    remaining,
-    nextRefreshAt,
-    openSheet,
-    refresh,
-    notice,
-  } = useApp();
+  const { people, index, setIndex, remaining, nextRefreshAt, refresh, notice } =
+    useApp();
   const p = people[index];
   const count = people.length;
   const showCard = (targetIndex: number) => setIndex(targetIndex);
@@ -43,14 +36,16 @@ const TodayPage = () => {
     <>
       <div className="topline">
         <h2>오늘의 추천</h2>
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => openSheet({ kind: 'filters' })}
-          aria-label="추천 조건 설정"
-        >
-          <SlidersHorizontal size={18} aria-hidden="true" />
-        </button>
+        <FiltersDialog>
+          <button
+            type="button"
+            className="icon-btn"
+
+            aria-label="추천 조건 설정"
+          >
+            <SlidersHorizontal size={18} aria-hidden="true" />
+          </button>
+        </FiltersDialog>
       </div>
       {!p ? (
         <>

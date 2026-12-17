@@ -79,20 +79,21 @@ FE는 기본적으로 `/api/*`를 호출하며 Vite가 `127.0.0.1:8080`으로 �
 
 ## 구조
 
-| 경로                            | 설명                                              |
-| ------------------------------- | ------------------------------------------------- |
-| `src/App.tsx`                   | 라우트와 회원 전용 화면 보호                      |
-| `src/pages/`                    | 라우트별 화면                                     |
-| `src/pages/today/components/`   | 오늘의 추천 카드, 캐러셀, 카운트다운              |
-| `src/components/profile/`       | 여러 화면에서 쓰는 아바타, 인증 배지, 프로필 정보 |
-| `src/components/layout/`        | 공통 레이아웃, 내비게이션, 앱 시트, PWA 안내      |
-| `src/stores/app.ts`             | 로그인·추천·좋아요·가입 초안·둘러보기 상태        |
-| `src/lib/api.ts`                | 서버 HTTP API 클라이언트                          |
-| `src/data/`                     | 선택지(지역·학력·음주 등)와 가상 회원             |
-| `src/types/`                    | 프로필·회원·메시지 타입                           |
-| `src/style.css`                 | 다크 팔레트와 Galmuri/JetBrains Mono 디자인       |
-| `data/value-questions.json`     | 가치관 문항 뱅크 80개 (현재 화면에서는 쓰지 않음) |
-| `src/data/value-questions.json` | 노션 기준 5개 섹션의 단일 선택 문항 80개          |
+| 경로                            | 설명                                                   |
+| ------------------------------- | ------------------------------------------------------ |
+| `src/App.tsx`                   | 라우트와 회원 전용 화면 보호                           |
+| `src/pages/`                    | 라우트별 화면                                          |
+| `src/pages/today/components/`   | 오늘의 추천 카드, 캐러셀, 카운트다운                   |
+| `src/components/profile/`       | 여러 화면에서 쓰는 아바타, 인증 배지, 프로필 정보      |
+| `src/components/layout/`        | 공통 레이아웃, 내비게이션, PWA 안내                    |
+| `src/components/dialogs/`       | 추천 조건과 신고·차단 등 여러 화면이 공유하는 대화상자 |
+| `src/stores/app.ts`             | 로그인·추천·좋아요·가입 초안·둘러보기 상태             |
+| `src/lib/api.ts`                | 서버 HTTP API 클라이언트                               |
+| `src/data/`                     | 선택지(지역·학력·음주 등)와 가상 회원                  |
+| `src/types/`                    | 프로필·회원·메시지 타입                                |
+| `src/style.css`                 | 다크 팔레트와 Galmuri/JetBrains Mono 디자인            |
+| `data/value-questions.json`     | 가치관 문항 뱅크 80개 (현재 화면에서는 쓰지 않음)      |
+| `src/data/value-questions.json` | 노션 기준 5개 섹션의 단일 선택 문항 80개               |
 
 페이지는 `src/pages/<페이지>/index.tsx`를 진입점으로 사용합니다. 하위 화면은 URL 계층에
 맞춰 폴더를 중첩하며, 동적 상세 화면은 `detail/`, 프로필 편집 항목 화면은 `field/`로

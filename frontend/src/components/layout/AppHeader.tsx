@@ -1,3 +1,4 @@
+import SafetyDialog from '@/components/dialogs/SafetyDialog';
 import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, Ellipsis } from 'lucide-react';
 import { findPerson, useApp } from '@/stores/app';
@@ -10,7 +11,7 @@ import {
 const AppHeader = () => {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const { user, step, setStep, openSheet } = useApp();
+  const { user, step, setStep } = useApp();
   const profileRoute = ['/people/:id', '/likes/:id', '/chat/:id']
     .map((path) => matchPath(path, pathname))
     .find(Boolean);
@@ -110,14 +111,15 @@ const AppHeader = () => {
             )}
           </div>
           {profileRoute && person && (
-            <button
-              type="button"
-              className="grid size-10 shrink-0 place-items-center rounded-md text-fg-3 hover:bg-lift"
-              aria-label={isChat ? '대화 안전 설정' : '프로필 메뉴'}
-              onClick={() => openSheet({ kind: 'safety', id: person.id })}
-            >
-              <Ellipsis size={20} />
-            </button>
+            <SafetyDialog key={pathname} id={person.id}>
+              <button
+                type="button"
+                className="grid size-10 shrink-0 place-items-center rounded-md text-fg-3 hover:bg-lift"
+                aria-label={isChat ? '대화 안전 설정' : '프로필 메뉴'}
+              >
+                <Ellipsis size={20} />
+              </button>
+            </SafetyDialog>
           )}
         </>
       ) : (

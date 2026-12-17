@@ -4,7 +4,6 @@ import { useRouteTyping } from '@/lib/typewriter';
 import { useApp } from '../../stores/app';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
-import AppSheets from './AppSheets';
 import { Toaster } from '@/components/ui/sonner';
 import { useMemberSession } from '@/hooks/queries/useMemberSession';
 import { useMemberEvents } from '@/hooks/queries/useMemberEvents';
@@ -18,7 +17,7 @@ const AppLayout = () => {
   const { reconnect } = useMemberSession();
   const navigate = useNavigate();
   const installState = usePwaInstall();
-  const { booted, demo, error, exitDemo, step, openSheet, refresh } = useApp();
+  const { booted, demo, error, exitDemo, step, refresh } = useApp();
   const { pathname } = useLocation();
   // 라벨 → 제목 → 본문 타이핑. 상세 화면은 사람과 상관없이 한 화면으로 보고, 온보딩은 단계마다 따로 센다
   const mainRef = useRef<HTMLElement>(null);
@@ -32,10 +31,9 @@ const AppLayout = () => {
   useMemberEvents();
   useEffect(() => {
     window.scrollTo(0, 0);
-    openSheet(null);
     // 탭으로 돌아올 때마다 추천·좋아요·매칭을 다시 불러온다
     if (TABS.includes(pathname)) void refresh();
-  }, [pathname, step, openSheet, refresh]);
+  }, [pathname, step, refresh]);
   return (
     <>
       <div className="mx-auto max-w-120">
@@ -97,7 +95,6 @@ const AppLayout = () => {
           {TABS.some((t) => pathname === t) && <BottomNav />}
         </div>
       </div>
-      <AppSheets />
       <PwaUpdate />
       <Toaster />
     </>

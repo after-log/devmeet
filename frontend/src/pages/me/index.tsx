@@ -1,3 +1,7 @@
+import PrivacyContent from './components/PrivacyContent';
+import BlockedContent from './components/BlockedContent';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import { ChevronRight, Heart } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -17,7 +21,7 @@ const photoStatusLabels = new Map([
 const MePage = () => {
   const { logout } = useMemberActions();
   const navigate = useNavigate();
-  const { user, demo, demoValueAnswers, openSheet } = useApp();
+  const { user, demo, demoValueAnswers } = useApp();
   const { sections: valueSections, loading: catalogLoading } =
     useValueCatalog(demo);
   const questions = valueSections.flatMap((section) => section.questions);
@@ -132,35 +136,42 @@ const MePage = () => {
           </span>
         </Link>
       )}
-      <button
-        className="settings-row"
-        onClick={() => openSheet({ kind: 'filters' })}
-      >
-        추천 조건
-        <span>
-          {p?.region ? `${p.region} · ` : ''}
-          {p ? `${p.minAge}–${p.maxAge}세` : '변경'}{' '}
-          <ChevronRight className="ico" aria-hidden="true" />
-        </span>
-      </button>
-      <button
-        className="settings-row"
-        onClick={() => openSheet({ kind: 'blocked' })}
-      >
-        차단한 프로필
-        <span>
-          <ChevronRight className="ico" aria-hidden="true" />
-        </span>
-      </button>
-      <button
-        className="settings-row"
-        onClick={() => openSheet({ kind: 'privacy' })}
-      >
-        개인정보 안내
-        <span>
-          <ChevronRight className="ico" aria-hidden="true" />
-        </span>
-      </button>
+      <FiltersDialog>
+        <button className="settings-row">
+          추천 조건
+          <span>
+            {p?.region ? `${p.region} · ` : ''}
+            {p ? `${p.minAge}–${p.maxAge}세` : '변경'}{' '}
+            <ChevronRight className="ico" aria-hidden="true" />
+          </span>
+        </button>
+      </FiltersDialog>
+      <Dialog>
+        <DialogTrigger asChild>
+          <button className="settings-row">
+            차단한 프로필
+            <span>
+              <ChevronRight className="ico" aria-hidden="true" />
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent>
+          <BlockedContent />
+        </DialogContent>
+      </Dialog>
+      <Dialog>
+        <DialogTrigger asChild>
+          <button className="settings-row">
+            개인정보 안내
+            <span>
+              <ChevronRight className="ico" aria-hidden="true" />
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent>
+          <PrivacyContent />
+        </DialogContent>
+      </Dialog>
       {!demo && user?.admin && (
         <Link className="settings-row" to="/admin">
           운영자 관리

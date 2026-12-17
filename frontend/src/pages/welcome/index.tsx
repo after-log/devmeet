@@ -1,3 +1,4 @@
+import SocialDialog from './components/SocialDialog';
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useApp } from '../../stores/app';
@@ -60,7 +61,7 @@ const WelcomePage = () => {
 /** 처음 온 사람: 소개 네 장을 넘기고 마지막 장에서 카카오로 가입한다 */
 const IntroSlides = () => {
   const navigate = useNavigate();
-  const { startDemo, openSheet } = useApp();
+  const { startDemo } = useApp();
   const localPasswordLogin = useLocalPasswordLogin();
   // 한 번 끝까지 본 사람은 다음에 올 때 바로 가입 장부터 본다
   const [step, setStep] = useState(() => (readSeen() ? LAST : 0));
@@ -186,12 +187,7 @@ const IntroSlides = () => {
             <p className="footnote">
               만 19세 이상 이용 가능
               <br />
-              <button
-                className="underline underline-offset-2"
-                onClick={() => openSheet({ kind: 'social' })}
-              >
-                카카오 로그인 안내
-              </button>
+              <SocialDialog />
             </p>
           </>
         )}
@@ -203,7 +199,7 @@ const IntroSlides = () => {
 /** 로그인했지만 프로필이 없는 회원: 예전 첫 화면 그대로 이어서 만들기·로그아웃을 보여 준다 */
 const SignedUpWelcome = () => {
   const navigate = useNavigate();
-  const { startDemo, openSheet, logout } = useApp();
+  const { startDemo, logout } = useApp();
   return (
     <>
       <h2 className="onboard-hero">
@@ -255,12 +251,7 @@ const SignedUpWelcome = () => {
       <p className="footnote">
         만 19세 이상 이용 가능
         <br />
-        <button
-          className="underline underline-offset-2"
-          onClick={() => openSheet({ kind: 'social' })}
-        >
-          카카오 로그인 안내
-        </button>
+        <SocialDialog />
       </p>
     </>
   );
