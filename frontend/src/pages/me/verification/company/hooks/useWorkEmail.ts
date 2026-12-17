@@ -1,8 +1,8 @@
+import { useMemberId } from '@/hooks/queries/useMemberSession';
 import { queryKeys, mutationKeys } from '@/lib/query-keys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '@/lib/api';
 import type { WorkEmailStatus } from '@/lib/workEmail';
-import { useApp } from '@/stores/app';
 import type { z } from 'zod';
 import type {
   workEmailRequestSchema,
@@ -12,7 +12,7 @@ import type {
 
 export const useWorkEmail = () => {
   const client = useQueryClient();
-  const owner = useApp((s) => s.user?.id);
+  const owner = useMemberId();
   const key = queryKeys.member.account(owner)._ctx.workEmail.queryKey;
   const query = useQuery({
     queryKey: key,
@@ -26,7 +26,7 @@ export const useWorkEmail = () => {
 };
 export const useWorkEmailMutations = () => {
   const client = useQueryClient();
-  const owner = useApp((s) => s.user?.id);
+  const owner = useMemberId();
   const onSuccess = (status: WorkEmailStatus) => {
     client.setQueryData(
       queryKeys.member.account(owner)._ctx.workEmail.queryKey,

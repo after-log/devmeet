@@ -1,11 +1,12 @@
+import { useMemberId } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import { queryKeys, mutationKeys } from '@/lib/query-keys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { useApp } from '@/stores/app';
 
 export const useSafetyMutations = () => {
   const client = useQueryClient();
-  const owner = useApp((s) => s.user?.id);
+  const owner = useMemberId();
   const block = useMutation({
     mutationKey: mutationKeys.member.block.mutationKey,
     mutationFn: ({ id, remove }: { id: string; remove?: boolean }) =>
@@ -26,10 +27,11 @@ export const useSafetyMutations = () => {
   };
 };
 export const useBlockedPeople = () => {
-  const { user, demo } = useApp();
+  const owner = useMemberId();
+  const demo = useDemoStore((s) => s.demo);
   return useQuery({
-    queryKey: queryKeys.member.account(user?.id)._ctx.blocks.queryKey,
+    queryKey: queryKeys.member.account(owner)._ctx.blocks.queryKey,
     queryFn: api.blocks,
-    enabled: !!user && !demo,
+    enabled: !!owner && !demo,
   });
 };

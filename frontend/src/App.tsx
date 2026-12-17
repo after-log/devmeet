@@ -1,7 +1,8 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from '@/components/layout/AppLayout';
-import { useApp } from './stores/app';
 import WelcomePage from './pages/welcome';
 import AuthPage from './pages/auth';
 import RecoveryPage from './pages/auth/verify';
@@ -25,7 +26,8 @@ import NotFoundPage from './pages/not-found';
 
 /** 프로필을 만든 회원 또는 둘러보기 중일 때만 들어갈 수 있는 화면 */
 const Member = ({ children }: { children: ReactNode }) => {
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
   if (demo) return children;
   if (!user) return <Navigate to="/" replace />;
   if (!user.profile) return <Navigate to="/onboarding" replace />;

@@ -1,11 +1,11 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useLegacyAdmin } from './hooks/useLegacyAdmin';
-import { useApp } from '@/stores/app';
 import { toast } from 'sonner';
 
 const AdminPage = () => {
-  const user = useApp((s) => s.user);
+  const user = useSessionUser();
   const [page, setPage] = useState(0);
   const {
     data,

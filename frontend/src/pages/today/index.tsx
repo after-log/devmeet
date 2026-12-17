@@ -1,7 +1,11 @@
+import {
+  refreshMember,
+  useRecommendations,
+} from '@/hooks/queries/useMemberData';
+import { useRecommendationCarousel } from '@/pages/today/stores/carousel';
 import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { SlidersHorizontal } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../../stores/app';
 import PersonCard, { Empty } from './components/PersonCard';
 import LikeButton from '@/components/LikeButton';
 import PixelCountdown from './components/PixelCountdown';
@@ -10,8 +14,13 @@ import CoverCarousel from './components/CoverCarousel';
 
 const TodayPage = () => {
   const navigate = useNavigate();
-  const { people, index, setIndex, remaining, nextRefreshAt, refresh, notice } =
-    useApp();
+  const {
+    people,
+    remaining,
+    nextRefreshAt = null,
+    notice,
+  } = useRecommendations();
+  const { index, setIndex } = useRecommendationCarousel(people.length);
   const p = people[index];
   const count = people.length;
   const showCard = (targetIndex: number) => setIndex(targetIndex);
@@ -56,7 +65,7 @@ const TodayPage = () => {
               <>
                 <button
                   className="btn secondary full"
-                  onClick={() => void refresh()}
+                  onClick={() => void refreshMember()}
                 >
                   다시 확인하기
                 </button>

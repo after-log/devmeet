@@ -1,19 +1,22 @@
+import { useDemoStore } from '@/stores/demo';
+import { refreshMember } from '@/hooks/queries/useMemberData';
+import { useMemberId } from '@/hooks/queries/useMemberSession';
 import { useEffect } from 'react';
-import { useApp } from '@/stores/app';
 import { useChatsStore } from '@/stores/chats';
 
 export const useMemberEvents = () => {
-  const { demo, user, refresh } = useApp();
+  const demo = useDemoStore((s) => s.demo);
+  const owner = useMemberId();
   useEffect(() => {
-    if (demo || !user) return;
+    if (demo || !owner) return;
     const events = new EventSource('/api/events');
-    const refreshAll = () => void refresh();
+    const refreshAll = () => void refreshMember();
     const message = (event: MessageEvent) => {
       const { peerId } = JSON.parse(event.data);
       void useChatsStore
         .getState()
         .loadMessages(peerId)
-        .catch(() => void refresh());
+        .catch(() => void refreshMember());
     };
     ['like', 'match', 'connections', 'profile'].forEach((kind) =>
       events.addEventListener(kind, refreshAll),
@@ -22,5 +25,5 @@ export const useMemberEvents = () => {
     return () => {
       events.close();
     };
-  }, [demo, user?.id, refresh]);
+  }, [demo, owner]);
 };

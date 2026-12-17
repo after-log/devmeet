@@ -1,7 +1,8 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { createOnboardingFieldsSchema } from '@/validation/profile';
-import { useApp } from '@/stores/app';
 import { splitLocation } from '@/data/options';
 import type { Draft } from '@/types';
 import { QUESTIONS } from '../constants/questions';
@@ -13,7 +14,14 @@ export const useOnboardingForm = ({
   photos,
   uploadPhoto,
 }: OnboardingFormProps) => {
-  const { draft, setDraft, step, setStep } = useApp();
+  const { draft, setDraft, step, setStep } = useOnboardingStore(
+    useShallow(({ draft, setDraft, step, setStep }) => ({
+      draft,
+      setDraft,
+      step,
+      setStep,
+    })),
+  );
   useEffect(() => {
     if (draft.city === undefined && draft.location)
       setDraft(splitLocation(draft.location));

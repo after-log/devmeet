@@ -1,3 +1,6 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import PrivacyContent from './components/PrivacyContent';
 import BlockedContent from './components/BlockedContent';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
@@ -5,7 +8,6 @@ import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import { ChevronRight, Heart } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useApp } from '../../stores/app';
 import { Avatar } from '@/components/profile/Avatar';
 import { useValueCatalog } from '@/hooks/useValueCatalog';
 import { demoProfilePhoto } from '@/data/members';
@@ -21,7 +23,10 @@ const photoStatusLabels = new Map([
 const MePage = () => {
   const { logout } = useMemberActions();
   const navigate = useNavigate();
-  const { user, demo, demoValueAnswers } = useApp();
+  const user = useSessionUser();
+  const { demo, demoValueAnswers } = useDemoStore(
+    useShallow(({ demo, demoValueAnswers }) => ({ demo, demoValueAnswers })),
+  );
   const { sections: valueSections, loading: catalogLoading } =
     useValueCatalog(demo);
   const questions = valueSections.flatMap((section) => section.questions);

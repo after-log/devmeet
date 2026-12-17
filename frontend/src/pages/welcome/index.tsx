@@ -1,7 +1,9 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
+import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import SocialDialog from './components/SocialDialog';
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { useApp } from '../../stores/app';
 import SocialButtons from '@/components/SocialButtons';
 import PageScene, { type SceneName } from '@/components/pixel/PageScene';
 import { useLocalPasswordLogin } from '@/hooks/queries/useLocalPasswordLogin';
@@ -52,7 +54,7 @@ const readSeen = () => {
 };
 
 const WelcomePage = () => {
-  const { user } = useApp();
+  const user = useSessionUser();
   if (user?.profile) return <Navigate to="/today" replace />;
   // 로그인했지만 프로필이 없는 회원은 소개 없이 바로 이어서 만들기 화면을 본다
   return user ? <SignedUpWelcome /> : <IntroSlides />;
@@ -61,7 +63,6 @@ const WelcomePage = () => {
 /** 처음 온 사람: 소개 네 장을 넘기고 마지막 장에서 카카오로 가입한다 */
 const IntroSlides = () => {
   const navigate = useNavigate();
-  const { startDemo } = useApp();
   const localPasswordLogin = useLocalPasswordLogin();
   // 한 번 끝까지 본 사람은 다음에 올 때 바로 가입 장부터 본다
   const [step, setStep] = useState(() => (readSeen() ? LAST : 0));
@@ -177,7 +178,7 @@ const IntroSlides = () => {
               <button
                 className={localPasswordLogin ? secondaryAction : 'skip'}
                 onClick={() => {
-                  startDemo();
+                  useDemoStore.getState().startDemo();
                   navigate('/today');
                 }}
               >
@@ -199,7 +200,7 @@ const IntroSlides = () => {
 /** 로그인했지만 프로필이 없는 회원: 예전 첫 화면 그대로 이어서 만들기·로그아웃을 보여 준다 */
 const SignedUpWelcome = () => {
   const navigate = useNavigate();
-  const { startDemo, logout } = useApp();
+  const { logout } = useMemberActions();
   return (
     <>
       <h2 className="onboard-hero">
@@ -242,7 +243,7 @@ const SignedUpWelcome = () => {
       <button
         className="skip"
         onClick={() => {
-          startDemo();
+          useDemoStore.getState().startDemo();
           navigate('/today');
         }}
       >

@@ -1,3 +1,5 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import { useState, type FormEvent } from 'react';
 import {
   Navigate,
@@ -11,7 +13,6 @@ import { ChoiceGroup } from '@/components/ui/choice-group';
 import { Select } from '@/components/ui/select';
 import { REGIONS, splitLocation } from '@/data/options';
 import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
-import { useApp } from '@/stores/app';
 import type { EditableProfileField, Profile } from '@/types';
 import { formErrorMessage } from '@/validation/forms';
 import {
@@ -251,7 +252,8 @@ function ProfileFieldForm({
 
 export default function ProfileFieldPage() {
   const { field } = useParams();
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
   if (demo || !user?.profile) return <Navigate to="/me" replace />;
   if (!field || !isEditableProfileField(field))
     return <Navigate to="/me/edit" replace />;

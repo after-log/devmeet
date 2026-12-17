@@ -5,8 +5,26 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Message } from '@/types';
 import { api } from '@/lib/api';
 import { queryClient } from '@/lib/query-client';
-import { messagesQuery } from '@/lib/member-queries';
-import { useApp } from '@/stores/app';
+import { useDemoStore } from '@/stores/demo';
+import {
+  messagesQuery,
+  sessionQuery,
+  memberSnapshotQuery,
+} from '@/lib/member-queries';
+
+const chatContext = () => {
+  const { demo, demoSend, connections } = useDemoStore.getState();
+  const user = queryClient.getQueryData(sessionQuery.queryKey)?.user;
+  const data = user?.profile
+    ? queryClient.getQueryData(memberSnapshotQuery(user.id).queryKey)
+    : undefined;
+  return {
+    user,
+    demo,
+    demoSend,
+    connections: demo ? connections : (data?.connections ?? { matches: [] }),
+  };
+};
 
 interface ChatsState {
   messages: Record<string, Message[]>;
@@ -33,7 +51,7 @@ export const useChatsStore = create<ChatsState>()(
       readAt: {},
       cursors: {},
       receiveLatest: (owner, profileId, { messages, nextCursor }) => {
-        const current = useApp.getState();
+        const current = chatContext();
         if (
           current.demo ||
           current.user?.id !== owner ||
@@ -60,7 +78,7 @@ export const useChatsStore = create<ChatsState>()(
         });
       },
       loadMessages: async (profileId) => {
-        const { user, demo, connections } = useApp.getState();
+        const { user, demo, connections } = chatContext();
         if (
           demo ||
           !user ||
@@ -73,7 +91,7 @@ export const useChatsStore = create<ChatsState>()(
         get().receiveLatest(user.id, profileId, data);
       },
       loadOlder: async (profileId) => {
-        const { user, demo, connections } = useApp.getState();
+        const { user, demo, connections } = chatContext();
         if (
           demo ||
           !user ||
@@ -86,7 +104,7 @@ export const useChatsStore = create<ChatsState>()(
         const result = await queryClient.fetchQuery(
           messagesQuery(user.id, profileId, cursor),
         );
-        const current = useApp.getState();
+        const current = chatContext();
         if (
           current.demo ||
           current.user?.id !== user.id ||
@@ -108,7 +126,7 @@ export const useChatsStore = create<ChatsState>()(
         }));
       },
       markRead: (profileId) => {
-        const { user, demo } = useApp.getState();
+        const { user, demo } = chatContext();
         const ownerId = demo ? 'demo' : user?.id;
         if (ownerId)
           set((s) => ({
@@ -117,7 +135,7 @@ export const useChatsStore = create<ChatsState>()(
       },
       sendMessage: async (profileId, text) => {
         const trimmed = parseForm(messageTextSchema, text);
-        const { user, demo, demoSend, connections } = useApp.getState();
+        const { user, demo, demoSend, connections } = chatContext();
         if (!connections.matches.some((p) => p.id === profileId))
           throw new Error('서로 좋아요를 보낸 상대와만 대화할 수 있어요.');
         if (demo) {
@@ -126,7 +144,7 @@ export const useChatsStore = create<ChatsState>()(
         }
         if (!user) throw new Error('로그인이 필요해요.');
         const { message } = await api.send(profileId, trimmed);
-        const current = useApp.getState();
+        const current = chatContext();
         if (current.demo || current.user?.id !== user.id) return;
         const key = chatKey(user.id, profileId);
         set((s) => ({

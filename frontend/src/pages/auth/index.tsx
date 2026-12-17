@@ -1,6 +1,7 @@
+import { useDemoStore } from '@/stores/demo';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { useApp } from '../../stores/app';
 import SocialButtons from '@/components/SocialButtons';
 import { FormErrors } from '@/components/ui/form-errors';
 import { useLocalPasswordLogin } from '@/hooks/queries/useLocalPasswordLogin';
@@ -12,7 +13,6 @@ import { loginSchema, registrationSchema } from '@/validation/auth';
 
 function LocalAuthForm({ register }: { register: boolean }) {
   const client = useQueryClient();
-  const { demo, exitDemo, resetDraft, setUser } = useApp();
   const form = useSchemaForm(register ? registrationSchema : loginSchema, {
     defaultValues: { email: '', password: '' },
   });
@@ -28,10 +28,9 @@ function LocalAuthForm({ register }: { register: boolean }) {
         queryKey: sessionQuery.queryKey,
         exact: true,
       });
+      const { demo, exitDemo } = useDemoStore.getState();
       if (demo) exitDemo();
-      if (!user.profile) resetDraft();
       client.setQueryData(sessionQuery.queryKey, { user });
-      setUser(user);
     } catch (error) {
       setFormError(form.setError, error);
     }
@@ -75,7 +74,7 @@ function LocalAuthForm({ register }: { register: boolean }) {
 }
 
 const AuthPage = () => {
-  const { user } = useApp();
+  const user = useSessionUser();
   const [params] = useSearchParams();
   const { mode } = useParams();
   const localPasswordLogin = useLocalPasswordLogin();

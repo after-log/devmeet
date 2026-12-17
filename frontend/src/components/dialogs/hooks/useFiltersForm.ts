@@ -1,13 +1,18 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import { toast } from 'sonner';
-import { useApp } from '@/stores/app';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { preferencesSchema } from '@/validation/profile';
 import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
 
 export const useFiltersForm = (close: () => void) => {
-  const { user, demo, draft, setDraft } = useApp();
+  const user = useSessionUser();
+  const { demo, preferences } = useDemoStore(
+    useShallow(({ demo, preferences }) => ({ demo, preferences })),
+  );
   const profileMutations = useProfileMutations();
-  const profile = user?.profile ?? draft;
+  const profile = demo ? preferences : (user?.profile ?? preferences);
   const form = useSchemaForm(preferencesSchema, {
     defaultValues: {
       region: profile.region ?? '',
@@ -18,7 +23,7 @@ export const useFiltersForm = (close: () => void) => {
 
   const save = form.handleSubmit(async (patch) => {
     try {
-      if (demo || !user?.profile) setDraft(patch);
+      if (demo || !user?.profile) useDemoStore.getState().setPreferences(patch);
       else {
         await profileMutations.saveProfile({ ...user.profile, ...patch });
       }

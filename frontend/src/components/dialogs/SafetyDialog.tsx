@@ -1,8 +1,8 @@
+import { useDemoStore } from '@/stores/demo';
 import { useState, type ReactElement } from 'react';
 import ReportForm from './ReportForm';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { useApp } from '@/stores/app';
 import { useSafetyMutations } from '@/hooks/queries/useSafety';
 import {
   Dialog,
@@ -23,9 +23,9 @@ const SafetyMenu = ({
 }) => {
   const safety = useSafetyMutations();
   const navigate = useNavigate();
-  const { demo, demoBlock } = useApp();
   const block = async () => {
     try {
+      const { demo, demoBlock } = useDemoStore.getState();
       if (demo) demoBlock(id);
       else {
         await safety.block(id);

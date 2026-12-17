@@ -1,7 +1,9 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
+import { usePerson } from '@/hooks/queries/useMemberData';
 import SafetyDialog from '@/components/dialogs/SafetyDialog';
 import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, Ellipsis } from 'lucide-react';
-import { findPerson, useApp } from '@/stores/app';
 import { Avatar } from '@/components/profile/Avatar';
 import {
   isEditableProfileField,
@@ -11,11 +13,11 @@ import {
 const AppHeader = () => {
   const { pathname, state } = useLocation();
   const navigate = useNavigate();
-  const { user, step, setStep } = useApp();
+  const user = useSessionUser();
   const profileRoute = ['/people/:id', '/likes/:id', '/chat/:id']
     .map((path) => matchPath(path, pathname))
     .find(Boolean);
-  const person = profileRoute ? findPerson(profileRoute.params.id) : undefined;
+  const person = usePerson(profileRoute?.params.id);
   const isChat = !!matchPath('/chat/:id', pathname);
   // 프로필 상세: 가운데 이름 제목, 아래 테두리 없이 사진으로 바로 이어진다
   const isPerson = !!matchPath('/people/:id', pathname);
@@ -59,6 +61,7 @@ const AppHeader = () => {
 
   const goBack = () => {
     if (!detail) return;
+    const { step, setStep } = useOnboardingStore.getState();
     if (isOnboarding && step > 0) setStep(step - 1);
     else if (isOnboarding) navigate(detail.parent);
     else if (profileField && !state?.fromMe && !state?.fromProfileEdit)

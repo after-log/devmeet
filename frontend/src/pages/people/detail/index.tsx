@@ -1,6 +1,14 @@
+import { useShallow } from 'zustand/react/shallow';
+import {
+  useConnections,
+  usePerson,
+  useRecommendations,
+} from '@/hooks/queries/useMemberData';
+import { useDemoStore } from '@/stores/demo';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { reasonFor } from '@/lib/reason-for';
 import { ArrowRight } from 'lucide-react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { findPerson, reasonFor, useApp } from '../../../stores/app';
 import { GithubBadge } from '@/components/profile/GithubBadge';
 import PhotoGallery from './components/PhotoGallery';
 import LikeButton from '@/components/LikeButton';
@@ -14,9 +22,14 @@ import { publicValueAnswers } from '@/lib/value-answers';
 const PersonPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { people, liked, demo, connections, user, draft } = useApp();
+  const { people, liked } = useRecommendations();
+  const { demo, demoAnswers } = useDemoStore(
+    useShallow((s) => ({ demo: s.demo, demoAnswers: s.demoValueAnswers })),
+  );
+  const connections = useConnections();
+  const user = useSessionUser();
   const { sections } = useValueCatalog(demo);
-  const p = findPerson(id);
+  const p = usePerson(id);
   if (!p) return <Navigate to="/today" replace />;
   const inToday = people.some((x) => x.id === p.id);
   const matched = connections.matches.some((x) => x.id === p.id);
@@ -37,7 +50,7 @@ const PersonPage = () => {
   ).filter((row): row is [string, string] => !!row[1]);
 
   // 공개한 가치관 답을 분야(일상·연애·…)별로 묶고, 내 답과 같은지 표시한다
-  const myAnswers = (user?.profile ?? draft).valueAnswers ?? {};
+  const myAnswers = demo ? demoAnswers : (user?.profile?.valueAnswers ?? {});
   const answers = publicValueAnswers(
     p.valueAnswers ?? {},
     sections.flatMap((section) => section.questions),
@@ -114,7 +127,7 @@ const PersonPage = () => {
                 가치관 답이 <b>{sameCount}개</b> 나와 같아요.
               </>
             ) : (
-              reasonFor(p)
+              reasonFor(p, user?.profile ?? undefined)
             )}
           </p>
           {groups.length === 0 ? (

@@ -1,7 +1,9 @@
+import { useDemoStore } from '@/stores/demo';
+import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
+import { refreshMember } from '@/hooks/queries/useMemberData';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useCallback, useEffect, useRef } from 'react';
 import { useRouteTyping } from '@/lib/typewriter';
-import { useApp } from '../../stores/app';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
 import { Toaster } from '@/components/ui/sonner';
@@ -14,11 +16,14 @@ import PwaUpdate from './PwaUpdate';
 const TABS = ['/today', '/likes', '/chat', '/me'];
 
 const AppLayout = () => {
-  const { reconnect } = useMemberSession();
+  const { reconnect, ready, loadingSnapshot, error } = useMemberSession();
   const navigate = useNavigate();
   const installState = usePwaInstall();
-  const { booted, demo, error, exitDemo, step, refresh } = useApp();
+  const demo = useDemoStore((s) => s.demo);
+  const step = useOnboardingStore((s) => s.step);
   const { pathname } = useLocation();
+  // 저장 직후 첫 추천을 읽는 동안 온보딩 완료 화면을 유지한다.
+  const booted = ready && (!loadingSnapshot || pathname === '/onboarding');
   // 라벨 → 제목 → 본문 타이핑. 상세 화면은 사람과 상관없이 한 화면으로 보고, 온보딩은 단계마다 따로 센다
   const mainRef = useRef<HTMLElement>(null);
   const getMain = useCallback(() => mainRef.current, []);
@@ -32,8 +37,8 @@ const AppLayout = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     // 탭으로 돌아올 때마다 추천·좋아요·매칭을 다시 불러온다
-    if (TABS.includes(pathname)) void refresh();
-  }, [pathname, step, refresh]);
+    if (TABS.includes(pathname)) void refreshMember();
+  }, [pathname, step]);
   return (
     <>
       <div className="mx-auto max-w-120">
@@ -49,7 +54,7 @@ const AppLayout = () => {
               <span>둘러보기 중 · 실제로 보내지지 않아요</span>
               <button
                 onClick={() => {
-                  exitDemo();
+                  useDemoStore.getState().exitDemo();
                   navigate('/');
                 }}
               >

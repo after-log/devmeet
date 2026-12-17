@@ -87,7 +87,10 @@ FE는 기본적으로 `/api/*`를 호출하며 Vite가 `127.0.0.1:8080`으로 �
 | `src/components/profile/`       | 여러 화면에서 쓰는 아바타, 인증 배지, 프로필 정보      |
 | `src/components/layout/`        | 공통 레이아웃, 내비게이션, PWA 안내                    |
 | `src/components/dialogs/`       | 추천 조건과 신고·차단 등 여러 화면이 공유하는 대화상자 |
-| `src/stores/app.ts`             | 로그인·추천·좋아요·가입 초안·둘러보기 상태             |
+| `src/hooks/queries/`            | React Query 세션·추천·좋아요·매칭 조회                 |
+| `src/stores/demo.ts`            | 둘러보기 데이터와 체험용 동작                          |
+| `src/pages/onboarding/stores/`  | 가입 초안과 현재 단계                                  |
+| `src/pages/today/stores/`       | 추천과 매칭 화면이 공유하는 카드 위치                  |
 | `src/lib/api.ts`                | 서버 HTTP API 클라이언트                               |
 | `src/data/`                     | 선택지(지역·학력·음주 등)와 가상 회원                  |
 | `src/types/`                    | 프로필·회원·메시지 타입                                |
@@ -253,7 +256,9 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 쿼리 키는 `member`, `admin`, `public` 영역을 구분하며 회원 데이터에는 회원 ID를 포함합니다.
 로그아웃·401 응답에서는 해당 영역의 진행 중인 조회를 취소하고 캐시를 제거합니다.
 조회는 기본 30초 동안 캐시를 사용하고, 4xx는 자동 재시도하지 않습니다. 변경 요청도 자동 재시도하지 않습니다.
-Zustand는 데모 데이터, 폼 초안, 화면 상태와 기존 화면에서 사용하는 데이터 투영을 유지합니다.
+세션은 `sessionQuery`, 추천과 연결은 계정별 `memberSnapshotQuery`에서 관리합니다.
+화면은 `useSessionUser`, `useMemberId`, `useRecommendations`, `useConnections`, `usePerson`으로 필요한 데이터만 구독합니다.
+Zustand는 둘러보기 데이터, 온보딩 초안과 단계, 추천 카드 위치, 채팅 기록 병합과 읽음 상태를 관리합니다.
 API 함수는 서버 요청만 정의합니다. 프로필 기본값·필드 정리는 `useProfileMutations`, 사진 검증·리사이즈·JPEG 변환·FormData 생성은 `usePhotoUpload`에서 처리합니다.
 Axios 인터셉터는 공통 통신 검증을 담당하고, 조회 주기와 캐시 갱신은 훅에서 관리합니다.
 

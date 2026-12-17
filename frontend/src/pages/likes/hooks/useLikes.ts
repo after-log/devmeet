@@ -1,8 +1,8 @@
-import { useApp } from '@/stores/app';
+import { useConnections } from '@/hooks/queries/useMemberData';
 import type { LikeEntry } from '@/types/likes';
 
 export const useLikes = (): LikeEntry[] => {
-  const connections = useApp((s) => s.connections);
+  const connections = useConnections();
   return [
     ...connections.received.map((p) => ({
       profileId: p.id,

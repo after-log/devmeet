@@ -1,4 +1,5 @@
-import { useApp } from '@/stores/app';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import {
   Dialog,
   DialogContent,
@@ -9,7 +10,8 @@ import {
 import SocialButtons from '@/components/SocialButtons';
 
 const SocialContent = () => {
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
   return (
     <>
       <DialogTitle>개발자 인증</DialogTitle>

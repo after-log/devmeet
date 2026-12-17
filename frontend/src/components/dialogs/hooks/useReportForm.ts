@@ -1,5 +1,5 @@
+import { useDemoStore } from '@/stores/demo';
 import { toast } from 'sonner';
-import { useApp } from '@/stores/app';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { useSafetyMutations } from '@/hooks/queries/useSafety';
 import { REPORT_REASONS } from '@/data/options';
@@ -7,12 +7,11 @@ import { reportSchema } from '@/validation/community';
 
 export const useReportForm = (id: string, close: () => void) => {
   const safety = useSafetyMutations();
-  const demo = useApp((s) => s.demo);
   const form = useSchemaForm(reportSchema.omit({ id: true }), {
     defaultValues: { reason: REPORT_REASONS[0] },
   });
   const submit = form.handleSubmit(async ({ reason }) => {
-    if (demo) {
+    if (useDemoStore.getState().demo) {
       close();
       return toast('둘러보기에서는 실제 신고가 접수되지 않아요.');
     }

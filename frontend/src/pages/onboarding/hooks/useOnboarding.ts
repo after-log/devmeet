@@ -1,11 +1,16 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
 import { toast } from 'sonner';
 import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
 import { useState } from 'react';
-import { useApp } from '@/stores/app';
 import type { Profile } from '@/types';
 
 export const useOnboarding = () => {
-  const { user, step, draft } = useApp();
+  const user = useSessionUser();
+  const { step, draft } = useOnboardingStore(
+    useShallow(({ step, draft }) => ({ step, draft })),
+  );
   const [saving, setSaving] = useState(false);
   const [built, setBuilt] = useState<Profile | null>(null);
   const welcomeKey = user ? `devmeet.welcomed.${user.id}` : '';

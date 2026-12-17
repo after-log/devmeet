@@ -1,6 +1,7 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import { ChevronRight } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
-import { useApp } from '@/stores/app';
 import type { EditableProfileField, Profile } from '@/types';
 import {
   isEditableProfileField,
@@ -28,7 +29,8 @@ const displayValue = (profile: Profile, field: EditableProfileField) => {
 };
 
 export default function ProfileEditPage() {
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
   const profile = user?.profile;
   if (demo || !profile) return <Navigate to="/me" replace />;
 

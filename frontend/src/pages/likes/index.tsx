@@ -1,11 +1,11 @@
+import { useConnections } from '@/hooks/queries/useMemberData';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '@/stores/app';
 import { useLikes } from './hooks/useLikes';
 import Likes from './components/Likes';
 
 const LikesPage = () => {
   const entries = useLikes();
-  const connections = useApp((s) => s.connections);
+  const connections = useConnections();
   const navigate = useNavigate();
   return (
     <Likes

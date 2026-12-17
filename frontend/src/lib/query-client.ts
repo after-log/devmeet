@@ -2,6 +2,7 @@ import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 import {
   queryKeys,
   getAuthQueryScope,
+  isSessionQueryKey,
   type AuthQueryScope,
 } from './query-keys';
 import { ApiError } from './api-error';
@@ -9,13 +10,15 @@ import { ApiError } from './api-error';
 function handleAuthError(error: Error, key?: readonly unknown[]) {
   const scope = getAuthQueryScope(key);
   if (error instanceof ApiError && error.status === 401 && scope) {
+    if (scope === 'member') {
+      void endMemberSession();
+      return;
+    }
     void clearQueryScope(scope).then(() => {
-      queryClient.setQueryData(
-        queryKeys[scope].session.queryKey,
-        scope === 'member'
-          ? { user: null }
-          : { authenticated: false, username: '' },
-      );
+      queryClient.setQueryData(queryKeys[scope].session.queryKey, {
+        authenticated: false,
+        username: '',
+      });
     });
   }
 }
@@ -42,4 +45,16 @@ export const queryClient = new QueryClient({
 export async function clearQueryScope(scope: AuthQueryScope) {
   await queryClient.cancelQueries({ queryKey: queryKeys[scope]._def });
   queryClient.removeQueries({ queryKey: queryKeys[scope]._def });
+}
+
+// Keep the session observer attached so mounted routes see logout immediately.
+export async function endMemberSession() {
+  const { member } = queryKeys;
+  const cancelled = queryClient.cancelQueries({ queryKey: member._def });
+  queryClient.setQueryData(member.session.queryKey, { user: null });
+  queryClient.removeQueries({
+    queryKey: member._def,
+    predicate: (q) => !isSessionQueryKey(q.queryKey),
+  });
+  await cancelled;
 }

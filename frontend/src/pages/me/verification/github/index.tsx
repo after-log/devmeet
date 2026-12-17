@@ -1,8 +1,10 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import SocialButtons from '@/components/SocialButtons';
-import { useApp } from '@/stores/app';
 
 const GithubVerificationPage = () => {
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
 
   return (
     <section className="panel mt-0" aria-label="GitHub 계정 인증">

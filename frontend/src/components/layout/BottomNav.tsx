@@ -1,6 +1,7 @@
+import { useMemberId } from '@/hooks/queries/useMemberSession';
+import { useConnections } from '@/hooks/queries/useMemberData';
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { useApp } from '@/stores/app';
 import { Heart, House, MessageCircle, User } from 'lucide-react';
 // 떠 있는 둥근 탭 막대. 지금 탭은 밝은 칸 위에 채운 아이콘, 나머지는 회색 선 아이콘
 const tabs = [
@@ -12,8 +13,8 @@ const tabs = [
 /** 받은 좋아요 중 아직 좋아요 탭에서 보지 않은 것이 있으면 true. 본 목록은 회원별로 이 브라우저에 기억한다. */
 const useNewLikes = () => {
   const { pathname } = useLocation();
-  const userId = useApp((s) => s.user?.id);
-  const received = useApp((s) => s.connections.received);
+  const userId = useMemberId();
+  const received = useConnections().received;
   const key = userId ? `devmeet.seenLikes.${userId}` : '';
   const ids = received.map((p) => p.id);
   const read = () => {

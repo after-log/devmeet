@@ -1,5 +1,5 @@
+import { useDemoStore } from '@/stores/demo';
 import { toast } from 'sonner';
-import { useApp } from '@/stores/app';
 import { DialogTitle } from '@/components/ui/dialog';
 import {
   useSafetyMutations,
@@ -7,7 +7,7 @@ import {
 } from '@/hooks/queries/useSafety';
 
 const BlockedContent = () => {
-  const demo = useApp((s) => s.demo);
+  const demo = useDemoStore((s) => s.demo);
   const safety = useSafetyMutations();
   const blocked = useBlockedPeople();
   const people = demo

@@ -1,8 +1,10 @@
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import WorkEmailVerification from './components/WorkEmailVerification';
-import { useApp } from '@/stores/app';
 
 const CompanyVerificationPage = () => {
-  const { user, demo } = useApp();
+  const user = useSessionUser();
+  const demo = useDemoStore((s) => s.demo);
 
   if (demo)
     return (

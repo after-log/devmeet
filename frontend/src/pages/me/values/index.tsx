@@ -1,10 +1,10 @@
+import { useDemoStore } from '@/stores/demo';
 import { Link } from 'react-router-dom';
 import { useValueCatalog } from '@/hooks/useValueCatalog';
-import { useApp } from '@/stores/app';
 import ValuesEditor from './components/ValuesEditor';
 
 const ValuesPage = () => {
-  const demo = useApp((state) => state.demo);
+  const demo = useDemoStore((s) => s.demo);
   const catalog = useValueCatalog(demo);
   const total = catalog.sections.reduce(
     (sum, section) => sum + section.questions.length,

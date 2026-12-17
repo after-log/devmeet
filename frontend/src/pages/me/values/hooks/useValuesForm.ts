@@ -1,9 +1,11 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
-import { useApp } from '@/stores/app';
 import type { ValueSection } from '@/hooks/useValueCatalog';
 import type { ValueAnswer } from '@/types';
 import { createValueAnswersSchema } from '@/validation/profile';
@@ -13,7 +15,10 @@ export const useValuesForm = (sections: ValueSection[]) => {
   const profileMutations = useProfileMutations();
   const questions = sections.flatMap((section) => section.questions);
   const total = questions.length;
-  const { user, demo, demoValueAnswers, setDemoValueAnswers } = useApp();
+  const user = useSessionUser();
+  const { demo, demoValueAnswers } = useDemoStore(
+    useShallow(({ demo, demoValueAnswers }) => ({ demo, demoValueAnswers })),
+  );
   const initial = demo ? demoValueAnswers : (user?.profile?.valueAnswers ?? {});
 
   const schema = createValueAnswersSchema(questions);
@@ -63,7 +68,7 @@ export const useValuesForm = (sections: ValueSection[]) => {
     setError('');
     try {
       let savedAnswers = answers;
-      if (demo) setDemoValueAnswers(answers);
+      if (demo) useDemoStore.getState().setDemoValueAnswers(answers);
       else {
         const { profile } = await profileMutations.saveValues(answers);
         savedAnswers = normalizeValueAnswers(

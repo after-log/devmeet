@@ -1,9 +1,9 @@
+import { useRecommendations } from '@/hooks/queries/useMemberData';
 import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import { Check, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { useApp } from '@/stores/app';
 import type { Person } from '@/types';
 import PixelHeartPop from './pixel/PixelHeartPop';
 import PixelLoader from './pixel/PixelLoader';
@@ -28,7 +28,7 @@ const LikeButton = ({
 }) => {
   const { like } = useMemberActions();
   const navigate = useNavigate();
-  const { liked, remaining } = useApp();
+  const { liked, remaining } = useRecommendations();
   const [pending, setPending] = useState(false);
   const [pop, setPop] = useState(0);
   const sent = liked.includes(person.id);

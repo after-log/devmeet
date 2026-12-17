@@ -1,7 +1,9 @@
+import { useMemberId } from '@/hooks/queries/useMemberSession';
+import { useDemoStore } from '@/stores/demo';
+import { sessionQuery } from '@/lib/member-queries';
 import { queryKeys, mutationKeys } from '@/lib/query-keys';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { useApp } from '@/stores/app';
 import { parseForm } from '@/validation/forms';
 import { profileSchema } from '@/validation/profile';
 import { usePhotoUpload } from './usePhotoUpload';
@@ -9,13 +11,22 @@ import type { EditableProfileField, Profile } from '@/types';
 
 export const useProfileMutations = () => {
   const client = useQueryClient();
-  const owner = useApp((s) => s.user?.id);
+  const owner = useMemberId();
   const saved = async ({ profile }: { profile: Profile }) => {
-    const current = useApp.getState();
-    if (current.demo || !current.user || current.user.id !== owner) return;
-    const user = { ...current.user, profile };
-    useApp.setState({ user });
-    client.setQueryData(queryKeys.member.session.queryKey, { user });
+    const current = client.getQueryData(sessionQuery.queryKey);
+    if (
+      useDemoStore.getState().demo ||
+      !current?.user ||
+      current.user.id !== owner
+    )
+      return;
+
+    await client.cancelQueries({ queryKey: sessionQuery.queryKey });
+    client.setQueryData(sessionQuery.queryKey, (session) =>
+      session?.user && session.user.id === owner
+        ? { user: { ...session.user, profile } }
+        : session,
+    );
     await client.invalidateQueries({
       queryKey: queryKeys.member.account(owner).queryKey,
     });

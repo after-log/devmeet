@@ -10,15 +10,15 @@ export const sessionQuery = queryOptions({
 export const memberSnapshotQuery = (owner: string) =>
   queryOptions({
     queryKey: queryKeys.member.account(owner)._ctx.snapshot.queryKey,
-    queryFn: async () => {
+    queryFn: async ({ client }) => {
       const [recommendations, connections, me] = await Promise.all([
         api.recommendations(),
         api.connections(),
-        api.me(),
+        client.fetchQuery(sessionQuery),
       ]);
       if (me.user?.id !== owner)
         throw new Error('로그인 정보가 변경되었어요. 다시 연결해 주세요.');
-      return { recommendations, connections, user: me.user };
+      return { recommendations, connections };
     },
   });
 export const messagesQuery = (owner: string, peer: string, before?: string) =>

@@ -244,3 +244,34 @@ test('feature mutation keys still expire the correct session on 401', async (t) 
     authenticated: true,
   });
 });
+
+test('member logout notifies mounted session readers and discards late account data', async (t) => {
+  const { queryClient: client, queryKeys, endMemberSession } = await setup(t);
+  const key = queryKeys.member.session.queryKey;
+  client.setQueryData(key, { user: { id: 'alice' } });
+  const observer = new QueryObserver(client, {
+    queryKey: key,
+    enabled: false,
+    select: (data) => data.user?.id ?? null,
+  });
+  const seen = [];
+  t.after(observer.subscribe((result) => seen.push(result.data)));
+  const account = queryKeys.member.account('alice')._ctx.snapshot.queryKey;
+  let finish;
+  const pending = client.fetchQuery({
+    queryKey: account,
+    queryFn: () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  });
+  const cancelled = assert.rejects(pending);
+  await endMemberSession();
+  finish({ connections: ['old'] });
+  await cancelled;
+  await tick();
+  assert.equal(client.getQueryData(account), undefined);
+  assert.equal(seen.at(-1), null);
+  client.setQueryData(key, { user: { id: 'bob' } });
+  assert.equal(seen.at(-1), 'bob');
+});

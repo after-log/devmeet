@@ -1,8 +1,15 @@
+import {
+  useConnections,
+  usePerson,
+  useRecommendations,
+} from '@/hooks/queries/useMemberData';
+import { useDemoStore } from '@/stores/demo';
+import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { reasonFor } from '@/lib/reason-for';
 import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { findPerson, reasonFor, useApp } from '@/stores/app';
 import { useLikes } from '../hooks/useLikes';
 import LikeProfile from './components/LikeProfile';
 
@@ -11,9 +18,12 @@ const LikeDetailPage = () => {
   const { like } = useMemberActions();
   const navigate = useNavigate();
   const entries = useLikes();
-  const { connections, people, liked, remaining, demo } = useApp();
+  const { people, liked, remaining } = useRecommendations();
+  const connections = useConnections();
+  const demo = useDemoStore((s) => s.demo);
+  const user = useSessionUser();
   const [pending, setPending] = useState(false);
-  const profile = findPerson(profileId);
+  const profile = usePerson(profileId);
   const entry = entries.find((entry) => entry.profileId === profileId);
   const matched = connections.matches.some((p) => p.id === profileId);
   const sent =
@@ -29,7 +39,7 @@ const LikeDetailPage = () => {
       entry={entry}
       matched={matched}
       demo={demo}
-      reason={reasonFor(profile)}
+      reason={reasonFor(profile, user?.profile ?? undefined)}
       canAccept={!sent && inToday && remaining > 0 && !pending}
       acceptLabel={
         pending
