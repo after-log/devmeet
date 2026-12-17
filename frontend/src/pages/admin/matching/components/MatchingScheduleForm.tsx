@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useState } from 'react';
 import { adminDate } from '../../api';
 import { AdminButton, Panel } from '../../components/AdminUI';
@@ -50,7 +51,7 @@ export default function MatchingScheduleForm({
           variant="primary"
           disabled={saving || !value || value === time}
         >
-          {saving ? '저장 중…' : '시간 저장'}
+          {saving ? <PixelLoader label="저장 중" /> : '시간 저장'}
         </AdminButton>
       </form>
       {error && (

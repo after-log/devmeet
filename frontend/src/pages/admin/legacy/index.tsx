@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
 import { useUpdateLegacyAdmin } from './hooks/useUpdateLegacyAdmin';
 import { useState } from 'react';
@@ -31,7 +32,11 @@ const AdminPage = () => {
         </p>
       )}
       {!data ? (
-        <p>불러오는 중…</p>
+        !error && (
+          <p>
+            <PixelLoader label="불러오는 중" />
+          </p>
+        )
       ) : (
         <>
           <div className="panel">

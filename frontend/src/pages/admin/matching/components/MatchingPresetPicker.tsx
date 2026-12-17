@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { Check, Copy, Plus, Trash2 } from 'lucide-react';
 import { AdminButton } from '../../components/AdminUI';
 import WeightBar from './MatchingPresetSummary';
@@ -55,8 +56,8 @@ export default function MatchingPresetPicker({
           </p>
         )}
         {loading && (
-          <p role="status" className="mb-3! text-sm text-neutral-500">
-            최신 프리셋을 확인하는 중…
+          <p className="mb-3! text-sm text-neutral-500">
+            <PixelLoader label="최신 프리셋을 확인하는 중" />
           </p>
         )}
         {notice && (

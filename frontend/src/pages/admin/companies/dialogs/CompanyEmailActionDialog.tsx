@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useRef, type ReactNode } from 'react';
 import type { FieldPath, FieldValues, UseFormReturn } from 'react-hook-form';
 import AdminFormDialog from '../../components/AdminFormDialog';
@@ -97,7 +98,7 @@ export default function CompanyEmailActionDialog<
                 variant={danger ? 'danger' : 'primary'}
                 disabled={busy}
               >
-                {busy ? '처리 중…' : submitLabel}
+                {busy ? <PixelLoader label="처리 중" /> : submitLabel}
               </AdminButton>
             )}
           </div>

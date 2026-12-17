@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { messageSchema } from '@/validation/community';
 import { FormErrors } from '@/components/ui/form-errors';
@@ -109,7 +110,11 @@ const ChatThread = ({
               }
             }}
           >
-            {loadingOlder ? '불러오는 중…' : '이전 대화 불러오기'}
+            {loadingOlder ? (
+              <PixelLoader label="불러오는 중" />
+            ) : (
+              '이전 대화 불러오기'
+            )}
           </button>
         )}
         <p className="tip my-5">
@@ -143,8 +148,8 @@ const ChatThread = ({
           </div>
         </article>
         {loading && (
-          <p className="tip" role="status">
-            대화를 불러오는 중…
+          <p className="tip">
+            <PixelLoader label="대화를 불러오는 중" />
           </p>
         )}
         {error && (

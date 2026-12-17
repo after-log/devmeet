@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react';
+import PixelLoader from '@/components/pixel/PixelLoader';
 
 export default function MatchingSettingsFeedback({
   error,
@@ -39,15 +39,8 @@ export default function MatchingSettingsFeedback({
         </div>
       )}
       {loading && (
-        <p
-          role="status"
-          className="mb-4! flex items-center gap-2 text-sm text-neutral-500"
-        >
-          <RefreshCw
-            size={15}
-            className="animate-spin motion-reduce:animate-none"
-          />{' '}
-          매칭 설정을 불러오는 중…
+        <p className="mb-4! flex items-center gap-2 text-sm text-neutral-500">
+          <PixelLoader label="매칭 설정을 불러오는 중" />
         </p>
       )}
     </>

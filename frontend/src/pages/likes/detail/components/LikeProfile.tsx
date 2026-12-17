@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Heart, MessageSquare } from 'lucide-react';
 import type { Person } from '@/types';
 import type { LikeEntry } from '@/types/likes';
@@ -10,7 +11,7 @@ interface LikeProfileProps {
   demo: boolean;
   reason: string;
   canAccept: boolean;
-  acceptLabel: string;
+  acceptLabel: ReactNode;
   onBack: () => void;
   onChat: () => void;
   onAccept: () => Promise<void>;
@@ -112,7 +113,10 @@ const LikeProfile = ({
           </button>
         </div>
         {!canAccept && (
-          <p className="footnote" role="status">
+          <p
+            className="footnote"
+            role={typeof acceptLabel === 'string' ? 'status' : undefined}
+          >
             {acceptLabel}
           </p>
         )}

@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
 import { useUpdateProfileField } from '@/hooks/queries/profile/useUpdateProfileField';
 import { usePhotoUpload } from '@/hooks/queries/profile/usePhotoUpload';
@@ -245,7 +246,7 @@ function ProfileFieldForm({
           type="submit"
           disabled={uploading || saving}
         >
-          {saving ? '저장 중…' : '저장하기'}
+          {saving ? <PixelLoader label="저장 중" /> : '저장하기'}
         </button>
       )}
     </form>

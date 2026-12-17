@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useDemoStore } from '@/stores/demo';
 import { Link } from 'react-router-dom';
 import { useValueCatalog } from '@/hooks/useValueCatalog';
@@ -20,7 +21,11 @@ const ValuesPage = () => {
       </div>
     );
   if (catalog.loading && !total)
-    return <p role="status">가치관 문항을 불러오는 중…</p>;
+    return (
+      <p>
+        <PixelLoader label="가치관 문항을 불러오는 중" />
+      </p>
+    );
   if (!total)
     return (
       <>

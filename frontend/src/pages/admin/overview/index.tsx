@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import AdminPhoto from '../components/AdminPhoto';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Flag, ShieldCheck } from 'lucide-react';
@@ -16,8 +17,8 @@ export default function AdminOverviewPage() {
     <>
       <Suspense
         fallback={
-          <p role="status" className="mb-6 text-sm text-neutral-600">
-            통계 화면을 불러오는 중…
+          <p className="mb-6 text-sm text-neutral-600">
+            <PixelLoader label="통계 화면을 불러오는 중" />
           </p>
         }
       >

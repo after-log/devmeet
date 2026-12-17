@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useRequestCompanyReview } from '../hooks/useRequestCompanyReview';
 import { useRef } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
@@ -96,11 +97,13 @@ export default function CompanyEmailReviewForm({
         />
         <p className="text-xs text-fg-3">자료는 관리자 검토에만 사용됩니다.</p>
         <button className="btn secondary full" disabled={busy || disabled}>
-          {busy
-            ? '요청 중…'
-            : status.companyReview
-              ? '다시 검토 요청'
-              : '기업 인증 요청'}
+          {busy ? (
+            <PixelLoader label="요청 중" />
+          ) : status.companyReview ? (
+            '다시 검토 요청'
+          ) : (
+            '기업 인증 요청'
+          )}
         </button>
       </fieldset>
       <FormErrors errors={form.formState.errors} />

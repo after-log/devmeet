@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
 import { useLocalPasswordLogin } from '@/hooks/queries/session/useLocalPasswordLogin';
 import { useDemoStore } from '@/stores/demo';
@@ -63,7 +64,13 @@ function LocalAuthForm({ register }: { register: boolean }) {
         </label>
         <FormErrors errors={form.formState.errors} />
         <button className="btn full mt-4" type="submit">
-          {busy ? '처리 중…' : register ? '계정 만들기' : '로그인'}
+          {busy ? (
+            <PixelLoader label="처리 중" />
+          ) : register ? (
+            '계정 만들기'
+          ) : (
+            '로그인'
+          )}
         </button>
       </fieldset>
       <Link className="skip" to={register ? '/auth/login' : '/auth/register'}>

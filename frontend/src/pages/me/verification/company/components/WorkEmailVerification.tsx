@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useWorkEmail } from '../hooks/useWorkEmail';
 import { useEffect, useState } from 'react';
 
@@ -137,8 +138,8 @@ export default function WorkEmailVerification() {
         />
       )}
       {!status && !error && (
-        <p className="muted" role="status">
-          불러오는 중…
+        <p className="muted">
+          <PixelLoader label="불러오는 중" />
         </p>
       )}
       {!status && error && (

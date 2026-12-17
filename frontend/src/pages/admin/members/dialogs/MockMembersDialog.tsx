@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { mutationKeys, queryKeys } from '@/lib/query-keys';
@@ -59,8 +60,8 @@ export default function MockMembersDialog({
     >
       <div className="space-y-4 p-6">
         {status.isPending && (
-          <p role="status" className="text-sm">
-            상태를 불러오는 중…
+          <p className="text-sm">
+            <PixelLoader label="상태를 불러오는 중" />
           </p>
         )}
         {state && (
@@ -109,9 +110,11 @@ export default function MockMembersDialog({
                   비밀번호는 새로 등록하는 회원에게만 적용돼요.
                 </p>
                 <AdminButton type="submit" variant="primary" disabled={busy}>
-                  {busy && action.variables === 'create'
-                    ? '등록 중…'
-                    : '등록하기'}
+                  {busy && action.variables === 'create' ? (
+                    <PixelLoader label="등록 중" />
+                  ) : (
+                    '등록하기'
+                  )}
                 </AdminButton>
               </form>
             )}
@@ -133,7 +136,7 @@ export default function MockMembersDialog({
                     disabled={busy}
                     onClick={() => action.mutate('delete')}
                   >
-                    {busy ? '삭제 중…' : '영구 삭제'}
+                    {busy ? <PixelLoader label="삭제 중" /> : '영구 삭제'}
                   </AdminButton>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useState } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
@@ -35,7 +36,9 @@ export default function AdminLoginPage() {
   if (booting)
     return (
       <AdminSurface className="grid min-h-dvh place-items-center bg-white">
-        <p role="status">관리자 세션 확인 중…</p>
+        <p>
+          <PixelLoader label="관리자 세션 확인 중" />
+        </p>
       </AdminSurface>
     );
   if (authenticated) return <Navigate to="/admin" replace />;
@@ -137,7 +140,8 @@ export default function AdminLoginPage() {
             variant="primary"
             className="mt-6.25 w-full justify-between px-4.25 py-3"
           >
-            {busy ? '로그인 중…' : '로그인'} <ArrowRight size={17} />
+            {busy ? <PixelLoader label="로그인 중" /> : '로그인'}{' '}
+            <ArrowRight size={17} />
           </AdminButton>
           {sessionError && (
             <AdminButton

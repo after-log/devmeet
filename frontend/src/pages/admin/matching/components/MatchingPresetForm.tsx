@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { Controller } from 'react-hook-form';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { matchingPresetSchema } from '@/validation/matching';
@@ -95,13 +96,15 @@ export default function MatchingPresetForm({
             variant="primary"
             disabled={submitting || !ready}
           >
-            {submitting
-              ? '처리 중…'
-              : editing
-                ? '수정 저장'
-                : draft.baseId
-                  ? '새 버전 저장'
-                  : '프리셋 저장'}
+            {submitting ? (
+              <PixelLoader label="처리 중" />
+            ) : editing ? (
+              '수정 저장'
+            ) : draft.baseId ? (
+              '새 버전 저장'
+            ) : (
+              '프리셋 저장'
+            )}
           </AdminButton>
         </div>
       </fieldset>

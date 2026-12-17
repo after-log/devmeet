@@ -1,4 +1,5 @@
-import { Loader2, Plus, X } from 'lucide-react';
+import PixelLoader from '@/components/pixel/PixelLoader';
+import { Plus, X } from 'lucide-react';
 import { useId } from 'react';
 import { toast } from 'sonner';
 import { formErrorMessage, parseForm } from '@/validation/forms';
@@ -111,11 +112,15 @@ export default function ProfilePhotoFields({
               aria-hidden={first ? undefined : true}
             >
               {first && uploading ? (
-                <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+                <PixelLoader label="올리는 중" iconOnly />
               ) : (
                 <Plus className="size-5" aria-hidden="true" />
               )}
-              {first && <span>{uploading ? '올리는 중' : '사진 추가'}</span>}
+              {first && (
+                <span aria-hidden={uploading}>
+                  {uploading ? '올리는 중' : '사진 추가'}
+                </span>
+              )}
             </label>
           );
         })}

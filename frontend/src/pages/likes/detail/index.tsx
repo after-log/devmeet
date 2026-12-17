@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
 import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
 import { useConnections } from '@/hooks/queries/connection/useConnections';
@@ -40,15 +41,17 @@ const LikeDetailPage = () => {
       reason={reasonFor(profile, user?.profile ?? undefined)}
       canAccept={!sent && inToday && remaining > 0 && !pending}
       acceptLabel={
-        pending
-          ? '호감을 보내는 중…'
-          : sent
-            ? '호감을 보냈어요 · 답변 대기 중'
-            : !inToday
-              ? '오늘의 추천에서 만날 수 있어요'
-              : remaining <= 0
-                ? '오늘의 좋아요를 모두 사용했어요'
-                : '나도 좋아요'
+        pending ? (
+          <PixelLoader label="호감을 보내는 중" />
+        ) : sent ? (
+          '호감을 보냈어요 · 답변 대기 중'
+        ) : !inToday ? (
+          '오늘의 추천에서 만날 수 있어요'
+        ) : remaining <= 0 ? (
+          '오늘의 좋아요를 모두 사용했어요'
+        ) : (
+          '나도 좋아요'
+        )
       }
       onBack={() => navigate('/likes')}
       onChat={() => navigate(`/chat/${profile.id}`)}

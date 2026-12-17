@@ -1,5 +1,6 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useState } from 'react';
-import { Heart, MessageCircle, UserPlus, Users, RefreshCw } from 'lucide-react';
+import { Heart, MessageCircle, UserPlus, Users } from 'lucide-react';
 import {
   Area,
   AreaChart,
@@ -120,15 +121,8 @@ export default function UserStatistics() {
           </button>
         </div>
       ) : loading || !data ? (
-        <div
-          role="status"
-          className="flex h-48 items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-600"
-        >
-          <RefreshCw
-            size={16}
-            className="animate-spin motion-reduce:animate-none"
-          />{' '}
-          통계를 불러오는 중…
+        <div className="flex h-48 items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-600">
+          <PixelLoader label="통계를 불러오는 중" />
         </div>
       ) : (
         <>

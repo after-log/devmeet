@@ -1,4 +1,6 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import PixelLoader from '@/components/pixel/PixelLoader';
+import PageOutlet from '@/components/layout/PageOutlet';
+import { Navigate, useLocation } from 'react-router-dom';
 import { Check, ChevronRight, LogOut, RefreshCw } from 'lucide-react';
 import { useAdmin } from '../hooks/useAdmin';
 import AdminSidebar from './AdminSidebar';
@@ -31,7 +33,9 @@ export default function AdminLayout() {
   if (booting)
     return (
       <AdminSurface className="grid min-h-dvh place-items-center bg-white">
-        <p role="status">관리자 데이터를 불러오는 중…</p>
+        <p>
+          <PixelLoader label="관리자 데이터를 불러오는 중" />
+        </p>
       </AdminSurface>
     );
   if (!authenticated) return <Navigate to="/admin/login" replace />;
@@ -80,11 +84,13 @@ export default function AdminLayout() {
             </div>
           )}
           {(loading || busy) && (
-            <p role="status" className="mb-4! text-sm text-neutral-600">
-              {busy ? '변경 사항 저장 중…' : '데이터를 불러오는 중…'}
+            <p className="mb-4! text-sm text-neutral-600">
+              <PixelLoader
+                label={busy ? '변경 사항 저장 중' : '데이터를 불러오는 중'}
+              />
             </p>
           )}
-          <Outlet />
+          <PageOutlet />
         </main>
       </div>
       <AdminDialogs />

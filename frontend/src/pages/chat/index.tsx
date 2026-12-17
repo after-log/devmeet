@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useNavigate } from 'react-router-dom';
 import ChatList from './components/ChatList';
 import { useChatRooms } from './hooks/useChatRooms';
@@ -13,8 +14,8 @@ const ChatsPage = () => {
         </p>
       )}
       {loading && (
-        <p className="section-comment" role="status">
-          대화를 불러오는 중…
+        <p className="section-comment">
+          <PixelLoader label="대화를 불러오는 중" />
         </p>
       )}
       <ChatList

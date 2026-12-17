@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useState } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
@@ -55,13 +56,15 @@ export default function RecoveryPage() {
           </p>
         )}
         <button className="btn full mt-5" disabled={busy || !!message}>
-          {busy
-            ? '처리 중…'
-            : verify
-              ? '이메일 확인하기'
-              : reset
-                ? '비밀번호 변경'
-                : '재설정 링크 받기'}
+          {busy ? (
+            <PixelLoader label="처리 중" />
+          ) : verify ? (
+            '이메일 확인하기'
+          ) : reset ? (
+            '비밀번호 변경'
+          ) : (
+            '재설정 링크 받기'
+          )}
         </button>
       </form>
     </>

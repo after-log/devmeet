@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
@@ -109,7 +110,13 @@ export default function MatchingPresetDialog({
                 disabled={busy}
                 onClick={confirm}
               >
-                {busy ? '처리 중…' : deleting ? '삭제' : '적용'}
+                {busy ? (
+                  <PixelLoader label="처리 중" />
+                ) : deleting ? (
+                  '삭제'
+                ) : (
+                  '적용'
+                )}
               </AdminButton>
             </div>
           </AdminSurface>

@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { ArrowRight } from 'lucide-react';
 import { FormErrors } from '@/components/ui/form-errors';
 import type { OnboardingFormProps } from '../hooks/useOnboarding';
@@ -55,7 +56,7 @@ export default function OnboardingForm(props: OnboardingFormProps) {
             aria-disabled={missing > 0}
           >
             {saving ? (
-              '저장 중…'
+              <PixelLoader label="저장 중" />
             ) : (
               <>
                 {last ? '가입 완료' : '다음'}{' '}

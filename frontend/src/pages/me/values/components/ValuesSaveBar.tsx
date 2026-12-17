@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { FormErrors } from '@/components/ui/form-errors';
 import { PUBLIC_VALUE_LIMIT } from '@/lib/value-answers';
 import type { useValuesForm } from '../hooks/useValuesForm';
@@ -39,7 +40,7 @@ const ValuesSaveBar = ({
         disabled={saving || !dirty}
         onClick={() => void save()}
       >
-        {saving ? '저장 중…' : '저장하기'}
+        {saving ? <PixelLoader label="저장 중" /> : '저장하기'}
       </button>
     </div>
   </div>

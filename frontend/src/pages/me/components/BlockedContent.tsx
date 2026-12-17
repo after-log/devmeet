@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 import { useBlockedPeople } from '@/hooks/queries/safety/useBlockedPeople';
 import { useBlock } from '@/hooks/queries/safety/useBlock';
 import { useDemoStore } from '@/stores/demo';
@@ -29,7 +30,9 @@ const BlockedContent = () => {
         </p>
       )}
       {people === null ? (
-        <p className="muted">불러오는 중…</p>
+        <p className="muted">
+          <PixelLoader label="불러오는 중" />
+        </p>
       ) : people.length ? (
         people.map((p) => (
           <div className="settings-row items-center" key={p.id}>
@@ -40,7 +43,7 @@ const BlockedContent = () => {
           </div>
         ))
       ) : (
-        <p className="muted">차단한 프로필이 없어요.</p>
+        !blocked.error && <p className="muted">차단한 프로필이 없어요.</p>
       )}
     </>
   );

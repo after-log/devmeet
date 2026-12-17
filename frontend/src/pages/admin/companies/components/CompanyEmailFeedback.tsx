@@ -1,3 +1,4 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
 export default function CompanyEmailFeedback({
   error,
   notice,
@@ -35,8 +36,8 @@ export default function CompanyEmailFeedback({
         </p>
       )}
       {loading && (
-        <p role="status" className="mb-4! text-sm text-neutral-500">
-          목록을 불러오는 중…
+        <p className="mb-4! text-sm text-neutral-500">
+          <PixelLoader label="목록을 불러오는 중" />
         </p>
       )}
     </>

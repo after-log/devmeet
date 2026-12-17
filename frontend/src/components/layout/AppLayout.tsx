@@ -1,10 +1,12 @@
+import PixelLoader from '@/components/pixel/PixelLoader';
+import PageOutlet from '@/components/layout/PageOutlet';
 import { useMemberSession } from '@/hooks/queries/session/useMemberSession';
 import { useMemberEvents } from '@/hooks/queries/session/useMemberEvents';
 import { useRouteTyping } from '@/hooks/useRouteTyping';
 import { refreshMember } from '@/lib/refreshMember';
 import { useDemoStore } from '@/stores/demo';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCallback, useEffect, useRef } from 'react';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
@@ -85,15 +87,10 @@ const AppLayout = () => {
               </div>
             )}
             {booted ? (
-              <Outlet />
+              <PageOutlet />
             ) : (
-              <p className="prompt flex items-center" role="status">
-                loading
-                <span className="pixel-dots" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
+              <p className="prompt">
+                <PixelLoader label="불러오는 중" />
               </p>
             )}
           </main>
