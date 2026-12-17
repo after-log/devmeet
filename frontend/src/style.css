@@ -295,8 +295,8 @@
   .cover-frame {
     @apply relative touch-pan-y select-none;
   }
-  .cover-frame.dragging,
-  .cover-frame.dragging .cover-arrow {
+  .cover-frame:active,
+  .cover-frame:active .cover-arrow {
     @apply cursor-grabbing;
   }
   /* PC: 카드 왼쪽·오른쪽 가장자리(각 28%)에 마우스를 올리면 커서가 ‹ › 동그라미로 바뀌고, 누르면 넘어간다.
@@ -329,17 +329,20 @@
         16 16,
       e-resize;
   }
+  .cover-frame [data-slot='carousel-content'] {
+    @apply overflow-visible!;
+  }
+  /* Embla가 계산한 이동 거리를 각 카드의 3D 위치로 변환한다. */
   .cover-track {
-    @apply relative aspect-5/6 touch-pan-y outline-none select-none perspective-[1000px] transform-3d focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-point;
+    @apply aspect-5/6;
+    transform: none !important;
   }
-  /* 원근(perspective)은 카드 바로 위 상자에 둬야 양옆 카드가 실제로 비스듬해 보인다.
-     카드 너비 96% × 4:5 비율 = 무대 높이(5:6) */
   .cover-card {
-    @apply absolute inset-y-0 right-[2%] left-[2%] transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] will-change-transform motion-reduce:transition-none;
+    @apply will-change-transform;
+    transform: var(--cover-transform) !important;
   }
-  .cover-frame.dragging .cover-card,
-  .cover-card.jump {
-    @apply transition-none;
+  .cover-card:not([style*='--cover-transform'])[aria-hidden='true'] {
+    visibility: hidden;
   }
   .cover-card[aria-hidden='true'] {
     @apply cursor-pointer;
@@ -348,7 +351,7 @@
     @apply pointer-events-none;
   }
   .cover-card-inner {
-    @apply h-full;
+    @apply mx-[2%] h-full;
   }
   .card-dots {
     @apply mt-4 flex justify-center;
