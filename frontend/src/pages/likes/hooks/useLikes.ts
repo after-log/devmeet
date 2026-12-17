@@ -1,4 +1,4 @@
-import { useConnections } from '@/hooks/queries/useMemberData';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
 import type { LikeEntry } from '@/types/likes';
 
 export const useLikes = (): LikeEntry[] => {

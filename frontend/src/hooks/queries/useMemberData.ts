@@ -1,9 +1,8 @@
+import { useMemberId } from '@/hooks/queries/session/useMemberId';
 import { useShallow } from 'zustand/react/shallow';
 import { useQuery } from '@tanstack/react-query';
-import { memberSnapshotQuery, sessionQuery } from '@/lib/member-queries';
-import { queryClient } from '@/lib/query-client';
+import { memberSnapshotQuery } from '@/lib/member-queries';
 import { useDemoStore } from '@/stores/demo';
-import { useMemberId } from './useMemberSession';
 import type { Connections, Recommendations } from '@/types';
 
 type MemberData = {
@@ -15,7 +14,7 @@ const empty: MemberData = {
   connections: { sent: [], received: [], matches: [] },
 };
 
-const useMemberData = <T>(select: (data: MemberData) => T) => {
+export const useMemberData = <T>(select: (data: MemberData) => T) => {
   const owner = useMemberId();
   const { demo, local } = useDemoStore(
     useShallow((s) => ({
@@ -29,28 +28,4 @@ const useMemberData = <T>(select: (data: MemberData) => T) => {
     select,
   });
   return (demo ? local : data) ?? select(empty);
-};
-export const useRecommendations = () => useMemberData((s) => s.recommendations);
-export const useConnections = () => useMemberData((s) => s.connections);
-export const usePerson = (id?: string) =>
-  useMemberData(({ recommendations, connections }) => {
-    if (!id) return;
-    for (const list of [
-      recommendations.people,
-      connections.sent,
-      connections.received,
-      connections.matches,
-    ]) {
-      const person = list.find((p) => p.id === id);
-      if (person) return person;
-    }
-  });
-
-export const refreshMember = async () => {
-  const user = queryClient.getQueryData(sessionQuery.queryKey)?.user;
-  if (!user?.profile || useDemoStore.getState().demo) return;
-  await queryClient.invalidateQueries(
-    { queryKey: memberSnapshotQuery(user.id).queryKey },
-    { cancelRefetch: false },
-  );
 };

@@ -1,14 +1,12 @@
+import { useBlockedPeople } from '@/hooks/queries/safety/useBlockedPeople';
+import { useBlock } from '@/hooks/queries/safety/useBlock';
 import { useDemoStore } from '@/stores/demo';
 import { toast } from 'sonner';
 import { DialogTitle } from '@/components/ui/dialog';
-import {
-  useSafetyMutations,
-  useBlockedPeople,
-} from '@/hooks/queries/useSafety';
 
 const BlockedContent = () => {
   const demo = useDemoStore((s) => s.demo);
-  const safety = useSafetyMutations();
+  const { mutateAsync: changeBlock } = useBlock();
   const blocked = useBlockedPeople();
   const people = demo
     ? []
@@ -16,7 +14,7 @@ const BlockedContent = () => {
 
   const unblock = async (id: string) => {
     try {
-      await safety.block(id, true);
+      await changeBlock({ id, remove: true });
       toast('차단을 해제했어요.');
     } catch (err) {
       toast((err as Error).message);

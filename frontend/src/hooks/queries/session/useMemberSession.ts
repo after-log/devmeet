@@ -7,14 +7,6 @@ import { useDemoStore } from '@/stores/demo';
 import { useCarouselStore } from '@/pages/today/stores/carousel';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
 
-// AppLayout owns fetching. Other hooks only subscribe to their selected cache data.
-export const useSessionUser = () =>
-  useQuery({ ...sessionQuery, enabled: false, select: (data) => data.user })
-    .data ?? null;
-export const useMemberId = () =>
-  useQuery({ ...sessionQuery, enabled: false, select: (data) => data.user?.id })
-    .data;
-
 export const useMemberSession = () => {
   const demo = useDemoStore((s) => s.demo);
   const client = useQueryClient();

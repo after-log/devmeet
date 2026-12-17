@@ -1,4 +1,4 @@
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
 import { useDemoStore } from '@/stores/demo';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';

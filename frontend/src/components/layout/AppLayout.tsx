@@ -1,14 +1,14 @@
+import { useMemberSession } from '@/hooks/queries/session/useMemberSession';
+import { useMemberEvents } from '@/hooks/queries/session/useMemberEvents';
+import { useRouteTyping } from '@/hooks/useRouteTyping';
+import { refreshMember } from '@/lib/refreshMember';
 import { useDemoStore } from '@/stores/demo';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
-import { refreshMember } from '@/hooks/queries/useMemberData';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useCallback, useEffect, useRef } from 'react';
-import { useRouteTyping } from '@/lib/typewriter';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
 import { Toaster } from '@/components/ui/sonner';
-import { useMemberSession } from '@/hooks/queries/useMemberSession';
-import { useMemberEvents } from '@/hooks/queries/useMemberEvents';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
 import { PwaInstallBanner } from './PwaInstall';
 import PwaUpdate from './PwaUpdate';

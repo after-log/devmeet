@@ -1,5 +1,6 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
-import { drawMosaic, frame, play, useReducedMotion } from '@/lib/pixel';
+import { drawMosaic, frame, play } from '@/lib/pixel';
 
 /**
  * 추천 사진 모자이크 공개: 사진이 4→8→16→32칸 모자이크를 거쳐 선명해진다.

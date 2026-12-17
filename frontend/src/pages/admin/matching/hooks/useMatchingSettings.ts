@@ -1,24 +1,21 @@
-import { mutationKeys, queryKeys } from '@/lib/query-keys';
+import { useUpdateMatchingSchedule } from './useUpdateMatchingSchedule';
+import { queryKeys } from '@/lib/query-keys';
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '../../api';
 import { useAdmin } from '../../hooks/useAdmin';
 
 const useMatchingSettings = () => {
   const { authenticated, username } = useAdmin();
   const [notice, setNotice] = useState('');
-  const client = useQueryClient();
+
   const queryKey = queryKeys.admin.account(username)._ctx.matching.queryKey;
   const query = useQuery({
     queryKey,
     queryFn: adminApi.matching,
     enabled: authenticated,
   });
-  const schedule = useMutation({
-    mutationKey: mutationKeys.admin.matchingSchedule.mutationKey,
-    mutationFn: adminApi.updateMatchingSchedule,
-    onSuccess: () => client.invalidateQueries({ queryKey }),
-  });
+  const schedule = useUpdateMatchingSchedule(username);
   const data = query.data ?? null;
   return {
     data,

@@ -1,5 +1,5 @@
-import { useRecommendations } from '@/hooks/queries/useMemberData';
-import { useMemberActions } from '@/hooks/queries/useMemberActions';
+import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
+import { useLike } from '@/hooks/queries/connection/useLike';
 import { Check, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -26,7 +26,7 @@ const LikeButton = ({
   /** 추천 카드 위 동그란 버튼처럼 아이콘만 보여 줄 때. 글자는 화면 읽기용 이름으로 남긴다 */
   iconOnly?: boolean;
 }) => {
-  const { like } = useMemberActions();
+  const { mutateAsync: like } = useLike();
   const navigate = useNavigate();
   const { liked, remaining } = useRecommendations();
   const [pending, setPending] = useState(false);

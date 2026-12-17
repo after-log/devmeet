@@ -1,8 +1,9 @@
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useSaveProfile } from '@/hooks/queries/profile/useSaveProfile';
+import { usePhotoUpload } from '@/hooks/queries/profile/usePhotoUpload';
 import { useShallow } from 'zustand/react/shallow';
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
 import { toast } from 'sonner';
-import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
 import { useState } from 'react';
 import type { Profile } from '@/types';
 
@@ -31,7 +32,8 @@ export const useOnboarding = () => {
     setWelcome(false);
   };
 
-  const profileMutations = useProfileMutations();
+  const { mutateAsync: saveProfile } = useSaveProfile();
+  const { mutateAsync: uploadPhoto } = usePhotoUpload();
   const photos = draft.photos ?? (draft.photo ? [draft.photo] : []);
   const save = async () => {
     setSaving(true);
@@ -40,7 +42,7 @@ export const useOnboarding = () => {
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean);
-      const { profile } = await profileMutations.saveProfile({
+      const { profile } = await saveProfile({
         ...draft,
         photos,
         location: `${draft.city} ${draft.district}`,
@@ -61,7 +63,7 @@ export const useOnboarding = () => {
     showWelcome: welcome && !user?.profile && step === 0,
     dismissWelcome,
     built,
-    formProps: { saving, save, photos, uploadPhoto: profileMutations.photo },
+    formProps: { saving, save, photos, uploadPhoto },
   };
 };
 export type OnboardingFormProps = ReturnType<typeof useOnboarding>['formProps'];

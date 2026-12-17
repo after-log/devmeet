@@ -1,12 +1,10 @@
-import {
-  useConnections,
-  usePerson,
-  useRecommendations,
-} from '@/hooks/queries/useMemberData';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
+import { usePerson } from '@/hooks/queries/recommendation/usePerson';
+import { useLike } from '@/hooks/queries/connection/useLike';
 import { useDemoStore } from '@/stores/demo';
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
 import { reasonFor } from '@/lib/reason-for';
-import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -15,7 +13,7 @@ import LikeProfile from './components/LikeProfile';
 
 const LikeDetailPage = () => {
   const { profileId } = useParams();
-  const { like } = useMemberActions();
+  const { mutateAsync: like } = useLike();
   const navigate = useNavigate();
   const entries = useLikes();
   const { people, liked, remaining } = useRecommendations();

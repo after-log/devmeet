@@ -1,4 +1,4 @@
-import { useConnections } from '@/hooks/queries/useMemberData';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
 import { useNavigate } from 'react-router-dom';
 import { useLikes } from './hooks/useLikes';
 import Likes from './components/Likes';

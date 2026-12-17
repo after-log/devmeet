@@ -1,10 +1,10 @@
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useLocalPasswordLogin } from '@/hooks/queries/session/useLocalPasswordLogin';
 import { useDemoStore } from '@/stores/demo';
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import SocialButtons from '@/components/SocialButtons';
 import { FormErrors } from '@/components/ui/form-errors';
-import { useLocalPasswordLogin } from '@/hooks/queries/useLocalPasswordLogin';
 import { setFormError } from '@/hooks/setFormError';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { api } from '@/lib/api';

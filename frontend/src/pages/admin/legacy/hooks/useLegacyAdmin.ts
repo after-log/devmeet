@@ -1,5 +1,5 @@
-import { queryKeys, mutationKeys } from '@/lib/query-keys';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { queryKeys } from '@/lib/query-keys';
+import { useQuery } from '@tanstack/react-query';
 import { request } from '@/lib/api';
 type Dashboard = {
   counts: Record<string, number>;
@@ -20,23 +20,10 @@ type Dashboard = {
   pool: { role: string; count: number }[];
 };
 export const useLegacyAdmin = (page: number, enabled: boolean) => {
-  const client = useQueryClient();
   const query = useQuery({
     queryKey: queryKeys.admin.legacy(page).queryKey,
     queryFn: () => request<Dashboard>('/admin?page=' + page),
     enabled,
   });
-  const mutation = useMutation({
-    mutationKey: mutationKeys.admin.legacyUpdate.mutationKey,
-    mutationFn: ({ path, body }: { path: string; body: unknown }) =>
-      request(path, 'PUT', body),
-    onSuccess: () =>
-      client.invalidateQueries({ queryKey: queryKeys.admin._def }),
-  });
-  return {
-    data: query.data,
-    error: query.error?.message ?? '',
-    busy: mutation.isPending,
-    act: (path: string, body: unknown) => mutation.mutateAsync({ path, body }),
-  };
+  return { data: query.data, error: query.error?.message ?? '' };
 };

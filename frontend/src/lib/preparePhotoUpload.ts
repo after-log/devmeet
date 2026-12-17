@@ -1,6 +1,3 @@
-import { mutationKeys } from '@/lib/query-keys';
-import { useMutation } from '@tanstack/react-query';
-import { api } from '@/lib/api';
 import { parseForm } from '@/validation/forms';
 import { photoFileSchema, photoDimensionsSchema } from '@/validation/profile';
 
@@ -37,10 +34,3 @@ export async function preparePhotoUpload(file: File) {
   form.append('file', blob, 'profile.jpg');
   return form;
 }
-
-export const usePhotoUpload = (owner: string | undefined) => {
-  return useMutation({
-    mutationKey: mutationKeys.member.photo(owner).mutationKey,
-    mutationFn: async (file: File) => api.photo(await preparePhotoUpload(file)),
-  });
-};

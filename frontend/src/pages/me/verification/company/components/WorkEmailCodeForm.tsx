@@ -1,8 +1,8 @@
+import { useVerifyWorkEmail } from '../hooks/useVerifyWorkEmail';
 import { useRef } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { workEmailCodeSchema } from '@/validation/companyEmail';
 import { formErrorMessage } from '@/validation/forms';
-import { useWorkEmailMutations } from '../hooks/useWorkEmail';
 import type { WorkEmailStatus } from '@/lib/workEmail';
 import { FormErrors } from '@/components/ui/form-errors';
 
@@ -20,10 +20,10 @@ export default function WorkEmailCodeForm({
   disabled: boolean;
   onBusyChange: (busy: boolean) => void;
   onComplete: (status: WorkEmailStatus) => void;
-  onRefresh: (status: WorkEmailStatus) => void;
+  onRefresh: () => Promise<unknown>;
   onError: (message: string) => void;
 }) {
-  const emailMutations = useWorkEmailMutations();
+  const { mutateAsync: verify } = useVerifyWorkEmail();
   const form = useSchemaForm(workEmailCodeSchema, {
     defaultValues: { code: '' },
   });
@@ -35,11 +35,11 @@ export default function WorkEmailCodeForm({
     onBusyChange(true);
     onError('');
     try {
-      onComplete(await emailMutations.verify(input));
+      onComplete(await verify(input));
     } catch (error) {
       onError(formErrorMessage(error));
       try {
-        onRefresh(await emailMutations.refresh());
+        await onRefresh();
       } catch {
         /* Preserve verification error. */
       }

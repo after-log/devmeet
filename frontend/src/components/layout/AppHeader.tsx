@@ -1,6 +1,6 @@
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { usePerson } from '@/hooks/queries/recommendation/usePerson';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
-import { usePerson } from '@/hooks/queries/useMemberData';
 import SafetyDialog from '@/components/dialogs/SafetyDialog';
 import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, Ellipsis } from 'lucide-react';

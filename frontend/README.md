@@ -243,14 +243,15 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 페이지 전용 훅은 해당 페이지의 `hooks/`에 둡니다. 예를 들어 회사 이메일 인증은
 `src/pages/me/verification/company/hooks/`, 관리자 매칭 설정은 `src/pages/admin/matching/hooks/`에서 찾을 수 있습니다.
 채팅 목록과 상세가 공유하는 `useChatRooms`는 `src/pages/chat/hooks/`에, 상세 화면에서만 쓰는
-`useChatActions`는 `src/pages/chat/detail/hooks/`에 둡니다. 앱 전반에서 쓰는 쿼리 훅은 `src/hooks/queries/`에 둡니다.
+`useSendMessage`, `useLoadOlderMessages`는 `src/pages/chat/detail/hooks/`에 둡니다. 앱 전반에서 쓰는 쿼리 훅은 `src/hooks/queries/`에 둡니다.
+공개 커스텀 훅은 파일명과 훅 이름을 맞춰 한 파일에 하나씩 둡니다.
 조회는 `useQuery`/`useQueries`, 변경은 `useMutation`으로 처리합니다.
 프로필, 차단, 관리자 승인 및 매칭 프리셋 저장 후 관련 쿼리를 무효화해 화면을 갱신합니다.
 
 - `useMemberSession`: 세션과 추천·연결 조회, 초기 진입 준비 및 30초 갱신
-- `useProfileMutations`, `useSafetyMutations`: 프로필·가치관·사진, 차단·신고
-- `useWorkEmail`, `useWorkEmailMutations`, `useSocialAuth`, `useRecovery`: 인증
-- `useChatRooms`, `useChatActions`: 대화 조회·전송·이전 기록, SSE 갱신과 메시지 중복 병합
+- `useSaveProfile`, `useUpdateProfileField`, `useSaveValues`, `usePhotoUpload`, `useBlock`, `useReport`: 프로필·가치관·사진, 차단·신고
+- `useWorkEmail`, `useRequestWorkEmail`, `useVerifyWorkEmail`, `useRequestCompanyReview`, `useSocialProviders`, `useLinkProvider`, `useRecovery`: 인증
+- `useChatRooms`, `useSendMessage`, `useLoadOlderMessages`: 대화 조회·전송·이전 기록, SSE 갱신과 메시지 중복 병합
 - 관리자 `hooks`: 세션, 회원/신고/문항, 통계, 기업 인증, 매칭 설정
 
 쿼리 키는 `member`, `admin`, `public` 영역을 구분하며 회원 데이터에는 회원 ID를 포함합니다.
@@ -259,7 +260,7 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 세션은 `sessionQuery`, 추천과 연결은 계정별 `memberSnapshotQuery`에서 관리합니다.
 화면은 `useSessionUser`, `useMemberId`, `useRecommendations`, `useConnections`, `usePerson`으로 필요한 데이터만 구독합니다.
 Zustand는 둘러보기 데이터, 온보딩 초안과 단계, 추천 카드 위치, 채팅 기록 병합과 읽음 상태를 관리합니다.
-API 함수는 서버 요청만 정의합니다. 프로필 기본값·필드 정리는 `useProfileMutations`, 사진 검증·리사이즈·JPEG 변환·FormData 생성은 `usePhotoUpload`에서 처리합니다.
+API 함수는 서버 요청만 정의합니다. 프로필 기본값·필드 정리는 `useSaveProfile`, `useUpdateProfileField`, 사진 검증·리사이즈·JPEG 변환·FormData 생성은 `src/lib/preparePhotoUpload.ts`에서 처리합니다.
 Axios 인터셉터는 공통 통신 검증을 담당하고, 조회 주기와 캐시 갱신은 훅에서 관리합니다.
 
 `@lukemorales/query-key-factory`의 `createQueryKeys`, `createMutationKeys`, `mergeQueryKeys`로

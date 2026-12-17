@@ -1,9 +1,9 @@
+import { useRequestCompanyReview } from '../hooks/useRequestCompanyReview';
 import { useRef } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
 import { companyEmailReviewSchema } from '@/validation/companyEmail';
 import { FormErrors } from '@/components/ui/form-errors';
-import { useWorkEmailMutations } from '../hooks/useWorkEmail';
 import type { WorkEmailStatus } from '@/lib/workEmail';
 
 export default function CompanyEmailReviewForm({
@@ -17,7 +17,7 @@ export default function CompanyEmailReviewForm({
   disabled: boolean;
   onBusyChange: (busy: boolean) => void;
 }) {
-  const emailMutations = useWorkEmailMutations();
+  const { mutateAsync: review } = useRequestCompanyReview();
   const form = useSchemaForm(companyEmailReviewSchema, {
     defaultValues: {
       company: status.companyReview?.company ?? status.verified?.company ?? '',
@@ -33,7 +33,7 @@ export default function CompanyEmailReviewForm({
     onBusyChange(true);
     form.clearErrors('root');
     try {
-      onComplete(await emailMutations.review(input));
+      onComplete(await review(input));
     } catch (error) {
       setFormError(form.setError, error);
     } finally {

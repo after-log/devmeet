@@ -2,12 +2,12 @@ import { mutationKeys } from '@/lib/query-keys';
 import { useMutation } from '@tanstack/react-query';
 import { useDemoStore } from '@/stores/demo';
 import { api } from '@/lib/api';
-import { endMemberSession, queryClient } from '@/lib/query-client';
+import { queryClient } from '@/lib/query-client';
 import { memberSnapshotQuery, sessionQuery } from '@/lib/member-queries';
 import type { Person } from '@/types';
 
-export const useMemberActions = () => {
-  const like = useMutation({
+export const useLike = () =>
+  useMutation({
     mutationKey: mutationKeys.member.like.mutationKey,
     mutationFn: async (person: Person) => {
       const demo = useDemoStore.getState();
@@ -26,14 +26,3 @@ export const useMemberActions = () => {
       return matched;
     },
   });
-  const logout = useMutation({
-    mutationKey: mutationKeys.member.logout.mutationKey,
-    mutationFn: async () => {
-      const { demo, exitDemo } = useDemoStore.getState();
-      if (demo) return exitDemo();
-      await api.logout();
-      await endMemberSession();
-    },
-  });
-  return { like: like.mutateAsync, logout: logout.mutateAsync };
-};

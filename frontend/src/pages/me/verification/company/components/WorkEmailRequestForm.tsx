@@ -1,8 +1,8 @@
+import { useRequestWorkEmail } from '../hooks/useRequestWorkEmail';
 import { useRef } from 'react';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
 import { workEmailRequestSchema } from '@/validation/companyEmail';
-import { useWorkEmailMutations } from '../hooks/useWorkEmail';
 import type { WorkEmailStatus } from '@/lib/workEmail';
 import { FormErrors } from '@/components/ui/form-errors';
 
@@ -19,7 +19,7 @@ export default function WorkEmailRequestForm({
   onBusyChange: (busy: boolean) => void;
   onComplete: (status: WorkEmailStatus) => void;
 }) {
-  const emailMutations = useWorkEmailMutations();
+  const { mutateAsync: send } = useRequestWorkEmail();
   const form = useSchemaForm(workEmailRequestSchema, {
     values: {
       company: status.pending?.company ?? status.verified?.company ?? '',
@@ -34,7 +34,7 @@ export default function WorkEmailRequestForm({
     onBusyChange(true);
     form.clearErrors('root');
     try {
-      onComplete(await emailMutations.send(input));
+      onComplete(await send(input));
     } catch (error) {
       setFormError(form.setError, error);
     } finally {

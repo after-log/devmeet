@@ -1,8 +1,10 @@
-import { useSocialAuth } from '@/hooks/queries/useSocialAuth';
+import { useSocialProviders } from '@/hooks/queries/session/useSocialProviders';
+import { useLinkProvider } from '@/hooks/queries/session/useLinkProvider';
 import { toast } from 'sonner';
 
 export default function SocialButtons({ link = false }: { link?: boolean }) {
-  const { providers, error, link: linkProvider } = useSocialAuth();
+  const { data: providers, error } = useSocialProviders();
+  const { mutateAsync: linkProvider } = useLinkProvider();
   const connect = async (provider: 'github' | 'kakao') => {
     try {
       const url = link
@@ -51,7 +53,7 @@ export default function SocialButtons({ link = false }: { link?: boolean }) {
       )}
       {error && (
         <p role="alert" className="text-xs text-danger">
-          {error}
+          {error.message}
         </p>
       )}
     </div>

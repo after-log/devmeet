@@ -1,11 +1,9 @@
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
+import { usePerson } from '@/hooks/queries/recommendation/usePerson';
 import { useShallow } from 'zustand/react/shallow';
-import {
-  useConnections,
-  usePerson,
-  useRecommendations,
-} from '@/hooks/queries/useMemberData';
 import { useDemoStore } from '@/stores/demo';
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
 import { reasonFor } from '@/lib/reason-for';
 import { ArrowRight } from 'lucide-react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';

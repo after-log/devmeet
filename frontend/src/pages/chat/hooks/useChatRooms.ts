@@ -1,7 +1,7 @@
+import { useMemberId } from '@/hooks/queries/session/useMemberId';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
 import { useShallow } from 'zustand/react/shallow';
-import { useConnections } from '@/hooks/queries/useMemberData';
 import { useDemoStore } from '@/stores/demo';
-import { useMemberId } from '@/hooks/queries/useMemberSession';
 import { useQueries } from '@tanstack/react-query';
 import { messagesQuery } from '@/lib/member-queries';
 import { useEffect } from 'react';

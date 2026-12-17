@@ -1,12 +1,12 @@
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useLocalPasswordLogin } from '@/hooks/queries/session/useLocalPasswordLogin';
+import { useLogout } from '@/hooks/queries/session/useLogout';
 import { useDemoStore } from '@/stores/demo';
-import { useMemberActions } from '@/hooks/queries/useMemberActions';
 import SocialDialog from './components/SocialDialog';
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import SocialButtons from '@/components/SocialButtons';
 import PageScene, { type SceneName } from '@/components/pixel/PageScene';
-import { useLocalPasswordLogin } from '@/hooks/queries/useLocalPasswordLogin';
 
 const secondaryAction =
   'inline-flex min-h-10 items-center rounded-sm text-xs text-fg-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-point';
@@ -200,7 +200,7 @@ const IntroSlides = () => {
 /** 로그인했지만 프로필이 없는 회원: 예전 첫 화면 그대로 이어서 만들기·로그아웃을 보여 준다 */
 const SignedUpWelcome = () => {
   const navigate = useNavigate();
-  const { logout } = useMemberActions();
+  const { mutateAsync: logout } = useLogout();
   return (
     <>
       <h2 className="onboard-hero">

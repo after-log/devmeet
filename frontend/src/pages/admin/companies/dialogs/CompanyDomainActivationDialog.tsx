@@ -1,6 +1,6 @@
+import { useActivateCompanyDomain } from '../hooks/useActivateCompanyDomain';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyDomainActivationSchema } from '@/validation/companyEmail';
-import { useCompanyEmailMutations } from '../hooks/useCompanyEmailMutations';
 import type { CompanyEmailDomain } from '../../types';
 import CompanyEmailActionDialog, {
   type CompanyEmailDialogCallbacks,
@@ -10,7 +10,7 @@ export default function CompanyDomainActivationDialog({
   domain,
   ...callbacks
 }: CompanyEmailDialogCallbacks & { domain: CompanyEmailDomain }) {
-  const companyMutations = useCompanyEmailMutations();
+  const { mutateAsync: activate } = useActivateCompanyDomain();
   const form = useSchemaForm(companyDomainActivationSchema, {
     defaultValues: { active: !domain.active, note: '' },
   });
@@ -24,7 +24,11 @@ export default function CompanyDomainActivationDialog({
       danger={domain.active}
       form={form}
       onSubmit={(input) =>
-        companyMutations.activate(domain.domain, input.active, input.note)
+        activate({
+          domain: domain.domain,
+          active: input.active,
+          note: input.note,
+        })
       }
     >
       <p className="mb-3! text-base font-semibold">

@@ -1,6 +1,7 @@
-import { usePerson, useRecommendations } from '@/hooks/queries/useMemberData';
-import { useRecommendationCarousel } from '@/pages/today/stores/carousel';
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
+import { usePerson } from '@/hooks/queries/recommendation/usePerson';
+import { useRecommendationCarousel } from '@/pages/today/hooks/useRecommendationCarousel';
 import { reasonFor } from '@/lib/reason-for';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';

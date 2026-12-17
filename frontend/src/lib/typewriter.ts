@@ -1,8 +1,6 @@
 // 화면 안의 라벨 → 제목 → 본문을 한글 자모 조합 방식(ㅇ → 오 → 오늘)으로 타이핑한다.
 // 두꺼운 포인트 컬러 블록 커서가 따라오다 끝나면 사라진다.
 // React가 관리하는 DOM 노드를 바꾸지 않도록 텍스트 노드의 nodeValue만 바꾸고, 커서는 body에 떠 있는 별도 요소로 그린다.
-import { useEffect } from 'react';
-import { prefersReducedMotion } from './pixel';
 
 /** 타이핑할 요소. 순서는 화면에 나온 순서(DOM 순서)를 따른다. */
 const TARGETS = [
@@ -182,52 +180,3 @@ function remember(seen: Set<string>) {
     // 저장 공간이 없으면 이번 방문 동안만 기억한다
   }
 }
-
-/**
- * main 안에 새 문구(라벨·제목·본문)가 나타나면 타이핑한다. 화면이 바뀌거나, 같은 화면에서
- * 데이터를 불러와 새 문구가 생겨도 동작한다. 이미 타이핑한 문구는 세션 동안 다시 타이핑하지 않는다.
- * 모션 줄이기 설정이면 재생하지 않는다.
- */
-export const useRouteTyping = (
-  key: string,
-  ready: boolean,
-  getRoot: () => Element | null,
-) => {
-  useEffect(() => {
-    if (!ready || prefersReducedMotion()) return;
-    const root = getRoot();
-    if (!root) return;
-    const controller = new AbortController();
-    let typing = false;
-    let timer = 0;
-    const check = () => {
-      clearTimeout(timer);
-      // 데이터가 그려진 직후에 확인한다 (보이지 않는 탭에서도 멈추지 않도록 rAF 대신 타이머)
-      timer = window.setTimeout(() => {
-        if (typing || controller.signal.aborted) return;
-        typing = true;
-        typeIn(root, controller.signal)
-          .catch((err) => {
-            if ((err as Error).name !== 'AbortError') console.error(err);
-          })
-          .finally(() => {
-            typing = false;
-          });
-      }, 16);
-    };
-    const observer = new MutationObserver(() => {
-      if (!typing) check();
-    });
-    observer.observe(root, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-    });
-    check();
-    return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [key, ready, getRoot]);
-};

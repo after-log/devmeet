@@ -1,6 +1,6 @@
+import { useReviewCompanyEmail } from '../hooks/useReviewCompanyEmail';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyEmailDecisionSchema } from '@/validation/companyEmail';
-import { useCompanyEmailMutations } from '../hooks/useCompanyEmailMutations';
 import { canReviewCompanyEmail } from '../../companyEmail';
 import type { CompanyEmailRequest } from '../../types';
 import { Field } from '../../components/AdminUI';
@@ -13,7 +13,7 @@ export default function CompanyEmailReviewDialog({
   request,
   ...callbacks
 }: CompanyEmailDialogCallbacks & { request: CompanyEmailRequest }) {
-  const companyMutations = useCompanyEmailMutations();
+  const { mutateAsync: review } = useReviewCompanyEmail();
   const form = useSchemaForm(companyEmailDecisionSchema, {
     defaultValues: { status: 'APPROVED', scope: 'MEMBER', note: '' },
   });
@@ -31,9 +31,7 @@ export default function CompanyEmailReviewDialog({
       submitLabel={decision === 'APPROVED' ? '승인' : '반려'}
       form={form}
       onSubmit={
-        canReview
-          ? (input) => companyMutations.review(request.id, input)
-          : undefined
+        canReview ? (input) => review({ id: request.id, input }) : undefined
       }
     >
       <CompanyEmailRequestDetails request={request} />

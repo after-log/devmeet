@@ -1,8 +1,6 @@
-import {
-  refreshMember,
-  useRecommendations,
-} from '@/hooks/queries/useMemberData';
-import { useRecommendationCarousel } from '@/pages/today/stores/carousel';
+import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
+import { useRecommendationCarousel } from './hooks/useRecommendationCarousel';
+import { refreshMember } from '@/lib/refreshMember';
 import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { SlidersHorizontal } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';

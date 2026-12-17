@@ -1,6 +1,5 @@
 // 픽셀 인터랙션 공용 도구. 색은 style.css의 다크 테마 토큰에서 읽는다.
 // 움직임은 계단식(프레임 단위)으로만 그리고, 모션 줄이기 설정이면 끝 상태만 보여 준다.
-import { useEffect, useState } from 'react';
 
 export type Palette = Record<
   'b' | 'g' | 'p' | 'o' | 'f' | 'k' | 's' | 'l',
@@ -25,17 +24,6 @@ export const palette = (): Palette => {
 export const prefersReducedMotion = () =>
   typeof matchMedia !== 'undefined' &&
   matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export const useReducedMotion = () => {
-  const [reduce, setReduce] = useState(prefersReducedMotion);
-  useEffect(() => {
-    const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    const on = () => setReduce(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduce;
-};
 
 /** 취소 가능한 대기. 화면이 바뀌면 AbortSignal로 남은 프레임을 멈춘다. */
 export const frame = (ms: number, signal: AbortSignal) =>

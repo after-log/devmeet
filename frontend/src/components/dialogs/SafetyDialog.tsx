@@ -1,9 +1,9 @@
+import { useBlock } from '@/hooks/queries/safety/useBlock';
 import { useDemoStore } from '@/stores/demo';
 import { useState, type ReactElement } from 'react';
 import ReportForm from './ReportForm';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { useSafetyMutations } from '@/hooks/queries/useSafety';
 import {
   Dialog,
   DialogContent,
@@ -21,14 +21,14 @@ const SafetyMenu = ({
   close: () => void;
   onReport: () => void;
 }) => {
-  const safety = useSafetyMutations();
+  const { mutateAsync: changeBlock } = useBlock();
   const navigate = useNavigate();
   const block = async () => {
     try {
       const { demo, demoBlock } = useDemoStore.getState();
       if (demo) demoBlock(id);
       else {
-        await safety.block(id);
+        await changeBlock({ id });
       }
       close();
       navigate('/chat');

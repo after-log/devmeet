@@ -1,8 +1,9 @@
-import { useMemberId } from '@/hooks/queries/useMemberSession';
+import { useMemberId } from '@/hooks/queries/session/useMemberId';
+import { useSendMessage } from './hooks/useSendMessage';
+import { useLoadOlderMessages } from './hooks/useLoadOlderMessages';
 import { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { chatKey, useChatsStore } from '@/stores/chats';
-import { useChatActions } from './hooks/useChatActions';
 import { useChatRooms } from '../hooks/useChatRooms';
 import ChatThread from './components/ChatThread';
 
@@ -11,7 +12,8 @@ const ChatPage = () => {
   const { rooms, profiles, error, loading } = useChatRooms(profileId);
   const room = rooms.find((room) => room.profileId === profileId);
   const profile = profiles.find((profile) => profile.id === profileId);
-  const { sendMessage, loadOlder } = useChatActions(profileId ?? '');
+  const { mutateAsync: sendMessage } = useSendMessage(profileId ?? '');
+  const { mutateAsync: loadOlder } = useLoadOlderMessages(profileId ?? '');
   const owner = useMemberId();
   const cursor = useChatsStore((s) =>
     owner && profileId ? s.cursors[chatKey(owner, profileId)] : null,

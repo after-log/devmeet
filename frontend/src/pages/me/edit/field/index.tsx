@@ -1,4 +1,6 @@
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useUpdateProfileField } from '@/hooks/queries/profile/useUpdateProfileField';
+import { usePhotoUpload } from '@/hooks/queries/profile/usePhotoUpload';
 import { useDemoStore } from '@/stores/demo';
 import { useState, type FormEvent } from 'react';
 import {
@@ -12,7 +14,6 @@ import ProfilePhotoFields from '@/components/ProfilePhotoFields';
 import { ChoiceGroup } from '@/components/ui/choice-group';
 import { Select } from '@/components/ui/select';
 import { REGIONS, splitLocation } from '@/data/options';
-import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
 import type { EditableProfileField, Profile } from '@/types';
 import { formErrorMessage } from '@/validation/forms';
 import {
@@ -31,7 +32,8 @@ function ProfileFieldForm({
   photoReviewReason?: string;
 }) {
   const config = profileEditFields[field];
-  const { updateProfileField, photo } = useProfileMutations();
+  const { mutateAsync: updateProfileField } = useUpdateProfileField();
+  const { mutateAsync: photo } = usePhotoUpload();
   const navigate = useNavigate();
   const { state } = useLocation();
   const fixedPreference =

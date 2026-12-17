@@ -1,5 +1,8 @@
+import { useCreateMatchingPreset } from './useCreateMatchingPreset';
+import { useEditMatchingPreset } from './useEditMatchingPreset';
+import { useDeleteMatchingPreset } from './useDeleteMatchingPreset';
+import { useActivateMatchingPreset } from './useActivateMatchingPreset';
 import { useRef, useState } from 'react';
-import { useMatchingMutations } from './useMatchingMutations';
 import {
   createMatchingPresetDraft,
   isMatchingPresetDraftValid,
@@ -12,7 +15,11 @@ const useMatchingPresetDialogs = ({
   data,
   setNotice,
 }: ReturnType<typeof useMatchingSettings>) => {
-  const mutations = useMatchingMutations();
+  const { mutateAsync: create } = useCreateMatchingPreset();
+  const { mutateAsync: edit } = useEditMatchingPreset();
+  const { mutateAsync: remove } = useDeleteMatchingPreset();
+  const { mutateAsync: activate } = useActivateMatchingPreset();
+
   const [draft, setDraft] = useState<MatchingPresetDraft>(
     createMatchingPresetDraft,
   );
@@ -58,8 +65,8 @@ const useMatchingPresetDialogs = ({
     setNotice('');
     try {
       const saved = editingPreset
-        ? await mutations.edit({ id: editingPreset.id, draft: input })
-        : await mutations.create(input);
+        ? await edit({ id: editingPreset.id, draft: input })
+        : await create(input);
       setDraft(createMatchingPresetDraft());
       setSelectedPresetId(saved.id);
       setWorkspace('select');
@@ -95,7 +102,7 @@ const useMatchingPresetDialogs = ({
     setNotice('');
     try {
       if (action === 'delete') {
-        await mutations.remove(preset.id);
+        await remove(preset.id);
         if (draft.baseId === preset.id) setDraft(createMatchingPresetDraft());
         if (selectedPresetId === preset.id)
           setSelectedPresetId(data?.activeId ?? '');
@@ -103,7 +110,7 @@ const useMatchingPresetDialogs = ({
           `${preset.name} v${preset.version}을 삭제했어요. 과거 성과 기록은 유지됩니다.`,
         );
       } else {
-        await mutations.activate(preset.id);
+        await activate(preset.id);
         setWorkspace(null);
         setNotice(
           `${preset.name} v${preset.version}을 적용했어요. 이미 배정된 오늘의 추천은 유지됩니다.`,

@@ -1,4 +1,5 @@
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
+import { useUpdateLegacyAdmin } from './hooks/useUpdateLegacyAdmin';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useLegacyAdmin } from './hooks/useLegacyAdmin';
@@ -7,19 +8,15 @@ import { toast } from 'sonner';
 const AdminPage = () => {
   const user = useSessionUser();
   const [page, setPage] = useState(0);
-  const {
-    data,
-    error,
-    busy,
-    act: saveAction,
-  } = useLegacyAdmin(page, !!user?.admin);
+  const { data, error } = useLegacyAdmin(page, !!user?.admin);
+  const { isPending: busy, mutateAsync: saveAction } = useUpdateLegacyAdmin();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [target, setTarget] = useState('');
   const [suspensionReason, setSuspensionReason] = useState('');
   if (!user?.admin) return <Navigate to="/" replace />;
   const act = async (path: string, body: unknown) => {
     try {
-      await saveAction(path, body);
+      await saveAction({ path, body });
       toast('처리했어요.');
     } catch (err) {
       toast((err as Error).message);

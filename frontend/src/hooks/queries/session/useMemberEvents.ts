@@ -1,6 +1,6 @@
+import { useMemberId } from '@/hooks/queries/session/useMemberId';
+import { refreshMember } from '@/lib/refreshMember';
 import { useDemoStore } from '@/stores/demo';
-import { refreshMember } from '@/hooks/queries/useMemberData';
-import { useMemberId } from '@/hooks/queries/useMemberSession';
 import { useEffect } from 'react';
 import { useChatsStore } from '@/stores/chats';
 

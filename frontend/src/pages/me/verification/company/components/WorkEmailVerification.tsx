@@ -1,17 +1,12 @@
-import { useEffect, useState } from 'react';
 import { useWorkEmail } from '../hooks/useWorkEmail';
+import { useEffect, useState } from 'react';
 
 import CompanyEmailReviewForm from './CompanyEmailReviewForm';
 import WorkEmailRequestForm from './WorkEmailRequestForm';
 import WorkEmailCodeForm from './WorkEmailCodeForm';
 
 export default function WorkEmailVerification() {
-  const {
-    data: status,
-    setStatus,
-    refetch,
-    error: queryError,
-  } = useWorkEmail();
+  const { data: status, refetch, error: queryError } = useWorkEmail();
   const [busy, setBusy] = useState(false);
   const [formError, setError] = useState('');
   const error = formError || queryError?.message || '';
@@ -132,7 +127,6 @@ export default function WorkEmailVerification() {
           disabled={busy}
           onBusyChange={setBusy}
           onComplete={(next) => {
-            setStatus(next);
             setOpenForm('closed');
             setNotice(
               next.companyReview?.status === 'APPROVED'
@@ -164,8 +158,7 @@ export default function WorkEmailVerification() {
             disabled={busy}
             resendSeconds={resendSeconds}
             onBusyChange={setBusy}
-            onComplete={(next) => {
-              setStatus(next);
+            onComplete={() => {
               setNow(Date.now());
               setError('');
               setNotice('인증번호를 보냈어요. 10분 안에 입력해 주세요.');
@@ -178,10 +171,9 @@ export default function WorkEmailVerification() {
               expired={expired}
               disabled={busy}
               onBusyChange={setBusy}
-              onRefresh={setStatus}
+              onRefresh={refetch}
               onError={setError}
-              onComplete={(next) => {
-                setStatus(next);
+              onComplete={() => {
                 setOpenForm('closed');
                 setError('');
                 setNotice(

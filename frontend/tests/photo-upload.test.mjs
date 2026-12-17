@@ -4,7 +4,7 @@ import { loadTypeScript } from './helpers/load-typescript.mjs';
 import { mockClient } from './helpers/mock-axios.mjs';
 
 const { preparePhotoUpload } = await loadTypeScript(
-  new URL('../src/hooks/queries/usePhotoUpload.ts', import.meta.url),
+  new URL('../src/lib/preparePhotoUpload.ts', import.meta.url),
 );
 
 function stubGlobal(t, name, value) {

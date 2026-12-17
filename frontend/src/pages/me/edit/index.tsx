@@ -1,4 +1,4 @@
-import { useSessionUser } from '@/hooks/queries/useMemberSession';
+import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
 import { useDemoStore } from '@/stores/demo';
 import { ChevronRight } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';

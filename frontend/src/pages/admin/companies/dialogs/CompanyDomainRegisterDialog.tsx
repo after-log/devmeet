@@ -1,6 +1,6 @@
+import { useRegisterCompanyDomain } from '../hooks/useRegisterCompanyDomain';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyDomainRegistrationSchema } from '@/validation/companyEmail';
-import { useCompanyEmailMutations } from '../hooks/useCompanyEmailMutations';
 import { Field } from '../../components/AdminUI';
 import CompanyEmailActionDialog, {
   type CompanyEmailDialogCallbacks,
@@ -9,7 +9,7 @@ import CompanyEmailActionDialog, {
 export default function CompanyDomainRegisterDialog(
   callbacks: CompanyEmailDialogCallbacks,
 ) {
-  const companyMutations = useCompanyEmailMutations();
+  const { mutateAsync: register } = useRegisterCompanyDomain();
   const form = useSchemaForm(companyDomainRegistrationSchema, {
     defaultValues: { company: '', domain: '', website: '', note: '' },
   });
@@ -22,7 +22,7 @@ export default function CompanyDomainRegisterDialog(
       description="회사와 도메인의 관계를 직접 확인한 결과를 기록해 주세요."
       submitLabel="도메인 승인 및 등록"
       form={form}
-      onSubmit={(input) => companyMutations.register(input)}
+      onSubmit={(input) => register(input)}
     >
       <Field label="회사명">
         <input

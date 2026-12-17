@@ -1,5 +1,5 @@
-import { useMemberId } from '@/hooks/queries/useMemberSession';
-import { useConnections } from '@/hooks/queries/useMemberData';
+import { useMemberId } from '@/hooks/queries/session/useMemberId';
+import { useConnections } from '@/hooks/queries/connection/useConnections';
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Heart, House, MessageCircle, User } from 'lucide-react';
