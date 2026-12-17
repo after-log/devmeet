@@ -1,5 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { frame, palette, play, prefersReducedMotion, sprite } from '@/lib/pixel';
+import {
+  frame,
+  palette,
+  play,
+  prefersReducedMotion,
+  sprite,
+} from '@/lib/pixel';
 
 /** 오른쪽 위로 향하는 종이비행기: 밝은 윗날개(f) · 접힌 선(k) · 파란 아랫날개(b) */
 export const PLANE = [
@@ -53,6 +59,14 @@ const PixelPlane = ({ trigger }: { trigger: number }) => {
       ctx.clearRect(0, 0, W, H);
     });
   }, [trigger]);
-  return <canvas ref={canvas} className="pixel-plane" width={W} height={H} aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvas}
+      className="pixel-plane"
+      width={W}
+      height={H}
+      aria-hidden="true"
+    />
+  );
 };
 export default PixelPlane;

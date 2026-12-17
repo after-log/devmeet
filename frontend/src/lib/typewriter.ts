@@ -35,7 +35,8 @@ export const hangulSteps = (ch: string) => {
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
-    if (signal.aborted) return reject(new DOMException('aborted', 'AbortError'));
+    if (signal.aborted)
+      return reject(new DOMException('aborted', 'AbortError'));
     const id = setTimeout(resolve, ms);
     signal.addEventListener('abort', () => {
       clearTimeout(id);
@@ -92,7 +93,11 @@ const placeCaret = (caret: HTMLElement, node: Text, el: Element) => {
  * root 안의 대상 요소를 순서대로 타이핑한다. 시작할 때 모두 비우고(높이는 유지해 화면이 밀리지 않게),
  * 하나씩 채운다. 중간에 취소되면 원래 글자를 즉시 되돌린다.
  */
-export async function typeIn(root: Element, signal: AbortSignal, seen = played) {
+export async function typeIn(
+  root: Element,
+  signal: AbortSignal,
+  seen = played,
+) {
   const targets = [...root.querySelectorAll(TARGETS)].filter((el) => {
     if (el.closest(SKIP) || !textNodes(el).length) return false;
     const text = el.textContent?.trim() ?? '';
@@ -106,7 +111,8 @@ export async function typeIn(root: Element, signal: AbortSignal, seen = played) 
     const nodes = textNodes(el);
     const original = nodes.map((n) => n.nodeValue ?? '');
     const minHeight = (el as HTMLElement).style.minHeight;
-    (el as HTMLElement).style.minHeight = `${el.getBoundingClientRect().height}px`;
+    (el as HTMLElement).style.minHeight =
+      `${el.getBoundingClientRect().height}px`;
     return { el: el as HTMLElement, nodes, original, minHeight };
   });
   // 우리가 마지막으로 쓴 값. React가 그사이 다른 값으로 바꾼 노드는 되돌리지 않는다
@@ -118,7 +124,8 @@ export async function typeIn(root: Element, signal: AbortSignal, seen = played) 
   const restore = () =>
     jobs.forEach((j) => {
       j.nodes.forEach((n, i) => {
-        if (n.isConnected && n.nodeValue === written.get(n)) n.nodeValue = j.original[i];
+        if (n.isConnected && n.nodeValue === written.get(n))
+          n.nodeValue = j.original[i];
       });
       j.el.style.minHeight = j.minHeight;
     });
@@ -161,7 +168,9 @@ export async function typeIn(root: Element, signal: AbortSignal, seen = played) 
 const STORE = 'devmeet.typed';
 const played: Set<string> = (() => {
   try {
-    return new Set(JSON.parse(sessionStorage.getItem(STORE) ?? '[]') as string[]);
+    return new Set(
+      JSON.parse(sessionStorage.getItem(STORE) ?? '[]') as string[],
+    );
   } catch {
     return new Set<string>();
   }
@@ -179,7 +188,11 @@ function remember(seen: Set<string>) {
  * 데이터를 불러와 새 문구가 생겨도 동작한다. 이미 타이핑한 문구는 세션 동안 다시 타이핑하지 않는다.
  * 모션 줄이기 설정이면 재생하지 않는다.
  */
-export const useRouteTyping = (key: string, ready: boolean, getRoot: () => Element | null) => {
+export const useRouteTyping = (
+  key: string,
+  ready: boolean,
+  getRoot: () => Element | null,
+) => {
   useEffect(() => {
     if (!ready || prefersReducedMotion()) return;
     const root = getRoot();
@@ -205,7 +218,11 @@ export const useRouteTyping = (key: string, ready: boolean, getRoot: () => Eleme
     const observer = new MutationObserver(() => {
       if (!typing) check();
     });
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
     check();
     return () => {
       observer.disconnect();

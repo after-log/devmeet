@@ -52,14 +52,18 @@ export default function ProfilePhotoFields({
     <>
       {showHint && (
         <p className="mb-4 text-xs text-fg-3">
-          얼굴이 잘 보이는 사진을 3장 이상 올려 주세요. 첫 번째 사진이 대표 사진이에요.
+          얼굴이 잘 보이는 사진을 3장 이상 올려 주세요. 첫 번째 사진이 대표
+          사진이에요.
         </p>
       )}
       {/* 6칸 사진 판: 채운 칸은 사진, 빈 칸은 눌러서 사진 고르기. 앞 3칸은 꼭 채워야 하는 칸 */}
       <div className="photo-grid">
         {photos.map((photo, index) => (
           <div key={photo} className="photo-slot filled">
-            <img src={photo} alt={index === 0 ? '대표 사진' : `등록 사진 ${index + 1}`} />
+            <img
+              src={photo}
+              alt={index === 0 ? '대표 사진' : `등록 사진 ${index + 1}`}
+            />
             {index === 0 ? (
               <span className="photo-badge">대표</span>
             ) : (
@@ -67,7 +71,9 @@ export default function ProfilePhotoFields({
                 type="button"
                 className="photo-make-main"
                 disabled={busy}
-                onClick={() => onChange([photo, ...photos.filter((item) => item !== photo)])}
+                onClick={() =>
+                  onChange([photo, ...photos.filter((item) => item !== photo)])
+                }
               >
                 대표로
               </button>
@@ -89,11 +95,19 @@ export default function ProfilePhotoFields({
           return (
             <label
               key={`empty-${slot}`}
-              className={['photo-slot empty', slot < 3 && 'required', busy && 'busy']
+              className={[
+                'photo-slot empty',
+                slot < 3 && 'required',
+                busy && 'busy',
+              ]
                 .filter(Boolean)
                 .join(' ')}
               htmlFor={first ? inputId : undefined}
-              onClick={first ? undefined : () => document.getElementById(inputId)?.click()}
+              onClick={
+                first
+                  ? undefined
+                  : () => document.getElementById(inputId)?.click()
+              }
               aria-hidden={first ? undefined : true}
             >
               {first && uploading ? (

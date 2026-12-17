@@ -15,9 +15,20 @@ export default function CompanyEmailDialogs({
 }: CompanyEmailDialogCallbacks & { dialog: CompanyEmailDialog | null }) {
   if (!dialog) return null;
   if (dialog.type === 'review')
-    return <CompanyEmailReviewDialog key={dialog.item.id} request={dialog.item} {...callbacks} />;
-  if (dialog.type === 'register') return <CompanyDomainRegisterDialog {...callbacks} />;
+    return (
+      <CompanyEmailReviewDialog
+        key={dialog.item.id}
+        request={dialog.item}
+        {...callbacks}
+      />
+    );
+  if (dialog.type === 'register')
+    return <CompanyDomainRegisterDialog {...callbacks} />;
   return (
-    <CompanyDomainActivationDialog key={dialog.item.domain} domain={dialog.item} {...callbacks} />
+    <CompanyDomainActivationDialog
+      key={dialog.item.domain}
+      domain={dialog.item}
+      {...callbacks}
+    />
   );
 }

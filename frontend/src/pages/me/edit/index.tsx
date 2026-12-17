@@ -2,7 +2,11 @@ import { ChevronRight } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
 import { useApp } from '@/stores/app';
 import type { EditableProfileField, Profile } from '@/types';
-import { isEditableProfileField, profileEditFields, profilePhotos } from './fields';
+import {
+  isEditableProfileField,
+  profileEditFields,
+  profilePhotos,
+} from './fields';
 
 const displayValue = (profile: Profile, field: EditableProfileField) => {
   switch (field) {
@@ -41,7 +45,9 @@ export default function ProfileEditPage() {
               to={`/me/edit/${field}`}
               state={{ fromProfileEdit: true }}
             >
-              <div className="shrink-0 font-medium">{profileEditFields[field].label}</div>
+              <div className="shrink-0 font-medium">
+                {profileEditFields[field].label}
+              </div>
               <span className="flex min-w-0 items-center gap-2 text-right">
                 {field === 'photos' && representativePhoto && (
                   <img

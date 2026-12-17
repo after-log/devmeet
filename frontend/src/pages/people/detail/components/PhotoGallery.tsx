@@ -21,7 +21,10 @@ export default function PhotoGallery({
         alt={`${name} 프로필 사진 ${items.indexOf(current) + 1}`}
       />
       {items.length > 1 && (
-        <div className="flex items-center justify-center gap-1 py-2" aria-label="사진 선택">
+        <div
+          className="flex items-center justify-center gap-1 py-2"
+          aria-label="사진 선택"
+        >
           {items.map((src, index) => (
             <button
               key={src}

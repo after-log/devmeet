@@ -3,7 +3,11 @@ import type { CompanyEmailDirectory } from '../../types';
 import { canReviewCompanyEmail } from '../../companyEmail';
 import { Panel } from '../../components/AdminUI';
 
-export default function CompanyEmailOverview({ data }: { data: CompanyEmailDirectory | null }) {
+export default function CompanyEmailOverview({
+  data,
+}: {
+  data: CompanyEmailDirectory | null;
+}) {
   const cards = [
     {
       label: '표시된 검토 대기',
@@ -30,16 +34,18 @@ export default function CompanyEmailOverview({ data }: { data: CompanyEmailDirec
               </p>
               <p className="mt-2! text-3xl font-semibold">
                 {count}
-                <span className="ml-1 text-sm font-normal text-neutral-500">{unit}</span>
+                <span className="ml-1 text-sm font-normal text-neutral-500">
+                  {unit}
+                </span>
               </p>
             </div>
           </Panel>
         ))}
       </div>
       <p className="mb-5! rounded-lg border border-neutral-200 bg-neutral-100 p-4 text-sm leading-relaxed text-neutral-600">
-        이메일 소유 확인과 기업 인증은 별개입니다. 회원별 승인은 해당 회원에게만 적용됩니다.
-        도메인을 승인하면 같은 도메인의 현재 검토 대기 요청과 이후 이메일 인증에 자동 적용됩니다.
-        공용 메일은 회원별로 승인하세요.
+        이메일 소유 확인과 기업 인증은 별개입니다. 회원별 승인은 해당 회원에게만
+        적용됩니다. 도메인을 승인하면 같은 도메인의 현재 검토 대기 요청과 이후
+        이메일 인증에 자동 적용됩니다. 공용 메일은 회원별로 승인하세요.
       </p>
     </>
   );

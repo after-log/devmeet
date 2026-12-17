@@ -10,7 +10,9 @@ export const useChatRooms = (profileId?: string) => {
   const { connections, demo, user, demoMessages } = useApp();
   const { messages, readAt, receiveLatest } = useChatsStore();
   const ownerId = demo ? 'demo' : (user?.id ?? '');
-  const targets = connections.matches.filter((person) => !profileId || person.id === profileId);
+  const targets = connections.matches.filter(
+    (person) => !profileId || person.id === profileId,
+  );
   const queries = useQueries({
     queries: targets.map((person) => ({
       ...messagesQuery(ownerId, person.id),
@@ -38,7 +40,10 @@ export const useChatRooms = (profileId?: string) => {
       interests: p.tags,
       starter: OPENERS[0],
       unread: list.filter(
-        (m) => m.sender !== user?.id && m.sender !== 'demo-me' && m.created > (readAt[key] ?? 0),
+        (m) =>
+          m.sender !== user?.id &&
+          m.sender !== 'demo-me' &&
+          m.created > (readAt[key] ?? 0),
       ).length,
       messages: list.map((m) => ({
         id: m.id,

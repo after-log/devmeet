@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react';
 import { useMatchingMutations } from './useMatchingMutations';
-import { createMatchingPresetDraft, isMatchingPresetDraftValid } from '../../matchingPresets';
+import {
+  createMatchingPresetDraft,
+  isMatchingPresetDraftValid,
+} from '../../matchingPresets';
 import type { MatchingPreset, MatchingPresetDraft } from '../../types';
 import type useMatchingSettings from './useMatchingSettings';
 
@@ -10,7 +13,9 @@ export default function useMatchingPresetDialogs({
   setNotice,
 }: ReturnType<typeof useMatchingSettings>) {
   const mutations = useMatchingMutations();
-  const [draft, setDraft] = useState<MatchingPresetDraft>(createMatchingPresetDraft);
+  const [draft, setDraft] = useState<MatchingPresetDraft>(
+    createMatchingPresetDraft,
+  );
   const [editingPreset, setEditingPreset] = useState<MatchingPreset>();
   const [busy, setBusy] = useState(false);
   const [workspace, setWorkspace] = useState<'edit' | 'select' | null>(null);
@@ -64,7 +69,9 @@ export default function useMatchingPresetDialogs({
           : `${saved.name} v${saved.version}을 저장했어요. 적용 버튼을 누르면 새 추천부터 사용합니다.`,
       );
     } catch (error) {
-      setWorkspaceError(error instanceof Error ? error.message : '프리셋을 저장하지 못했어요.');
+      setWorkspaceError(
+        error instanceof Error ? error.message : '프리셋을 저장하지 못했어요.',
+      );
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -90,8 +97,11 @@ export default function useMatchingPresetDialogs({
       if (action === 'delete') {
         await mutations.remove(preset.id);
         if (draft.baseId === preset.id) setDraft(createMatchingPresetDraft());
-        if (selectedPresetId === preset.id) setSelectedPresetId(data?.activeId ?? '');
-        setNotice(`${preset.name} v${preset.version}을 삭제했어요. 과거 성과 기록은 유지됩니다.`);
+        if (selectedPresetId === preset.id)
+          setSelectedPresetId(data?.activeId ?? '');
+        setNotice(
+          `${preset.name} v${preset.version}을 삭제했어요. 과거 성과 기록은 유지됩니다.`,
+        );
       } else {
         await mutations.activate(preset.id);
         setWorkspace(null);
@@ -119,7 +129,8 @@ export default function useMatchingPresetDialogs({
   const restoreConfirmationFocus = () => {
     const trigger = dialogTrigger.current;
     if (trigger?.isConnected && !trigger.matches(':disabled')) trigger.focus();
-    else if (workspaceTitle.current?.isConnected) workspaceTitle.current.focus();
+    else if (workspaceTitle.current?.isConnected)
+      workspaceTitle.current.focus();
     else restoreWorkspaceFocus();
   };
   const closeWorkspace = () => {
@@ -129,7 +140,8 @@ export default function useMatchingPresetDialogs({
     if (!inFlight.current) setPending(null);
   };
   const cancelEditor = () => {
-    if (!inFlight.current) setWorkspace(editorFromPicker.current ? 'select' : null);
+    if (!inFlight.current)
+      setWorkspace(editorFromPicker.current ? 'select' : null);
   };
   return {
     draft,

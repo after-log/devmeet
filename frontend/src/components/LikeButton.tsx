@@ -39,7 +39,11 @@ const LikeButton = ({
       <PixelHeartPop trigger={pop} />
       <button
         className={iconOnly ? className : `${className} w-full`}
-        aria-label={iconOnly ? `${person.name}에게 ${sent ? '좋아요 보냈어요' : text}` : undefined}
+        aria-label={
+          iconOnly
+            ? `${person.name}에게 ${sent ? '좋아요 보냈어요' : text}`
+            : undefined
+        }
         disabled={disabled || sent || pending || remaining <= 0}
         aria-busy={pending}
         onClick={async () => {
@@ -61,11 +65,13 @@ const LikeButton = ({
           <PixelLoader iconOnly={iconOnly} />
         ) : sent ? (
           <>
-            <Check className="ico" aria-hidden="true" /> {!iconOnly && '보냈어요'}
+            <Check className="ico" aria-hidden="true" />{' '}
+            {!iconOnly && '보냈어요'}
           </>
         ) : (
           <>
-            <Heart className="ico" fill="currentColor" aria-hidden="true" /> {!iconOnly && text}
+            <Heart className="ico" fill="currentColor" aria-hidden="true" />{' '}
+            {!iconOnly && text}
           </>
         )}
       </button>

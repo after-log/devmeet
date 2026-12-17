@@ -17,7 +17,12 @@ export async function request<T>(
   body?: unknown,
   retry = true,
 ): Promise<T> {
-  const response = await axios.request<T>({ url: path, method, data: body, csrfRetried: !retry });
+  const response = await axios.request<T>({
+    url: path,
+    method,
+    data: body,
+    csrfRetried: !retry,
+  });
   return response.data;
 }
 export const api = {
@@ -27,7 +32,8 @@ export const api = {
   login: (email: string, password: string) =>
     request<{ user: User }>('/login', 'POST', { email, password }),
   logout: () => request<void>('/logout', 'POST'),
-  saveProfile: (input: Partial<Profile>) => request<{ profile: Profile }>('/profile', 'PUT', input),
+  saveProfile: (input: Partial<Profile>) =>
+    request<{ profile: Profile }>('/profile', 'PUT', input),
   updateProfileField: (field: EditableProfileField, value: unknown) =>
     request<{ profile: Profile }>(`/profile/${field}`, 'PATCH', { value }),
   saveValues: (valueAnswers: ValueAnswers) =>
@@ -49,8 +55,11 @@ export const api = {
   blocks: () => request<{ people: Person[] }>('/blocks'),
   person: (id: string) => request<{ person: Person }>('/people/' + id),
   authCapabilities: () =>
-    request<{ email: boolean; localPasswordLogin: boolean }>('/auth/capabilities'),
-  providers: () => request<Record<'github' | 'kakao', boolean>>('/auth/providers'),
+    request<{ email: boolean; localPasswordLogin: boolean }>(
+      '/auth/capabilities',
+    ),
+  providers: () =>
+    request<Record<'github' | 'kakao', boolean>>('/auth/providers'),
   link: (provider: 'github' | 'kakao') =>
     request<{ url: string }>('/auth/' + provider + '/link', 'POST'),
 };

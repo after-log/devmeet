@@ -41,7 +41,9 @@ export default function ProfileCard({
           {member.role} · {member.region}
         </p>
         <footer className="flex justify-between gap-1.25 border-t border-[#f5f5f5] pt-3 max-sm:block max-sm:pt-2">
-          <small className="text-[12px] text-neutral-600">등록 {member.joined}</small>
+          <small className="text-[12px] text-neutral-600">
+            등록 {member.joined}
+          </small>
           <button
             className="flex items-center gap-0.75 border-0 bg-transparent p-0 text-[12px] text-[#404040] max-sm:mt-1.5"
             onClick={() => onReview(member)}

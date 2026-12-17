@@ -20,7 +20,8 @@ const PersonPage = () => {
   if (!p) return <Navigate to="/today" replace />;
   const inToday = people.some((x) => x.id === p.id);
   const matched = connections.matches.some((x) => x.id === p.id);
-  const sent = liked.includes(p.id) || connections.sent.some((x) => x.id === p.id);
+  const sent =
+    liked.includes(p.id) || connections.sent.some((x) => x.id === p.id);
 
   const rows = (
     [
@@ -46,10 +47,16 @@ const PersonPage = () => {
       ...section,
       items: answers
         .filter((answer) => section.questions.some((q) => q.id === answer.id))
-        .map((answer) => ({ ...answer, same: myAnswers[answer.id]?.choice === answer.choice })),
+        .map((answer) => ({
+          ...answer,
+          same: myAnswers[answer.id]?.choice === answer.choice,
+        })),
     }))
     .filter((group) => group.items.length > 0);
-  const sameCount = groups.reduce((n, g) => n + g.items.filter((item) => item.same).length, 0);
+  const sameCount = groups.reduce(
+    (n, g) => n + g.items.filter((item) => item.same).length,
+    0,
+  );
   const status = demo
     ? '가상 프로필'
     : p.photoStatus === 'APPROVED'
@@ -124,12 +131,16 @@ const PersonPage = () => {
                     {group.items.map((item) => (
                       <li key={item.id}>
                         <p className="value-q">
-                          {item.axis && <span className="value-axis">#{item.axis}</span>}
+                          {item.axis && (
+                            <span className="value-axis">#{item.axis}</span>
+                          )}
                           {item.text}
                         </p>
                         <p className={item.same ? 'value-a same' : 'value-a'}>
                           {item.choice}
-                          {item.same && <span className="value-same">나와 같아요</span>}
+                          {item.same && (
+                            <span className="value-same">나와 같아요</span>
+                          )}
                         </p>
                       </li>
                     ))}
@@ -141,17 +152,26 @@ const PersonPage = () => {
         </section>
       </article>
       {!inToday && !sent && !matched && (
-        <p className="footnote">오늘의 추천에 포함된 사람에게만 좋아요를 보낼 수 있어요.</p>
+        <p className="footnote">
+          오늘의 추천에 포함된 사람에게만 좋아요를 보낼 수 있어요.
+        </p>
       )}
       {/* 대화하기·좋아요 버튼은 화면 아래에 늘 붙어 있다 */}
       <div className="person-cta-space" aria-hidden="true" />
       <div className="person-cta-bar">
         {matched ? (
-          <button className="btn person-cta" onClick={() => navigate(`/chat/${p.id}`)}>
+          <button
+            className="btn person-cta"
+            onClick={() => navigate(`/chat/${p.id}`)}
+          >
             대화하기 <ArrowRight className="ico" aria-hidden="true" />
           </button>
         ) : (
-          <LikeButton person={p} disabled={sent || !inToday} className="btn person-cta" />
+          <LikeButton
+            person={p}
+            disabled={sent || !inToday}
+            className="btn person-cta"
+          />
         )}
       </div>
     </>

@@ -4,10 +4,14 @@ import useCompanyEmails from './hooks/useCompanyEmails';
 import { AdminButton, Panel } from '../components/AdminUI';
 import CompanyEmailOverview from './components/CompanyEmailOverview';
 import CompanyEmailFeedback from './components/CompanyEmailFeedback';
-import CompanyEmailToolbar, { type CompanyEmailTab } from './components/CompanyEmailToolbar';
+import CompanyEmailToolbar, {
+  type CompanyEmailTab,
+} from './components/CompanyEmailToolbar';
 import CompanyEmailRequestsTable from './components/CompanyEmailRequestsTable';
 import CompanyEmailDomainsTable from './components/CompanyEmailDomainsTable';
-import CompanyEmailDialogs, { type CompanyEmailDialog } from './dialogs/CompanyEmailDialogs';
+import CompanyEmailDialogs, {
+  type CompanyEmailDialog,
+} from './dialogs/CompanyEmailDialogs';
 import type { CompanyEmailDomain, CompanyEmailRequest } from '../types';
 
 export default function AdminCompanyEmailsPage() {
@@ -23,11 +27,13 @@ export default function AdminCompanyEmailsPage() {
     setDialog(value);
   }, []);
   const openReview = useCallback(
-    (item: CompanyEmailRequest, button: HTMLElement) => open({ type: 'review', item }, button),
+    (item: CompanyEmailRequest, button: HTMLElement) =>
+      open({ type: 'review', item }, button),
     [open],
   );
   const openActivation = useCallback(
-    (item: CompanyEmailDomain, button: HTMLElement) => open({ type: 'toggle', item }, button),
+    (item: CompanyEmailDomain, button: HTMLElement) =>
+      open({ type: 'toggle', item }, button),
     [open],
   );
 
@@ -39,7 +45,8 @@ export default function AdminCompanyEmailsPage() {
             기업 이메일 인증
           </h1>
           <p className="mt-1! text-sm text-neutral-600">
-            미등록 기업과 개인 메일 사용자의 소속을 검토하고, 확인된 기업 도메인을 관리하세요.
+            미등록 기업과 개인 메일 사용자의 소속을 검토하고, 확인된 기업
+            도메인을 관리하세요.
           </p>
         </div>
         <AdminButton
@@ -50,7 +57,12 @@ export default function AdminCompanyEmailsPage() {
         </AdminButton>
       </div>
       <CompanyEmailOverview data={data} />
-      <CompanyEmailFeedback error={error} notice={notice} loading={loading} refresh={refresh} />
+      <CompanyEmailFeedback
+        error={error}
+        notice={notice}
+        loading={loading}
+        refresh={refresh}
+      />
       <Panel>
         <CompanyEmailToolbar
           tab={tab}

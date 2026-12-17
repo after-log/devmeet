@@ -15,7 +15,9 @@ const ChatMessageBubble = ({ message, profile }: ChatMessageBubbleProps) => {
     <div className={`chat-message ${mine ? 'is-mine' : ''}`}>
       {!mine && <Avatar person={profile} size={28} />}
       <div className="max-w-[78%] min-w-0">
-        {!mine && <p className="mt-0 mb-1 text-[10px] text-fg-4">{profile.name}</p>}
+        {!mine && (
+          <p className="mt-0 mb-1 text-[10px] text-fg-4">{profile.name}</p>
+        )}
         <div
           className={`chat-bubble ${mine ? 'bg-mine text-mine-fg' : 'border border-line bg-surface text-fg-2'}`}
         >

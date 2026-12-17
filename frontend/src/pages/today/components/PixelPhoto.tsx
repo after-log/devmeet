@@ -18,7 +18,10 @@ const PixelPhoto = ({ src, alt }: { src: string; alt: string }) => {
       const el = img.current;
       const c = canvas.current;
       if (!el || !c) return;
-      if (!el.complete) await new Promise((r) => el.addEventListener('load', r, { once: true }));
+      if (!el.complete)
+        await new Promise((r) =>
+          el.addEventListener('load', r, { once: true }),
+        );
       if (!el.naturalWidth) return setRevealing(false);
       const rect = el.getBoundingClientRect();
       c.width = Math.max(1, Math.round(rect.width));
@@ -35,7 +38,11 @@ const PixelPhoto = ({ src, alt }: { src: string; alt: string }) => {
   return (
     <span className="pixel-photo">
       <img ref={img} src={src} alt={alt} />
-      <canvas ref={canvas} aria-hidden="true" className={revealing ? '' : 'hidden'} />
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className={revealing ? '' : 'hidden'}
+      />
     </span>
   );
 };

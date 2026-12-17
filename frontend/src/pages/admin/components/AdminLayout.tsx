@@ -6,8 +6,17 @@ import { AdminAvatar, AdminSurface, IconButton } from './AdminUI';
 import AdminDialogs from '../dialogs/AdminDialogs';
 
 export default function AdminLayout() {
-  const { authenticated, booting, loading, busy, username, notice, error, refresh, logout } =
-    useAdmin();
+  const {
+    authenticated,
+    booting,
+    loading,
+    busy,
+    username,
+    notice,
+    error,
+    refresh,
+    logout,
+  } = useAdmin();
   const { pathname } = useLocation();
   const title =
     (
@@ -45,7 +54,11 @@ export default function AdminLayout() {
             >
               <RefreshCw size={16} />
             </IconButton>
-            <IconButton aria-label="로그아웃" disabled={busy} onClick={() => void logout()}>
+            <IconButton
+              aria-label="로그아웃"
+              disabled={busy}
+              onClick={() => void logout()}
+            >
               <LogOut size={16} />
             </IconButton>
           </div>
@@ -57,7 +70,11 @@ export default function AdminLayout() {
               className="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
             >
               {error}
-              <button className="ml-3 underline" onClick={() => void refresh()} disabled={loading}>
+              <button
+                className="ml-3 underline"
+                onClick={() => void refresh()}
+                disabled={loading}
+              >
                 다시 불러오기
               </button>
             </div>

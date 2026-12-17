@@ -1,5 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import {
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
 import { toast } from 'sonner';
 import ProfilePhotoFields from '@/components/ProfilePhotoFields';
 import { ChoiceGroup } from '@/components/ui/choice-group';
@@ -9,7 +14,11 @@ import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
 import { useApp } from '@/stores/app';
 import type { EditableProfileField, Profile } from '@/types';
 import { formErrorMessage } from '@/validation/forms';
-import { isEditableProfileField, profileEditFields, profilePhotos } from '../fields';
+import {
+  isEditableProfileField,
+  profileEditFields,
+  profilePhotos,
+} from '../fields';
 
 function ProfileFieldForm({
   field,
@@ -24,13 +33,16 @@ function ProfileFieldForm({
   const { updateProfileField, photo } = useProfileMutations();
   const navigate = useNavigate();
   const { state } = useLocation();
-  const fixedPreference = field === 'preference' && profile.role === 'non-developer';
+  const fixedPreference =
+    field === 'preference' && profile.role === 'non-developer';
   const [value, setValue] = useState(() => {
     if (field === 'tags') return profile.tags.join(', ');
     if (fixedPreference) return '개발자';
     return String(profile[field] ?? '');
   });
-  const [location, setLocation] = useState(() => splitLocation(profile.location));
+  const [location, setLocation] = useState(() =>
+    splitLocation(profile.location),
+  );
   const [photos, setPhotos] = useState(() => profilePhotos(profile));
   const [error, setError] = useState('');
   const [uploading, setUploading] = useState(false);
@@ -81,7 +93,8 @@ function ProfileFieldForm({
             <p className="mb-2 text-sm text-fg-3">{photos.length} / 6장</p>
             {photoReviewReason && (
               <p className="mb-3 text-sm wrap-anywhere text-fg-3">
-                <strong className="text-fg">검수 사유</strong> · {photoReviewReason}
+                <strong className="text-fg">검수 사유</strong> ·{' '}
+                {photoReviewReason}
               </p>
             )}
             <ProfilePhotoFields
@@ -120,7 +133,9 @@ function ProfileFieldForm({
                 value={location.district}
                 placeholder="시·군·구 선택"
                 options={REGIONS[location.city] ?? []}
-                onValueChange={(district) => setLocation({ ...location, district })}
+                onValueChange={(district) =>
+                  setLocation({ ...location, district })
+                }
                 disabled={saving || !location.city}
               />
             </div>
@@ -140,7 +155,8 @@ function ProfileFieldForm({
       case 'select': {
         const options = fixedPreference ? ['개발자'] : config.options;
         const hasValue = options.some(
-          (option) => (typeof option === 'string' ? option : option.value) === value,
+          (option) =>
+            (typeof option === 'string' ? option : option.value) === value,
         );
         return (
           <>
@@ -152,7 +168,9 @@ function ProfileFieldForm({
               disabled={saving || fixedPreference}
             />
             {fixedPreference && (
-              <p className="mt-2 text-sm text-fg-3">비개발자는 개발자를 추천받아요.</p>
+              <p className="mt-2 text-sm text-fg-3">
+                비개발자는 개발자를 추천받아요.
+              </p>
             )}
           </>
         );
@@ -205,11 +223,13 @@ function ProfileFieldForm({
 
   return (
     <form noValidate onSubmit={save}>
-      {config.kind !== 'photos' && config.kind !== 'location' && config.kind !== 'choice' && (
-        <label className="sr-only" htmlFor="edit-value">
-          {config.label}
-        </label>
-      )}
+      {config.kind !== 'photos' &&
+        config.kind !== 'location' &&
+        config.kind !== 'choice' && (
+          <label className="sr-only" htmlFor="edit-value">
+            {config.label}
+          </label>
+        )}
       {input()}
       {error && (
         <p role="alert" className="mt-3 text-sm text-danger">
@@ -217,7 +237,11 @@ function ProfileFieldForm({
         </p>
       )}
       {!fixedPreference && (
-        <button className="btn full mt-5" type="submit" disabled={uploading || saving}>
+        <button
+          className="btn full mt-5"
+          type="submit"
+          disabled={uploading || saving}
+        >
           {saving ? '저장 중…' : '저장하기'}
         </button>
       )}
@@ -229,7 +253,8 @@ export default function ProfileFieldPage() {
   const { field } = useParams();
   const { user, demo } = useApp();
   if (demo || !user?.profile) return <Navigate to="/me" replace />;
-  if (!field || !isEditableProfileField(field)) return <Navigate to="/me/edit" replace />;
+  if (!field || !isEditableProfileField(field))
+    return <Navigate to="/me/edit" replace />;
   return (
     <ProfileFieldForm
       key={`${user.id}:${field}`}

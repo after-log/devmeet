@@ -23,6 +23,14 @@ const PixelBrokenCursor = () => {
     ctx.clearRect(0, 0, 11, 10);
     sprite(ctx, BROKEN, 0, 0, palette());
   }, []);
-  return <canvas ref={canvas} className="pixel-broken" width={11} height={10} aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvas}
+      className="pixel-broken"
+      width={11}
+      height={10}
+      aria-hidden="true"
+    />
+  );
 };
 export default PixelBrokenCursor;

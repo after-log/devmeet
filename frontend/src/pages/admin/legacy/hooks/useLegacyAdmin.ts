@@ -3,8 +3,20 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { request } from '@/lib/api';
 type Dashboard = {
   counts: Record<string, number>;
-  photos: { id: string; name: string; photo: string; photos: string[]; status: string }[];
-  reports: { id: string; senderId: string; targetId: string; reason: string; status: string }[];
+  photos: {
+    id: string;
+    name: string;
+    photo: string;
+    photos: string[];
+    status: string;
+  }[];
+  reports: {
+    id: string;
+    senderId: string;
+    targetId: string;
+    reason: string;
+    status: string;
+  }[];
   pool: { role: string; count: number }[];
 };
 export function useLegacyAdmin(page: number, enabled: boolean) {
@@ -16,8 +28,10 @@ export function useLegacyAdmin(page: number, enabled: boolean) {
   });
   const mutation = useMutation({
     mutationKey: mutationKeys.admin.legacyUpdate.mutationKey,
-    mutationFn: ({ path, body }: { path: string; body: unknown }) => request(path, 'PUT', body),
-    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.admin._def }),
+    mutationFn: ({ path, body }: { path: string; body: unknown }) =>
+      request(path, 'PUT', body),
+    onSuccess: () =>
+      client.invalidateQueries({ queryKey: queryKeys.admin._def }),
   });
   return {
     data: query.data,

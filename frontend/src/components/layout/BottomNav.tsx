@@ -43,7 +43,11 @@ const BottomNav = () => {
     <nav className="bottom-nav" aria-label="주요 메뉴">
       <div className="bottom-nav-bar">
         {tabs.map((tab) => (
-          <NavLink key={tab.page} to={`/${tab.page}`} className="bottom-nav-tab">
+          <NavLink
+            key={tab.page}
+            to={`/${tab.page}`}
+            className="bottom-nav-tab"
+          >
             {({ isActive }) => (
               <>
                 <span className="relative">
@@ -54,7 +58,11 @@ const BottomNav = () => {
                     aria-hidden="true"
                   />
                   {tab.page === 'likes' && fresh && (
-                    <i className="pixel-new-dot" role="img" aria-label="새 좋아요" />
+                    <i
+                      className="pixel-new-dot"
+                      role="img"
+                      aria-label="새 좋아요"
+                    />
                   )}
                 </span>
                 {tab.label}

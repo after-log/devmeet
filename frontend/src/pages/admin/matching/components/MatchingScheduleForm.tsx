@@ -23,14 +23,15 @@ export default function MatchingScheduleForm({
     <Panel className="mb-6 p-5">
       <h2 className="text-base font-semibold">일일 추천 갱신</h2>
       <p className="mt-2! text-sm text-neutral-600">
-        다음 갱신은 {adminDate(nextRefreshAt, true)} (한국 시간)입니다. 갱신 시 추천과 좋아요 한도가
-        함께 초기화됩니다.
+        다음 갱신은 {adminDate(nextRefreshAt, true)} (한국 시간)입니다. 갱신 시
+        추천과 좋아요 한도가 함께 초기화됩니다.
       </p>
       <form
         className="mt-4 flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          if (!saving && value && value !== time) onSave(value, () => setDraft(null));
+          if (!saving && value && value !== time)
+            onSave(value, () => setDraft(null));
         }}
       >
         <label className="text-sm font-medium">
@@ -44,7 +45,11 @@ export default function MatchingScheduleForm({
             className="mt-1 block w-auto rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900"
           />
         </label>
-        <AdminButton type="submit" variant="primary" disabled={saving || !value || value === time}>
+        <AdminButton
+          type="submit"
+          variant="primary"
+          disabled={saving || !value || value === time}
+        >
           {saving ? '저장 중…' : '시간 저장'}
         </AdminButton>
       </form>

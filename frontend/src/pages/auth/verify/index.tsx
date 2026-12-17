@@ -20,7 +20,9 @@ export default function RecoveryPage() {
   const busy = form.formState.isSubmitting;
   return (
     <>
-      <h2>{verify ? '이메일 확인' : reset ? '새 비밀번호' : '비밀번호 찾기'}</h2>
+      <h2>
+        {verify ? '이메일 확인' : reset ? '새 비밀번호' : '비밀번호 찾기'}
+      </h2>
       <form
         noValidate
         onSubmit={form.handleSubmit(async (input) => {

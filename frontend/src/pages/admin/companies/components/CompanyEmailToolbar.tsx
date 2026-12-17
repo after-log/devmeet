@@ -22,7 +22,9 @@ export default function CompanyEmailToolbar({
       <Tabs
         inset
         value={tab}
-        onChange={(value) => onTabChange(value === 'domains' ? 'domains' : 'requests')}
+        onChange={(value) =>
+          onTabChange(value === 'domains' ? 'domains' : 'requests')
+        }
         options={[
           { value: 'requests', label: '검토 요청' },
           { value: 'domains', label: '승인 도메인' },
@@ -33,7 +35,9 @@ export default function CompanyEmailToolbar({
         search={search}
         onSearch={onSearch}
         placeholder={
-          tab === 'requests' ? '회사, 회원 이름 또는 이메일 검색' : '회사 또는 도메인 검색'
+          tab === 'requests'
+            ? '회사, 회원 이름 또는 이메일 검색'
+            : '회사 또는 도메인 검색'
         }
       >
         {tab === 'requests' && (

@@ -64,7 +64,9 @@ const ChatThread = ({
       form.reset({ text: '' });
       input.current?.focus();
     } catch (err) {
-      setSendError(`전송 실패 · ${(err as Error).message} 입력 내용을 유지했어요.`);
+      setSendError(
+        `전송 실패 · ${(err as Error).message} 입력 내용을 유지했어요.`,
+      );
     } finally {
       sendingRef.current = false;
       setSending(false);
@@ -78,7 +80,10 @@ const ChatThread = ({
         className="chat-history"
         onScroll={() => {
           const area = scrollArea.current;
-          if (area) setShowLatest(area.scrollHeight - area.scrollTop - area.clientHeight > 100);
+          if (area)
+            setShowLatest(
+              area.scrollHeight - area.scrollTop - area.clientHeight > 100,
+            );
         }}
       >
         {hasOlder && (
@@ -149,7 +154,9 @@ const ChatThread = ({
         )}
         {!loading && !error && room.messages.length === 0 && (
           <div className="py-7 text-center">
-            <p className="font-mono text-lg wrap-anywhere text-point">hello, {profile.name}_</p>
+            <p className="font-mono text-lg wrap-anywhere text-point">
+              hello, {profile.name}_
+            </p>
             <p className="text-xs leading-7 text-fg-4">
               거창한 인사가 아니어도 괜찮아요.
               <br />
@@ -157,12 +164,18 @@ const ChatThread = ({
             </p>
           </div>
         )}
-        <div role="log" aria-label="메시지" aria-live="polite" aria-relevant="additions">
+        <div
+          role="log"
+          aria-label="메시지"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
           {room.messages.map((message, index) => {
             const previous = room.messages[index - 1];
             const newDay =
               !previous ||
-              new Date(previous.sentAt).toDateString() !== new Date(message.sentAt).toDateString();
+              new Date(previous.sentAt).toDateString() !==
+                new Date(message.sentAt).toDateString();
             return (
               <Fragment key={message.id}>
                 {newDay && (
@@ -222,7 +235,11 @@ const ChatThread = ({
           />
           <button
             type="submit"
-            disabled={!messageSchema.safeParse({ text: draft }).success || sending || loading}
+            disabled={
+              !messageSchema.safeParse({ text: draft }).success ||
+              sending ||
+              loading
+            }
             aria-label="메시지 보내기"
           >
             <ArrowUp size={18} />

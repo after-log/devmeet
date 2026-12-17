@@ -9,7 +9,10 @@ export async function preparePhotoUpload(file: File) {
   const image = await createImageBitmap(file);
   let canvas: HTMLCanvasElement;
   try {
-    parseForm(photoDimensionsSchema, { width: image.width, height: image.height });
+    parseForm(photoDimensionsSchema, {
+      width: image.width,
+      height: image.height,
+    });
     canvas = document.createElement('canvas');
     const ratio = Math.min(1, 640 / Math.max(image.width, image.height));
     canvas.width = Math.max(1, Math.round(image.width * ratio));
@@ -24,7 +27,8 @@ export async function preparePhotoUpload(file: File) {
   }
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
-      (value) => (value ? resolve(value) : reject(new Error('사진을 처리하지 못했어요.'))),
+      (value) =>
+        value ? resolve(value) : reject(new Error('사진을 처리하지 못했어요.')),
       'image/jpeg',
       0.85,
     ),

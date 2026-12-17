@@ -59,14 +59,19 @@ export const Select = ({
           </SelectPrimitive.ScrollUpButton>
           <SelectPrimitive.Viewport className="p-1.5">
             {options.map((option) => {
-              const item = typeof option === 'string' ? { value: option, label: option } : option;
+              const item =
+                typeof option === 'string'
+                  ? { value: option, label: option }
+                  : option;
               return (
                 <SelectPrimitive.Item
                   key={item.value}
                   value={item.value}
                   className="relative flex min-h-12 cursor-pointer items-center rounded-md py-3 pr-10 pl-3 text-[13px] outline-none select-none data-highlighted:bg-mine data-highlighted:text-mine-fg data-[state=checked]:text-point"
                 >
-                  <SelectPrimitive.ItemText>{item.label}</SelectPrimitive.ItemText>
+                  <SelectPrimitive.ItemText>
+                    {item.label}
+                  </SelectPrimitive.ItemText>
                   <SelectPrimitive.ItemIndicator className="absolute right-3 text-point">
                     <Check className="size-4" />
                   </SelectPrimitive.ItemIndicator>

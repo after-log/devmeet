@@ -2,14 +2,27 @@ import { ArrowRight } from 'lucide-react';
 import { RhythmBox } from '@/components/profile/RhythmBox';
 import { useEffect, useRef, useState } from 'react';
 import type { Profile } from '@/types';
-import { drawMosaic, frame, loadImage, palette, play, prefersReducedMotion } from '@/lib/pixel';
+import {
+  drawMosaic,
+  frame,
+  loadImage,
+  palette,
+  play,
+  prefersReducedMotion,
+} from '@/lib/pixel';
 
 /**
  * 프로필 입력 완료: 내 사진이 굵은 모자이크(5→10→20칸)에서 선명해지고,
  * 코드 줄이 한 줄씩 컴파일되듯 찍힌 뒤 빌드 막대가 차고 ‘✓ build complete’가 뜬다.
  * 마지막에 카드 모서리에서 4색 픽셀이 한 번 튄다.
  */
-const ProfileBuilt = ({ profile, onContinue }: { profile: Profile; onContinue: () => void }) => {
+const ProfileBuilt = ({
+  profile,
+  onContinue,
+}: {
+  profile: Profile;
+  onContinue: () => void;
+}) => {
   const photo = useRef<HTMLCanvasElement>(null);
   const bar = useRef<HTMLCanvasElement>(null);
   const burst = useRef<HTMLCanvasElement>(null);
@@ -87,7 +100,13 @@ const ProfileBuilt = ({ profile, onContinue }: { profile: Profile; onContinue: (
         완성됐어요.
       </h2>
       <article className="profile">
-        <canvas ref={photo} className="built-photo" width={320} height={240} aria-hidden="true" />
+        <canvas
+          ref={photo}
+          className="built-photo"
+          width={320}
+          height={240}
+          aria-hidden="true"
+        />
         <RhythmBox rows={lines.slice(0, shown)} stepIn />
         <div className="built-status">
           <canvas ref={bar} width={60} height={4} aria-hidden="true" />
@@ -96,7 +115,13 @@ const ProfileBuilt = ({ profile, onContinue }: { profile: Profile; onContinue: (
           </span>
         </div>
       </article>
-      <canvas ref={burst} className="built-burst" width={60} height={60} aria-hidden="true" />
+      <canvas
+        ref={burst}
+        className="built-burst"
+        width={60}
+        height={60}
+        aria-hidden="true"
+      />
       <button className="btn full" onClick={onContinue}>
         오늘의 추천 3명 보기 <ArrowRight className="ico" aria-hidden="true" />
       </button>

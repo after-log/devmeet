@@ -48,14 +48,19 @@ export default function OverviewStats() {
           <div className="flex items-center justify-between text-[13px] text-neutral-600 max-sm:text-[12px]">
             <span>{label}</span>
             <span
-              className={cn('grid size-8.25 place-items-center rounded-xl max-sm:size-6.75', tone)}
+              className={cn(
+                'grid size-8.25 place-items-center rounded-xl max-sm:size-6.75',
+                tone,
+              )}
             >
               <Icon size={18} />
             </span>
           </div>
           <strong className="mt-2.25 block text-[32px] leading-snug font-semibold tracking-[-1.2px] max-sm:text-[29px]">
             {value}
-            <small className="ml-1.5 text-sm font-normal text-neutral-600">{unit}</small>
+            <small className="ml-1.5 text-sm font-normal text-neutral-600">
+              {unit}
+            </small>
           </strong>
           <p className="mt-2! text-[12px] text-neutral-600">{sub}</p>
         </div>

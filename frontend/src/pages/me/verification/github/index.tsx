@@ -7,7 +7,8 @@ const GithubVerificationPage = () => {
   return (
     <section className="panel mt-0" aria-label="GitHub 계정 인증">
       <p className="muted">
-        본인 소유의 GitHub 계정인지 확인해요. 개발 경력이나 재직 여부를 증명하지는 않아요.
+        본인 소유의 GitHub 계정인지 확인해요. 개발 경력이나 재직 여부를
+        증명하지는 않아요.
       </p>
       {demo ? (
         <p className="muted">

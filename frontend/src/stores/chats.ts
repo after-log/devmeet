@@ -23,7 +23,8 @@ interface ChatsState {
   sendMessage: (profileId: string, text: string) => Promise<void>;
 }
 
-export const chatKey = (ownerId: string, profileId: string) => `${ownerId}:${profileId}`;
+export const chatKey = (ownerId: string, profileId: string) =>
+  `${ownerId}:${profileId}`;
 
 export const useChatsStore = create<ChatsState>()(
   persist(
@@ -41,8 +42,11 @@ export const useChatsStore = create<ChatsState>()(
           return;
         const key = chatKey(owner, profileId);
         set((state) => {
-          const merged = new Map(messages.map((message) => [message.id, message]));
-          for (const message of state.messages[key] ?? []) merged.set(message.id, message);
+          const merged = new Map(
+            messages.map((message) => [message.id, message]),
+          );
+          for (const message of state.messages[key] ?? [])
+            merged.set(message.id, message);
           return {
             cursors: {
               ...state.cursors,
@@ -57,17 +61,31 @@ export const useChatsStore = create<ChatsState>()(
       },
       loadMessages: async (profileId) => {
         const { user, demo, connections } = useApp.getState();
-        if (demo || !user || !connections.matches.some((p) => p.id === profileId)) return;
-        const data = await queryClient.fetchQuery(messagesQuery(user.id, profileId));
+        if (
+          demo ||
+          !user ||
+          !connections.matches.some((p) => p.id === profileId)
+        )
+          return;
+        const data = await queryClient.fetchQuery(
+          messagesQuery(user.id, profileId),
+        );
         get().receiveLatest(user.id, profileId, data);
       },
       loadOlder: async (profileId) => {
         const { user, demo, connections } = useApp.getState();
-        if (demo || !user || !connections.matches.some((p) => p.id === profileId)) return;
+        if (
+          demo ||
+          !user ||
+          !connections.matches.some((p) => p.id === profileId)
+        )
+          return;
         const key = chatKey(user.id, profileId),
           cursor = get().cursors[key];
         if (!cursor) return;
-        const result = await queryClient.fetchQuery(messagesQuery(user.id, profileId, cursor));
+        const result = await queryClient.fetchQuery(
+          messagesQuery(user.id, profileId, cursor),
+        );
         const current = useApp.getState();
         if (
           current.demo ||
@@ -81,7 +99,9 @@ export const useChatsStore = create<ChatsState>()(
             ...state.messages,
             [key]: [
               ...new Map(
-                [...result.messages, ...(state.messages[key] ?? [])].map((m) => [m.id, m]),
+                [...result.messages, ...(state.messages[key] ?? [])].map(
+                  (m) => [m.id, m],
+                ),
               ).values(),
             ].sort((a, b) => a.created - b.created),
           },
@@ -91,7 +111,9 @@ export const useChatsStore = create<ChatsState>()(
         const { user, demo } = useApp.getState();
         const ownerId = demo ? 'demo' : user?.id;
         if (ownerId)
-          set((s) => ({ readAt: { ...s.readAt, [chatKey(ownerId, profileId)]: Date.now() } }));
+          set((s) => ({
+            readAt: { ...s.readAt, [chatKey(ownerId, profileId)]: Date.now() },
+          }));
       },
       sendMessage: async (profileId, text) => {
         const trimmed = parseForm(messageTextSchema, text);
@@ -110,9 +132,10 @@ export const useChatsStore = create<ChatsState>()(
         set((s) => ({
           messages: {
             ...s.messages,
-            [key]: [...(s.messages[key] ?? []).filter((m) => m.id !== message.id), message].sort(
-              (a, b) => a.created - b.created,
-            ),
+            [key]: [
+              ...(s.messages[key] ?? []).filter((m) => m.id !== message.id),
+              message,
+            ].sort((a, b) => a.created - b.created),
           },
         }));
       },

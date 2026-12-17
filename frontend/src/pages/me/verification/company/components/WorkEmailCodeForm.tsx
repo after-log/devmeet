@@ -24,7 +24,9 @@ export default function WorkEmailCodeForm({
   onError: (message: string) => void;
 }) {
   const emailMutations = useWorkEmailMutations();
-  const form = useSchemaForm(workEmailCodeSchema, { defaultValues: { code: '' } });
+  const form = useSchemaForm(workEmailCodeSchema, {
+    defaultValues: { code: '' },
+  });
   const inFlight = useRef(false);
   const busy = disabled || form.formState.isSubmitting;
   const submit = form.handleSubmit(async (input) => {
@@ -48,8 +50,13 @@ export default function WorkEmailCodeForm({
   });
   return (
     <form noValidate className="mt-4 space-y-3" onSubmit={submit}>
-      <p className="text-xs break-all text-fg-3">인증번호를 보낸 주소: {pending.email}</p>
-      <fieldset disabled={busy || expired} className="m-0 min-w-0 space-y-3 border-0 p-0">
+      <p className="text-xs break-all text-fg-3">
+        인증번호를 보낸 주소: {pending.email}
+      </p>
+      <fieldset
+        disabled={busy || expired}
+        className="m-0 min-w-0 space-y-3 border-0 p-0"
+      >
         <label className="formlabel" htmlFor="work-email-code">
           인증번호 6자리
         </label>
@@ -62,7 +69,9 @@ export default function WorkEmailCodeForm({
           maxLength={6}
         />
         {expired && (
-          <p className="text-xs text-danger">인증번호가 만료됐어요. 새 번호를 받아 주세요.</p>
+          <p className="text-xs text-danger">
+            인증번호가 만료됐어요. 새 번호를 받아 주세요.
+          </p>
         )}
         <button className="btn full" disabled={busy || expired}>
           이메일 확인하기

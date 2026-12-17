@@ -50,7 +50,9 @@ export default function AdminOverviewPage() {
           <div className="flex items-center justify-between border-b border-[#f5f5f5] px-5.75 py-5.25">
             <h2 className="text-[14px] font-semibold">
               최근 검수 대기{' '}
-              <span className="ml-1.75 text-[13px] text-neutral-600">{pending.length}</span>
+              <span className="ml-1.75 text-[13px] text-neutral-600">
+                {pending.length}
+              </span>
             </h2>
             <Link
               className="flex items-center gap-0.75 text-[12px] text-neutral-600"
@@ -86,7 +88,9 @@ export default function AdminOverviewPage() {
           <div className="flex items-center justify-between border-b border-[#f5f5f5] px-5.75 py-5.25">
             <h2 className="text-[14px] font-semibold">
               확인이 필요한 신고{' '}
-              <span className="ml-1.75 text-[13px] text-neutral-600">{openReports.length}</span>
+              <span className="ml-1.75 text-[13px] text-neutral-600">
+                {openReports.length}
+              </span>
             </h2>
             <Link
               className="flex items-center gap-0.75 text-[12px] text-neutral-600"
@@ -105,7 +109,9 @@ export default function AdminOverviewPage() {
                 <Flag size={17} />
               </span>
               <div className="flex-1">
-                <strong className="block text-sm font-medium">{r.reason}</strong>
+                <strong className="block text-sm font-medium">
+                  {r.reason}
+                </strong>
                 <small className="mt-1 block text-[12px] text-neutral-600">
                   {r.sender} → {r.target} · {r.date.slice(5, 10)}
                 </small>
@@ -115,7 +121,8 @@ export default function AdminOverviewPage() {
           ))}
           {!openReports.length && <EmptyState />}
           <div className="mx-5.75 my-4.25 flex items-center gap-1.75 text-[12px] text-neutral-600">
-            <ShieldCheck size={15} /> 신고 내용은 검토 후 신중하게 처리해 주세요.
+            <ShieldCheck size={15} /> 신고 내용은 검토 후 신중하게 처리해
+            주세요.
           </div>
         </Panel>
       </div>

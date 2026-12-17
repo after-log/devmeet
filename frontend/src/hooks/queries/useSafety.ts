@@ -11,11 +11,14 @@ export function useSafetyMutations() {
     mutationFn: ({ id, remove }: { id: string; remove?: boolean }) =>
       remove ? api.unblock(id) : api.block(id),
     onSuccess: () =>
-      client.invalidateQueries({ queryKey: queryKeys.member.account(owner).queryKey }),
+      client.invalidateQueries({
+        queryKey: queryKeys.member.account(owner).queryKey,
+      }),
   });
   const report = useMutation({
     mutationKey: mutationKeys.member.report.mutationKey,
-    mutationFn: ({ id, reason }: { id: string; reason: string }) => api.report(id, reason),
+    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
+      api.report(id, reason),
   });
   return {
     block: (id: string, remove = false) => block.mutateAsync({ id, remove }),

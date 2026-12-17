@@ -16,7 +16,9 @@ const MatchPage = () => {
     <div className="match">
       <PixelMerge me={me.photo} you={p.photo} onDone={() => setMerged(true)} />
       <div className={merged ? 'pixel-stepin' : 'invisible'} aria-live="polite">
-        <div className="gradient-title mt-2!">{dev ? 'git merge --no-ff' : 'match = true;'}</div>
+        <div className="gradient-title mt-2!">
+          {dev ? 'git merge --no-ff' : 'match = true;'}
+        </div>
         <h2 className="onboard-hero">
           서로의 마음이
           <br />

@@ -100,4 +100,8 @@ export interface Connections {
 }
 
 /** 가입 단계에서 쌓는 값. 저장 시 Profile로 정리한다. */
-export type Draft = Partial<Profile> & { city?: string; district?: string; tagsText?: string };
+export type Draft = Partial<Profile> & {
+  city?: string;
+  district?: string;
+  tagsText?: string;
+};

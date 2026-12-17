@@ -31,7 +31,9 @@ export default function AdminMatchingPage() {
           </AdminButton>
           <AdminButton
             disabled={dialogs.busy || !settings.data}
-            onClick={(event) => dialogs.startDraft(undefined, 'copy', event.currentTarget)}
+            onClick={(event) =>
+              dialogs.startDraft(undefined, 'copy', event.currentTarget)
+            }
           >
             <Plus size={16} /> 새 프리셋
           </AdminButton>
@@ -44,7 +46,9 @@ export default function AdminMatchingPage() {
           saving={settings.schedule.isPending}
           error={settings.schedule.error?.message ?? ''}
           saved={settings.schedule.isSuccess}
-          onSave={(time, onSuccess) => settings.schedule.mutate(time, { onSuccess })}
+          onSave={(time, onSuccess) =>
+            settings.schedule.mutate(time, { onSuccess })
+          }
         />
       )}
       {settings.activePreset && (
@@ -52,8 +56,12 @@ export default function AdminMatchingPage() {
           preset={settings.activePreset}
           busy={dialogs.busy}
           loading={settings.loading}
-          onClone={(trigger) => dialogs.startDraft(settings.activePreset, 'copy', trigger)}
-          onEdit={(trigger) => dialogs.startDraft(settings.activePreset, 'edit', trigger)}
+          onClone={(trigger) =>
+            dialogs.startDraft(settings.activePreset, 'copy', trigger)
+          }
+          onEdit={(trigger) =>
+            dialogs.startDraft(settings.activePreset, 'edit', trigger)
+          }
           onSelect={dialogs.openPicker}
         />
       )}
@@ -70,7 +78,9 @@ export default function AdminMatchingPage() {
         activeId={settings.data?.activeId ?? ''}
         heading={dialogs.libraryTitle}
         busy={dialogs.busy}
-        onEdit={(preset, trigger) => dialogs.startDraft(preset, 'edit', trigger)}
+        onEdit={(preset, trigger) =>
+          dialogs.startDraft(preset, 'edit', trigger)
+        }
       />
       <MatchingPresetPerformance data={settings.data} />
       <MatchingPresetDialogs settings={settings} state={dialogs} />

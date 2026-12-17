@@ -21,7 +21,11 @@ export default function MatchingSettingsFeedback({
           className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
         >
           {error}
-          <button className="ml-3 underline" disabled={busy || loading} onClick={refresh}>
+          <button
+            className="ml-3 underline"
+            disabled={busy || loading}
+            onClick={refresh}
+          >
             다시 불러오기
           </button>
         </div>
@@ -35,9 +39,15 @@ export default function MatchingSettingsFeedback({
         </div>
       )}
       {loading && (
-        <p role="status" className="mb-4! flex items-center gap-2 text-sm text-neutral-500">
-          <RefreshCw size={15} className="animate-spin motion-reduce:animate-none" /> 매칭 설정을
-          불러오는 중…
+        <p
+          role="status"
+          className="mb-4! flex items-center gap-2 text-sm text-neutral-500"
+        >
+          <RefreshCw
+            size={15}
+            className="animate-spin motion-reduce:animate-none"
+          />{' '}
+          매칭 설정을 불러오는 중…
         </p>
       )}
     </>

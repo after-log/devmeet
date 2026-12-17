@@ -1,5 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { HEART, frame, palette, play, prefersReducedMotion, sprite } from '@/lib/pixel';
+import {
+  HEART,
+  frame,
+  palette,
+  play,
+  prefersReducedMotion,
+  sprite,
+} from '@/lib/pixel';
 
 /**
  * 좋아요 버튼 위 픽셀 하트 팝. trigger 값이 바뀔 때마다 한 번 재생된다.
@@ -32,7 +39,12 @@ const PixelHeartPop = ({ trigger }: { trigger: number }) => {
         ctx.clearRect(0, 0, W, H);
         bits.forEach(([dx, dy], i) => {
           ctx.fillStyle = colors[i % 4];
-          ctx.fillRect(Math.round(15 + dx * step * 3), Math.round(12 + dy * step * 3), 1, 1);
+          ctx.fillRect(
+            Math.round(15 + dx * step * 3),
+            Math.round(12 + dy * step * 3),
+            1,
+            1,
+          );
         });
         await frame(60, signal);
       }
@@ -40,7 +52,13 @@ const PixelHeartPop = ({ trigger }: { trigger: number }) => {
     });
   }, [trigger]);
   return (
-    <canvas ref={canvas} className="pixel-heart-pop" width={30} height={24} aria-hidden="true" />
+    <canvas
+      ref={canvas}
+      className="pixel-heart-pop"
+      width={30}
+      height={24}
+      aria-hidden="true"
+    />
   );
 };
 export default PixelHeartPop;

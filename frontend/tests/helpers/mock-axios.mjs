@@ -29,7 +29,10 @@ export function mockAdapter(handler) {
     return response;
   };
 }
-export async function mockClient(entry, handler = (...args) => globalThis.fetch(...args)) {
+export async function mockClient(
+  entry,
+  handler = (...args) => globalThis.fetch(...args),
+) {
   const [client, transport] = await loadTypeScriptModules([
     entry,
     new URL('../../src/lib/axios.ts', import.meta.url),

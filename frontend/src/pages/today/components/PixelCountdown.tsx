@@ -12,7 +12,11 @@ const secondsUntilRefresh = (nextRefreshAt: string | null) => {
 };
 
 /** 다음 추천까지 남은 시간을 픽셀 숫자로 보여 준다. */
-const PixelCountdown = ({ nextRefreshAt }: { nextRefreshAt: string | null }) => {
+const PixelCountdown = ({
+  nextRefreshAt,
+}: {
+  nextRefreshAt: string | null;
+}) => {
   const label = '새 추천까지';
   const canvas = useRef<HTMLCanvasElement>(null);
   const [left, setLeft] = useState(() => secondsUntilRefresh(nextRefreshAt));

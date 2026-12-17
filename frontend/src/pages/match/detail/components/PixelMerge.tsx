@@ -1,5 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { drawMosaic, frame, loadImage, palette, play, prefersReducedMotion } from '@/lib/pixel';
+import {
+  drawMosaic,
+  frame,
+  loadImage,
+  palette,
+  play,
+  prefersReducedMotion,
+} from '@/lib/pixel';
 
 /**
  * 매칭: 두 사람의 사진 아래에서 파랑(나)·초록(상대) 브랜치가 내려와
@@ -30,7 +37,15 @@ const branch = (sx: number) => {
 const LEFT = branch(L.x + S / 2 - 1);
 const RIGHT = branch(R.x + S / 2);
 
-const PixelMerge = ({ me, you, onDone }: { me: string; you: string; onDone: () => void }) => {
+const PixelMerge = ({
+  me,
+  you,
+  onDone,
+}: {
+  me: string;
+  you: string;
+  onDone: () => void;
+}) => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const done = useRef(onDone);
   done.current = onDone;
@@ -45,7 +60,13 @@ const PixelMerge = ({ me, you, onDone }: { me: string; you: string; onDone: () =
         ctx.fillStyle = c;
         ctx.fillRect(x * K, y * K, w * K, h * K);
       };
-      const draw = (progress: number, n: number, merged: boolean, ring: number, tail: number) => {
+      const draw = (
+        progress: number,
+        n: number,
+        merged: boolean,
+        ring: number,
+        tail: number,
+      ) => {
         ctx.clearRect(0, 0, W * K, H * K);
         (
           [
@@ -60,8 +81,10 @@ const PixelMerge = ({ me, you, onDone }: { me: string; you: string; onDone: () =
         const nr = Math.round(RIGHT.length * progress);
         LEFT.slice(0, nl).forEach(([x, y]) => px(x, y, col.b));
         RIGHT.slice(0, nr).forEach(([x, y]) => px(x, y, col.g));
-        if (nl && progress < 1) px(LEFT[nl - 1][0] - 0.5, LEFT[nl - 1][1] - 0.5, col.b, 2, 2);
-        if (nr && progress < 1) px(RIGHT[nr - 1][0] - 0.5, RIGHT[nr - 1][1] - 0.5, col.g, 2, 2);
+        if (nl && progress < 1)
+          px(LEFT[nl - 1][0] - 0.5, LEFT[nl - 1][1] - 0.5, col.b, 2, 2);
+        if (nr && progress < 1)
+          px(RIGHT[nr - 1][0] - 0.5, RIGHT[nr - 1][1] - 0.5, col.g, 2, 2);
         if (merged) px(NODE.x - 1, NODE.y - 1, col.p, 3, 3);
         if (ring) {
           ctx.globalAlpha = ring === 1 ? 0.6 : 0.3;
@@ -74,13 +97,15 @@ const PixelMerge = ({ me, you, onDone }: { me: string; you: string; onDone: () =
           }
           ctx.globalAlpha = 1;
         }
-        for (let y = NODE.y + 2; y < NODE.y + 2 + tail; y++) px(NODE.x, y, col.p);
+        for (let y = NODE.y + 2; y < NODE.y + 2 + tail; y++)
+          px(NODE.x, y, col.p);
       };
       if (prefersReducedMotion()) {
         draw(1, 0, true, 0, 6);
         return done.current();
       }
-      const mosaicAt = (p: number) => (p < 0.25 ? 4 : p < 0.5 ? 7 : p < 0.75 ? 14 : 28);
+      const mosaicAt = (p: number) =>
+        p < 0.25 ? 4 : p < 0.5 ? 7 : p < 0.75 ? 14 : 28;
       for (let i = 0; i <= 14; i++) {
         draw(i / 14, mosaicAt(i / 14), false, 0, 0);
         await frame(55, signal);

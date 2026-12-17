@@ -31,7 +31,9 @@ export default function useMatchingSettings() {
       void query.refetch();
     },
     visiblePresets:
-      data?.presets.filter((preset) => !preset.deletedAt && !preset.supersededAt) ?? [],
+      data?.presets.filter(
+        (preset) => !preset.deletedAt && !preset.supersededAt,
+      ) ?? [],
     activePreset: data?.presets.find((preset) => preset.id === data.activeId),
   };
 }

@@ -23,7 +23,9 @@ export default function CompanyDomainActivationDialog({
       submitLabel={label}
       danger={domain.active}
       form={form}
-      onSubmit={(input) => companyMutations.activate(domain.domain, input.active, input.note)}
+      onSubmit={(input) =>
+        companyMutations.activate(domain.domain, input.active, input.note)
+      }
     >
       <p className="mb-3! text-base font-semibold">
         {domain.company} · {domain.domain}

@@ -64,7 +64,11 @@ export default function CompanyEmailActionDialog<
       <form
         noValidate
         className="p-6"
-        onSubmit={onSubmit ? form.handleSubmit(submit) : (event) => event.preventDefault()}
+        onSubmit={
+          onSubmit
+            ? form.handleSubmit(submit)
+            : (event) => event.preventDefault()
+        }
       >
         <fieldset disabled={busy} className="m-0 min-w-0 border-0 p-0">
           {children}
@@ -88,7 +92,11 @@ export default function CompanyEmailActionDialog<
               닫기
             </AdminButton>
             {onSubmit && (
-              <AdminButton type="submit" variant={danger ? 'danger' : 'primary'} disabled={busy}>
+              <AdminButton
+                type="submit"
+                variant={danger ? 'danger' : 'primary'}
+                disabled={busy}
+              >
                 {busy ? '처리 중…' : submitLabel}
               </AdminButton>
             )}

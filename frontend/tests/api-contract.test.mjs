@@ -13,7 +13,8 @@ test('onboarding sends required defaults and excludes UI-only draft fields', asy
   const original = globalThis.fetch;
   let sent;
   globalThis.fetch = async (url, options) => {
-    if (url === '/api/csrf') return response({ token: 'csrf-1', headerName: 'X-CSRF-TOKEN' });
+    if (url === '/api/csrf')
+      return response({ token: 'csrf-1', headerName: 'X-CSRF-TOKEN' });
     assert.equal(url, '/api/profile');
     assert.equal(options.headers['X-CSRF-TOKEN'], 'csrf-1');
     sent = JSON.parse(options.body);
@@ -68,9 +69,17 @@ test('login rotates cached CSRF token before the next authenticated mutation', a
   let tokens = 0;
   globalThis.fetch = async (url, options) => {
     if (url === '/api/csrf')
-      return response({ token: 'csrf-' + ++tokens, headerName: 'X-CSRF-TOKEN' });
-    assert.equal(options.headers['X-CSRF-TOKEN'], url === '/api/login' ? 'csrf-1' : 'csrf-2');
-    return response(url === '/api/login' ? { user: { id: 'member' } } : { profile: {} });
+      return response({
+        token: 'csrf-' + ++tokens,
+        headerName: 'X-CSRF-TOKEN',
+      });
+    assert.equal(
+      options.headers['X-CSRF-TOKEN'],
+      url === '/api/login' ? 'csrf-1' : 'csrf-2',
+    );
+    return response(
+      url === '/api/login' ? { user: { id: 'member' } } : { profile: {} },
+    );
   };
   try {
     const { api } = await client();
@@ -88,7 +97,10 @@ test('expired CSRF is refreshed once and a server error is never replaced with m
     mutations = 0;
   globalThis.fetch = async (url) => {
     if (url === '/api/csrf')
-      return response({ token: 'csrf-' + ++tokens, headerName: 'X-CSRF-TOKEN' });
+      return response({
+        token: 'csrf-' + ++tokens,
+        headerName: 'X-CSRF-TOKEN',
+      });
     if (url === '/api/profile/values')
       return ++mutations === 1
         ? response({ message: 'CSRF 토큰 확인' }, 403)
@@ -100,7 +112,10 @@ test('expired CSRF is refreshed once and a server error is never replaced with m
     await api.saveValues({});
     assert.equal(tokens, 2);
     assert.equal(mutations, 2);
-    await assert.rejects(api.recommendations(), (error) => error.status === 503);
+    await assert.rejects(
+      api.recommendations(),
+      (error) => error.status === 503,
+    );
   } finally {
     globalThis.fetch = original;
   }

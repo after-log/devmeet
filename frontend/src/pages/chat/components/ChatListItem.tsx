@@ -18,7 +18,9 @@ const ChatListItem = ({ room, profile, onOpen }: ChatListItemProps) => {
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 text-sm font-medium">
           {profile.name}
-          <span className="truncate text-[10px] font-normal text-fg-4">{profile.job}</span>
+          <span className="truncate text-[10px] font-normal text-fg-4">
+            {profile.job}
+          </span>
         </span>
         <span
           className={`mt-1.5 block truncate text-xs ${room.unread ? 'text-fg-2' : 'text-fg-4'}`}
@@ -29,11 +31,17 @@ const ChatListItem = ({ room, profile, onOpen }: ChatListItemProps) => {
         </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-2">
-        <time className="font-mono text-[10px] text-fg-4" dateTime={lastActivity(room)}>
+        <time
+          className="font-mono text-[10px] text-fg-4"
+          dateTime={lastActivity(room)}
+        >
           {last ? chatPreviewTime(last.sentAt) : 'NEW'}
         </time>
         {room.unread > 0 ? (
-          <span className="chat-unread" aria-label={`안 읽은 메시지 ${room.unread}개`}>
+          <span
+            className="chat-unread"
+            aria-label={`안 읽은 메시지 ${room.unread}개`}
+          >
             {room.unread}
           </span>
         ) : !last ? (

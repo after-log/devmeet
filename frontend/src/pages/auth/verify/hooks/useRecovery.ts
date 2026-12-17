@@ -20,7 +20,9 @@ export function useRecovery() {
         return '비밀번호를 바꿨어요. 다시 로그인해 주세요.';
       }
       return (
-        await request<{ message: string }>('/auth/password/request', 'POST', { email: input.email })
+        await request<{ message: string }>('/auth/password/request', 'POST', {
+          email: input.email,
+        })
       ).message;
     },
   });

@@ -16,8 +16,16 @@ import { adminDate } from '../../api';
 import { useAdminStatistics } from '../hooks/useAdminStatistics';
 
 const number = new Intl.NumberFormat('ko-KR');
-const axis = { tickLine: false, axisLine: false, tick: { fill: '#737373', fontSize: 12 } };
-const tooltipStyle = { border: '1px solid #e5e5e5', borderRadius: 10, fontSize: 13 };
+const axis = {
+  tickLine: false,
+  axisLine: false,
+  tick: { fill: '#737373', fontSize: 12 },
+};
+const tooltipStyle = {
+  border: '1px solid #e5e5e5',
+  borderRadius: 10,
+  fontSize: 13,
+};
 
 export default function UserStatistics() {
   const [days, setDays] = useState<7 | 30>(30);
@@ -60,10 +68,17 @@ export default function UserStatistics() {
     },
   ];
   const chartData =
-    data?.daily.map((day) => ({ ...day, label: day.date.slice(5).replace('-', '.') })) ?? [];
+    data?.daily.map((day) => ({
+      ...day,
+      label: day.date.slice(5).replace('-', '.'),
+    })) ?? [];
   const hasActivity = sum('likes') + sum('matches') + sum('messages') > 0;
   return (
-    <section className="mb-8" aria-labelledby="user-statistics-title" aria-busy={loading}>
+    <section
+      className="mb-8"
+      aria-labelledby="user-statistics-title"
+      aria-busy={loading}
+    >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 id="user-statistics-title" className="text-xl font-semibold">
@@ -96,7 +111,11 @@ export default function UserStatistics() {
           className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-800"
         >
           {error}
-          <button type="button" className="ml-3 underline" onClick={() => refresh()}>
+          <button
+            type="button"
+            className="ml-3 underline"
+            onClick={() => refresh()}
+          >
             다시 불러오기
           </button>
         </div>
@@ -105,15 +124,19 @@ export default function UserStatistics() {
           role="status"
           className="flex h-48 items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white text-sm text-neutral-600"
         >
-          <RefreshCw size={16} className="animate-spin motion-reduce:animate-none" /> 통계를
-          불러오는 중…
+          <RefreshCw
+            size={16}
+            className="animate-spin motion-reduce:animate-none"
+          />{' '}
+          통계를 불러오는 중…
         </div>
       ) : (
         <>
           <div className="mb-4 flex flex-wrap justify-between gap-2 text-xs text-neutral-500">
             <span>
               {data.daily[0]?.date.replaceAll('-', '.')} –{' '}
-              {data.daily.at(-1)?.date.replaceAll('-', '.')} · 한국 시간 · 오늘은 현재까지 집계
+              {data.daily.at(-1)?.date.replaceAll('-', '.')} · 한국 시간 ·
+              오늘은 현재까지 집계
             </span>
             <span>{adminDate(data.updatedAt, true)} 업데이트</span>
           </div>
@@ -131,7 +154,9 @@ export default function UserStatistics() {
                 </div>
                 <p className="mt-3! text-3xl font-semibold tracking-tight tabular-nums">
                   {number.format(value)}
-                  <span className="ml-1.5 text-sm font-normal text-neutral-500">{unit}</span>
+                  <span className="ml-1.5 text-sm font-normal text-neutral-500">
+                    {unit}
+                  </span>
                 </p>
                 <p className="mt-2! text-xs text-neutral-500">{sub}</p>
               </div>
@@ -141,7 +166,8 @@ export default function UserStatistics() {
             <div className="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 max-sm:p-3">
               <h2 className="text-sm font-semibold">신규 가입 추이</h2>
               <p className="mt-1! mb-5! text-xs text-neutral-500">
-                일별 신규 가입 회원 수{sum('signups') === 0 && ' · 기간 내 신규 가입이 없습니다.'}
+                일별 신규 가입 회원 수
+                {sum('signups') === 0 && ' · 기간 내 신규 가입이 없습니다.'}
               </p>
               <ResponsiveContainer width="100%" height={250} minWidth={0}>
                 <AreaChart
@@ -150,12 +176,26 @@ export default function UserStatistics() {
                   accessibilityLayer
                 >
                   <defs>
-                    <linearGradient id="admin-signups" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient
+                      id="admin-signups"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
                       <stop offset="0%" stopColor="#6366f1" stopOpacity={0.2} />
-                      <stop offset="100%" stopColor="#6366f1" stopOpacity={0.02} />
+                      <stop
+                        offset="100%"
+                        stopColor="#6366f1"
+                        stopOpacity={0.02}
+                      />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="#f0f0f0"
+                  />
                   <XAxis dataKey="label" {...axis} minTickGap={24} />
                   <YAxis {...axis} allowDecimals={false} domain={[0, 'auto']} />
                   <Tooltip
@@ -175,7 +215,9 @@ export default function UserStatistics() {
               </ResponsiveContainer>
             </div>
             <div className="min-w-0 rounded-xl border border-neutral-200 bg-white p-5 max-sm:p-3">
-              <h2 className="text-sm font-semibold">좋아요 · 매칭 · 대화 추이</h2>
+              <h2 className="text-sm font-semibold">
+                좋아요 · 매칭 · 대화 추이
+              </h2>
               <p className="mt-1! mb-5! text-xs text-neutral-500">
                 일별 활동 건수 · 메시지 총 {number.format(sum('messages'))}건
                 {!hasActivity && ' · 기간 내 활동이 없습니다.'}
@@ -186,14 +228,21 @@ export default function UserStatistics() {
                   margin={{ top: 10, right: 8, left: -25, bottom: 0 }}
                   accessibilityLayer
                 >
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="#f0f0f0"
+                  />
                   <XAxis dataKey="label" {...axis} minTickGap={24} />
                   <YAxis {...axis} allowDecimals={false} domain={[0, 'auto']} />
                   <Tooltip
                     contentStyle={tooltipStyle}
                     labelFormatter={(_, items) => items[0]?.payload?.date ?? ''}
                   />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: 12, paddingTop: 12 }} />
+                  <Legend
+                    iconType="circle"
+                    wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
+                  />
                   <Line
                     type="linear"
                     dataKey="likes"

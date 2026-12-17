@@ -63,8 +63,12 @@ export default function MatchingPresetDialogs({
               select={state.setSelectedPresetId}
               create={() => state.startDraft()}
               edit={state.startDraft}
-              remove={(preset, trigger) => state.openConfirmation('delete', preset, trigger)}
-              apply={(preset, trigger) => state.openConfirmation('apply', preset, trigger)}
+              remove={(preset, trigger) =>
+                state.openConfirmation('delete', preset, trigger)
+              }
+              apply={(preset, trigger) =>
+                state.openConfirmation('apply', preset, trigger)
+              }
               close={state.closeWorkspace}
             />
           )}

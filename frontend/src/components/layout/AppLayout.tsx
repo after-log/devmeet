@@ -73,7 +73,10 @@ const AppLayout = () => {
                 className="mb-5 rounded-lg border border-danger p-3 text-xs text-danger"
               >
                 {error}
-                <button className="ml-3 underline" onClick={() => void reconnect()}>
+                <button
+                  className="ml-3 underline"
+                  onClick={() => void reconnect()}
+                >
                   다시 연결
                 </button>
               </div>

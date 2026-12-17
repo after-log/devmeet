@@ -20,7 +20,9 @@ export const PersonRow = ({
       <strong>
         {person.name}, {person.age}
       </strong>
-      <small className="truncate">{note ?? `${person.job} · ${person.location}`}</small>
+      <small className="truncate">
+        {note ?? `${person.job} · ${person.location}`}
+      </small>
     </span>
     {end ?? <ChevronRight className="ico" aria-hidden="true" />}
   </button>

@@ -22,7 +22,10 @@ export type ProfileFieldConfig = { label: string } & (
   | { kind: 'tags' }
 );
 
-export const profileEditFields: Record<EditableProfileField, ProfileFieldConfig> = {
+export const profileEditFields: Record<
+  EditableProfileField,
+  ProfileFieldConfig
+> = {
   photos: { label: '프로필 사진', kind: 'photos' },
   name: { label: '프로필 이름', kind: 'text', maxLength: 30 },
   age: { label: '나이', kind: 'number', min: 19, max: 80 },
@@ -43,14 +46,23 @@ export const profileEditFields: Record<EditableProfileField, ProfileFieldConfig>
   tags: { label: '나를 표현하는 태그', kind: 'tags' },
   meeting: { label: '만남 빈도', kind: 'select', options: MEETING },
   contact: { label: '연락 빈도', kind: 'select', options: CONTACT },
-  preference: { label: '만나고 싶은 사람', kind: 'select', options: PREFERENCE },
+  preference: {
+    label: '만나고 싶은 사람',
+    kind: 'select',
+    options: PREFERENCE,
+  },
   smoking: { label: '흡연', kind: 'select', options: SMOKING },
   drinking: { label: '음주', kind: 'select', options: DRINKING },
   religion: { label: '종교', kind: 'select', options: RELIGION },
 };
 
-export const isEditableProfileField = (field: string): field is EditableProfileField =>
-  Object.hasOwn(profileEditFields, field);
+export const isEditableProfileField = (
+  field: string,
+): field is EditableProfileField => Object.hasOwn(profileEditFields, field);
 
 export const profilePhotos = (profile: Profile) =>
-  profile.photos?.length ? profile.photos : profile.photo ? [profile.photo] : [];
+  profile.photos?.length
+    ? profile.photos
+    : profile.photo
+      ? [profile.photo]
+      : [];

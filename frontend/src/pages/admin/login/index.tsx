@@ -4,13 +4,33 @@ import { setFormError } from '@/hooks/setFormError';
 import { adminLoginSchema } from '@/validation/auth';
 import { FormErrors } from '@/components/ui/form-errors';
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  ShieldCheck,
+} from 'lucide-react';
 import { useAdmin } from '../hooks/useAdmin';
-import { AdminButton, AdminSurface, Field, IconButton } from '../components/AdminUI';
+import {
+  AdminButton,
+  AdminSurface,
+  Field,
+  IconButton,
+} from '../components/AdminUI';
 
 export default function AdminLoginPage() {
-  const { authenticated, booting, busy, login, error: sessionError, initialize } = useAdmin();
-  const form = useSchemaForm(adminLoginSchema, { defaultValues: { id: '', password: '' } });
+  const {
+    authenticated,
+    booting,
+    busy,
+    login,
+    error: sessionError,
+    initialize,
+  } = useAdmin();
+  const form = useSchemaForm(adminLoginSchema, {
+    defaultValues: { id: '', password: '' },
+  });
   const [showPassword, setShowPassword] = useState(false);
   if (booting)
     return (
@@ -30,7 +50,10 @@ export default function AdminLoginPage() {
   return (
     <AdminSurface className="grid min-h-dvh grid-cols-2 bg-white max-sm:block">
       <div className="flex min-h-dvh flex-col justify-between bg-[#e5e5e5] px-16.25 py-12.5 max-[900px]:p-10 max-sm:min-h-0 max-sm:px-7 max-sm:py-6.25">
-        <Link to="/" className="font-mono text-[33px] font-bold tracking-[-2px] text-[#262626]">
+        <Link
+          to="/"
+          className="font-mono text-[33px] font-bold tracking-[-2px] text-[#262626]"
+        >
           찌릿
         </Link>
         <div className="max-sm:hidden">
@@ -61,11 +84,17 @@ export default function AdminLoginPage() {
         </small>
       </div>
       <main className="grid place-items-center p-11.25 max-sm:px-7 max-sm:py-8.75">
-        <form noValidate onSubmit={submit} className="w-full max-w-87.5 max-sm:max-w-100">
+        <form
+          noValidate
+          onSubmit={submit}
+          className="w-full max-w-87.5 max-sm:max-w-100"
+        >
           <div className="mb-5.75 grid size-12 place-items-center rounded-xl bg-[#f5f5f5] text-neutral-600">
             <LockKeyhole size={23} />
           </div>
-          <h2 className="mb-2! text-[25px] font-semibold max-sm:text-[23px]">관리자 로그인</h2>
+          <h2 className="mb-2! text-[25px] font-semibold max-sm:text-[23px]">
+            관리자 로그인
+          </h2>
           <p className="mb-7.25! text-sm text-neutral-600">
             관리자 계정으로 워크스페이스에 접속하세요.
           </p>
@@ -111,11 +140,17 @@ export default function AdminLoginPage() {
             {busy ? '로그인 중…' : '로그인'} <ArrowRight size={17} />
           </AdminButton>
           {sessionError && (
-            <AdminButton className="mt-3 w-full" onClick={() => void initialize()}>
+            <AdminButton
+              className="mt-3 w-full"
+              onClick={() => void initialize()}
+            >
               서버 연결 다시 확인
             </AdminButton>
           )}
-          <Link className="mt-6.5 block text-center text-[13px] text-neutral-600" to="/">
+          <Link
+            className="mt-6.5 block text-center text-[13px] text-neutral-600"
+            to="/"
+          >
             ← 서비스로 돌아가기
           </Link>
         </form>

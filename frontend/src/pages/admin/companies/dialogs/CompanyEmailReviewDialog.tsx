@@ -30,7 +30,11 @@ export default function CompanyEmailReviewDialog({
       danger={decision === 'REJECTED'}
       submitLabel={decision === 'APPROVED' ? '승인' : '반려'}
       form={form}
-      onSubmit={canReview ? (input) => companyMutations.review(request.id, input) : undefined}
+      onSubmit={
+        canReview
+          ? (input) => companyMutations.review(request.id, input)
+          : undefined
+      }
     >
       <CompanyEmailRequestDetails request={request} />
       {canReview && (
@@ -46,7 +50,10 @@ export default function CompanyEmailReviewDialog({
               <Field label="승인 범위">
                 <select {...form.register('scope')} className={selectClass}>
                   <option value="MEMBER">이 회원만 승인</option>
-                  <option value="DOMAIN" disabled={request.sharedDomain || !request.website}>
+                  <option
+                    value="DOMAIN"
+                    disabled={request.sharedDomain || !request.website}
+                  >
                     기업 도메인 전체 승인
                   </option>
                 </select>

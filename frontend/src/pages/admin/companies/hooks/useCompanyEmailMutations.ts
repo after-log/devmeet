@@ -27,13 +27,22 @@ export function useCompanyEmailMutations() {
   });
   const activate = useMutation({
     mutationKey: mutationKeys.admin.companyDomainActivate.mutationKey,
-    mutationFn: ({ domain, active, note }: { domain: string; active: boolean; note: string }) =>
-      adminApi.activateCompanyDomain(domain, active, note),
+    mutationFn: ({
+      domain,
+      active,
+      note,
+    }: {
+      domain: string;
+      active: boolean;
+      note: string;
+    }) => adminApi.activateCompanyDomain(domain, active, note),
     onSuccess,
   });
   return {
-    review: (id: string, input: Parameters<typeof adminApi.reviewCompanyEmail>[1]) =>
-      review.mutateAsync({ id, input }),
+    review: (
+      id: string,
+      input: Parameters<typeof adminApi.reviewCompanyEmail>[1],
+    ) => review.mutateAsync({ id, input }),
     register: register.mutateAsync,
     activate: (domain: string, active: boolean, note: string) =>
       activate.mutateAsync({ domain, active, note }),

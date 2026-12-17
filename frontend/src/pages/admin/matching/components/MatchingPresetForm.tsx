@@ -36,7 +36,10 @@ export default function MatchingPresetForm({
         serverError={error}
         className="mb-4! rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
       />
-      <fieldset disabled={submitting || !ready} className="m-0 min-w-0 border-0 p-0">
+      <fieldset
+        disabled={submitting || !ready}
+        className="m-0 min-w-0 border-0 p-0"
+      >
         <label className="mb-4 block text-sm font-medium">
           프리셋 이름
           <input
@@ -87,7 +90,11 @@ export default function MatchingPresetForm({
           <AdminButton disabled={submitting} onClick={onCancel}>
             {backLabel}
           </AdminButton>
-          <AdminButton type="submit" variant="primary" disabled={submitting || !ready}>
+          <AdminButton
+            type="submit"
+            variant="primary"
+            disabled={submitting || !ready}
+          >
             {submitting
               ? '처리 중…'
               : editing

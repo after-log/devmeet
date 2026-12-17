@@ -8,9 +8,10 @@
   font-weight: normal;
   font-display: swap;
   unicode-range:
-    U+00A9, U+00AE, U+203C, U+2049, U+2122, U+2139, U+2194-2199, U+21A9-21AA, U+231A-231B, U+2328,
-    U+23CF, U+23E9-23FA, U+24C2, U+25AA-25AB, U+25B6, U+25C0, U+25FB-25FE, U+2600-27BF, U+2934-2935,
-    U+2B05-2B07, U+2B1B-2B1C, U+2B50, U+2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+200D,
+    U+00A9, U+00AE, U+203C, U+2049, U+2122, U+2139, U+2194-2199, U+21A9-21AA,
+    U+231A-231B, U+2328, U+23CF, U+23E9-23FA, U+24C2, U+25AA-25AB, U+25B6,
+    U+25C0, U+25FB-25FE, U+2600-27BF, U+2934-2935, U+2B05-2B07, U+2B1B-2B1C,
+    U+2B50, U+2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+200D,
     U+1F000-1FAFF;
 }
 
@@ -63,10 +64,11 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --font-sans:
-    'Mona12Emoji', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
-    'Noto Sans KR', sans-serif;
+    'Mona12Emoji', 'Pretendard Variable', Pretendard, -apple-system,
+    BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
   /* 제목류는 Mona10 픽셀 글꼴 */
-  --font-display: 'Mona12Emoji', 'Mona10', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  --font-display:
+    'Mona12Emoji', 'Mona10', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   --font-mono: 'Mona12Emoji', 'JetBrains Mono', monospace;
 
   @keyframes pixel-load {

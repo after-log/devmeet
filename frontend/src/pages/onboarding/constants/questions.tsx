@@ -48,7 +48,12 @@ export const QUESTIONS: Question[] = [
     fields: ['name'],
   },
   { id: 'body', title: '나이와 키를 알려 주세요.', fields: ['age', 'height'] },
-  { id: 'gender', title: '성별을 골라 주세요.', fields: ['gender'], auto: true },
+  {
+    id: 'gender',
+    title: '성별을 골라 주세요.',
+    fields: ['gender'],
+    auto: true,
+  },
   {
     id: 'region',
     title: '어디에 살고 있나요?',

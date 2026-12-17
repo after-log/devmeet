@@ -18,29 +18,44 @@ const MePage = () => {
   const { logout } = useMemberActions();
   const navigate = useNavigate();
   const { user, demo, demoValueAnswers, openSheet } = useApp();
-  const { sections: valueSections, loading: catalogLoading } = useValueCatalog(demo);
+  const { sections: valueSections, loading: catalogLoading } =
+    useValueCatalog(demo);
   const questions = valueSections.flatMap((section) => section.questions);
   const p = user?.profile;
   const name = p?.name ?? '체험 계정';
-  const photoStatus = photoStatusLabels.get(user?.verification?.photoStatus ?? '') ?? '사진 미등록';
+  const photoStatus =
+    photoStatusLabels.get(user?.verification?.photoStatus ?? '') ??
+    '사진 미등록';
   const answers = demo ? demoValueAnswers : (p?.valueAnswers ?? {});
-  const answered = questions.filter((q) => answers[q.id]?.choice != null).length;
+  const answered = questions.filter(
+    (q) => answers[q.id]?.choice != null,
+  ).length;
   const publicAnswers = publicValueAnswers(answers, questions);
-  const total = valueSections.reduce((sum, section) => sum + section.questions.length, 0);
+  const total = valueSections.reduce(
+    (sum, section) => sum + section.questions.length,
+    0,
+  );
   return (
     <>
       <h2>나의 프로필</h2>
       <div className="profile-self">
         <div className="shrink-0">
           <Avatar
-            person={{ name, photo: demo ? demoProfilePhoto : p?.photos?.[0] || p?.photo || '' }}
+            person={{
+              name,
+              photo: demo ? demoProfilePhoto : p?.photos?.[0] || p?.photo || '',
+            }}
             size={56}
           />
         </div>
         <div className="min-w-0">
           <h3>
             {name}
-            {p ? <span className="ml-2 font-mono text-[14px] text-fg-3">{p.age}</span> : null}
+            {p ? (
+              <span className="ml-2 font-mono text-[14px] text-fg-3">
+                {p.age}
+              </span>
+            ) : null}
           </h3>
           <div className="flex flex-wrap items-baseline gap-x-2 text-xs leading-6 text-fg-3">
             <p className="m-0 wrap-anywhere">
@@ -62,9 +77,14 @@ const MePage = () => {
       {!demo && p && profilePhotos(p).length < 3 && (
         <div className="panel">
           <p className="text-sm">
-            프로필 사진을 최소 3장 등록해 주세요. 사진 승인 후 다른 회원에게 공개돼요.
+            프로필 사진을 최소 3장 등록해 주세요. 사진 승인 후 다른 회원에게
+            공개돼요.
           </p>
-          <Link className="btn full" to="/me/edit/photos" state={{ fromMe: true }}>
+          <Link
+            className="btn full"
+            to="/me/edit/photos"
+            state={{ fromMe: true }}
+          >
             사진 추가하기
           </Link>
         </div>
@@ -79,8 +99,8 @@ const MePage = () => {
             일상부터 연애까지, 나다운 답을 골라보세요.
           </span>
           <span className="mt-3 block font-mono text-[11px] text-point">
-            {answered} / {catalogLoading && !total ? '…' : total} 답변 · 프로필 공개{' '}
-            {publicAnswers.length} / {PUBLIC_VALUE_LIMIT}
+            {answered} / {catalogLoading && !total ? '…' : total} 답변 · 프로필
+            공개 {publicAnswers.length} / {PUBLIC_VALUE_LIMIT}
           </span>
         </span>
         <ChevronRight className="size-5 text-fg-3" aria-hidden="true" />
@@ -112,7 +132,10 @@ const MePage = () => {
           </span>
         </Link>
       )}
-      <button className="settings-row" onClick={() => openSheet({ kind: 'filters' })}>
+      <button
+        className="settings-row"
+        onClick={() => openSheet({ kind: 'filters' })}
+      >
         추천 조건
         <span>
           {p?.region ? `${p.region} · ` : ''}
@@ -120,13 +143,19 @@ const MePage = () => {
           <ChevronRight className="ico" aria-hidden="true" />
         </span>
       </button>
-      <button className="settings-row" onClick={() => openSheet({ kind: 'blocked' })}>
+      <button
+        className="settings-row"
+        onClick={() => openSheet({ kind: 'blocked' })}
+      >
         차단한 프로필
         <span>
           <ChevronRight className="ico" aria-hidden="true" />
         </span>
       </button>
-      <button className="settings-row" onClick={() => openSheet({ kind: 'privacy' })}>
+      <button
+        className="settings-row"
+        onClick={() => openSheet({ kind: 'privacy' })}
+      >
         개인정보 안내
         <span>
           <ChevronRight className="ico" aria-hidden="true" />
@@ -153,7 +182,9 @@ const MePage = () => {
         </span>
       </button>
       <p className="tip">
-        {demo ? '가상 프로필을 둘러보는 중이에요.' : '프로필과 대화는 서버에 안전하게 저장돼요.'}
+        {demo
+          ? '가상 프로필을 둘러보는 중이에요.'
+          : '프로필과 대화는 서버에 안전하게 저장돼요.'}
       </p>
     </>
   );

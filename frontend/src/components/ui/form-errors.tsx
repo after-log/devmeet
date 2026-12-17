@@ -2,7 +2,8 @@ import type { FieldErrors, FieldValues } from 'react-hook-form';
 
 function firstMessage(error: unknown): string | undefined {
   if (!error || typeof error !== 'object') return;
-  if ('message' in error && typeof error.message === 'string') return error.message;
+  if ('message' in error && typeof error.message === 'string')
+    return error.message;
   for (const [key, value] of Object.entries(error)) {
     if (key === 'ref' || key === 'types') continue;
     const message = firstMessage(value);

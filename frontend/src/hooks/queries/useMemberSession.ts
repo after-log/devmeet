@@ -27,7 +27,10 @@ export function useMemberSession() {
     const error = session.error ?? snapshot.error;
     useApp.setState((state) => ({
       booted: true,
-      user: data && snapshot.dataUpdatedAt >= session.dataUpdatedAt ? data.user : (user ?? null),
+      user:
+        data && snapshot.dataUpdatedAt >= session.dataUpdatedAt
+          ? data.user
+          : (user ?? null),
       ...(!user?.profile
         ? {
             people: [],
@@ -47,7 +50,10 @@ export function useMemberSession() {
             nextRefreshAt: data.recommendations.nextRefreshAt ?? null,
             connections: data.connections,
             notice: data.recommendations.notice ?? '',
-            index: Math.min(state.index, Math.max(0, data.recommendations.people.length - 1)),
+            index: Math.min(
+              state.index,
+              Math.max(0, data.recommendations.people.length - 1),
+            ),
           }
         : {}),
       error: error?.message ?? '',

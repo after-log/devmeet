@@ -71,14 +71,17 @@ export default function MockMembersDialog({
               </p>
               <AdminButton
                 disabled={busy || confirmDelete}
-                onClick={() => action.mutate(state.enabled ? 'disable' : 'enable')}
+                onClick={() =>
+                  action.mutate(state.enabled ? 'disable' : 'enable')
+                }
               >
                 {state.enabled ? '비활성화' : '활성화'}
               </AdminButton>
             </div>
             {!state.enabled && (
               <p className="text-xs text-neutral-600">
-                비활성 상태에서는 자동 등록, 테스트 계정 로그인과 추천을 사용할 수 없어요.
+                비활성 상태에서는 자동 등록, 테스트 계정 로그인과 추천을 사용할
+                수 없어요.
               </p>
             )}
             {state.enabled && !confirmDelete && (
@@ -106,17 +109,23 @@ export default function MockMembersDialog({
                   비밀번호는 새로 등록하는 회원에게만 적용돼요.
                 </p>
                 <AdminButton type="submit" variant="primary" disabled={busy}>
-                  {busy && action.variables === 'create' ? '등록 중…' : '등록하기'}
+                  {busy && action.variables === 'create'
+                    ? '등록 중…'
+                    : '등록하기'}
                 </AdminButton>
               </form>
             )}
             {confirmDelete ? (
               <div className="space-y-3 rounded-lg border border-red-200 p-4">
                 <p className="text-sm text-red-700">
-                  테스트 계정 {state.count}명과 연결된 매칭, 대화, 프로필 사진을 영구 삭제해요.
+                  테스트 계정 {state.count}명과 연결된 매칭, 대화, 프로필 사진을
+                  영구 삭제해요.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <AdminButton disabled={busy} onClick={() => setConfirmDelete(false)}>
+                  <AdminButton
+                    disabled={busy}
+                    onClick={() => setConfirmDelete(false)}
+                  >
                     취소
                   </AdminButton>
                   <AdminButton

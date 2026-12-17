@@ -29,8 +29,10 @@ export function createMatchingPresetDraft(
   return preset
     ? {
         baseId: mode === 'version' ? preset.id : null,
-        name: mode === 'copy' ? `${preset.name.slice(0, 57)} 복사` : preset.name,
-        description: preset.legacyScoring && mode === 'copy' ? '' : preset.description,
+        name:
+          mode === 'copy' ? `${preset.name.slice(0, 57)} 복사` : preset.name,
+        description:
+          preset.legacyScoring && mode === 'copy' ? '' : preset.description,
         valuesWeight: preset.legacyScoring ? 40 : preset.valuesWeight,
         meetingWeight: preset.legacyScoring ? 30 : preset.meetingWeight,
         contactWeight: preset.legacyScoring ? 30 : preset.contactWeight,

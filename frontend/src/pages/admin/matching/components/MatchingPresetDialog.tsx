@@ -1,7 +1,11 @@
 import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
-import { AdminButton, AdminSurface, IconButton } from '../../components/AdminUI';
+import {
+  AdminButton,
+  AdminSurface,
+  IconButton,
+} from '../../components/AdminUI';
 import type { MatchingPreset } from '../../types';
 
 export default function MatchingPresetDialog({
@@ -65,7 +69,9 @@ export default function MatchingPresetDialog({
             <div className="mb-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4">
               <p className="text-sm font-semibold">
                 {preset.name}{' '}
-                <span className="font-normal text-neutral-500">v{preset.version}</span>
+                <span className="font-normal text-neutral-500">
+                  v{preset.version}
+                </span>
               </p>
               {!deleting && (
                 <p className="mt-2! text-xs text-neutral-600">

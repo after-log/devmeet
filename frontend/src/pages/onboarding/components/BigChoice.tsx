@@ -15,7 +15,12 @@ const BigChoice = ({
   description?: string;
   icon?: ReactNode;
 }) => (
-  <button type="button" className="big-choice" aria-pressed={selected} onClick={onPick}>
+  <button
+    type="button"
+    className="big-choice"
+    aria-pressed={selected}
+    onClick={onPick}
+  >
     {icon && <span className="big-choice-icon">{icon}</span>}
     <span className="min-w-0 flex-1">
       <strong>{title}</strong>

@@ -9,10 +9,18 @@ const secondaryAction =
   'inline-flex min-h-10 items-center rounded-sm text-xs text-fg-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-point';
 
 /** 처음 온 사람에게 한 장씩 보여 주는 소개. 제목 끝 점만 초록으로 강조한다 */
-const SLIDES: { title: string; lead: [string, string]; closing?: string; scene: SceneName }[] = [
+const SLIDES: {
+  title: string;
+  lead: [string, string];
+  closing?: string;
+  scene: SceneName;
+}[] = [
   {
     title: '개발자와의 소개팅',
-    lead: ['같은 일을 해서 더 잘 통하는 사람도', '다른 일을 해서 더 궁금한 사람도'],
+    lead: [
+      '같은 일을 해서 더 잘 통하는 사람도',
+      '다른 일을 해서 더 궁금한 사람도',
+    ],
     closing: '서로의 하루가 궁금해지는 만남',
     scene: 'welcome',
   },
@@ -127,16 +135,26 @@ const IntroSlides = () => {
 
       {/* 버튼은 화면 아래에 늘 붙어 있다. 그 높이만큼 빈 자리를 둬 그림이 가리지 않게 한다 */}
       <div
-        className={step < LAST ? 'tour-actions-space' : 'tour-actions-space last'}
+        className={
+          step < LAST ? 'tour-actions-space' : 'tour-actions-space last'
+        }
         aria-hidden="true"
       />
       <div className="tour-actions">
         {step < LAST ? (
           <>
-            <button type="button" className="tour-next" onClick={() => go(step + 1)}>
+            <button
+              type="button"
+              className="tour-next"
+              onClick={() => go(step + 1)}
+            >
               다음
             </button>
-            <button type="button" className="tour-skip" onClick={() => go(LAST)}>
+            <button
+              type="button"
+              className="tour-skip"
+              onClick={() => go(LAST)}
+            >
               건너뛰기
             </button>
           </>
@@ -145,7 +163,9 @@ const IntroSlides = () => {
             <SocialButtons />
             <div
               className={
-                localPasswordLogin ? 'mt-3 flex flex-wrap justify-center gap-x-5' : undefined
+                localPasswordLogin
+                  ? 'mt-3 flex flex-wrap justify-center gap-x-5'
+                  : undefined
               }
             >
               {localPasswordLogin && (
@@ -208,10 +228,18 @@ const SignedUpWelcome = () => {
         </li>
       </ul>
       <div className="mt-4 space-y-2">
-        <button type="button" className="btn full" onClick={() => navigate('/onboarding')}>
+        <button
+          type="button"
+          className="btn full"
+          onClick={() => navigate('/onboarding')}
+        >
           프로필 이어서 만들기
         </button>
-        <button type="button" className="btn secondary full" onClick={() => void logout()}>
+        <button
+          type="button"
+          className="btn secondary full"
+          onClick={() => void logout()}
+        >
           로그아웃
         </button>
       </div>

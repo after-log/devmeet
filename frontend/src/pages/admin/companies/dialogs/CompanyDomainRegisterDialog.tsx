@@ -6,7 +6,9 @@ import CompanyEmailActionDialog, {
   type CompanyEmailDialogCallbacks,
 } from './CompanyEmailActionDialog';
 
-export default function CompanyDomainRegisterDialog(callbacks: CompanyEmailDialogCallbacks) {
+export default function CompanyDomainRegisterDialog(
+  callbacks: CompanyEmailDialogCallbacks,
+) {
   const companyMutations = useCompanyEmailMutations();
   const form = useSchemaForm(companyDomainRegistrationSchema, {
     defaultValues: { company: '', domain: '', website: '', note: '' },
@@ -23,7 +25,12 @@ export default function CompanyDomainRegisterDialog(callbacks: CompanyEmailDialo
       onSubmit={(input) => companyMutations.register(input)}
     >
       <Field label="회사명">
-        <input required maxLength={100} {...form.register('company')} className={field} />
+        <input
+          required
+          maxLength={100}
+          {...form.register('company')}
+          className={field}
+        />
       </Field>
       <Field label="이메일 도메인">
         <input
@@ -45,8 +52,8 @@ export default function CompanyDomainRegisterDialog(callbacks: CompanyEmailDialo
         />
       </Field>
       <p className="mt-4! text-sm text-neutral-600">
-        정확히 일치하는 이메일 도메인만 자동 승인합니다. 하위 도메인은 별도로 등록해야 합니다.
-        알려진 공용·임시 메일 도메인은 등록할 수 없습니다.
+        정확히 일치하는 이메일 도메인만 자동 승인합니다. 하위 도메인은 별도로
+        등록해야 합니다. 알려진 공용·임시 메일 도메인은 등록할 수 없습니다.
       </p>
     </CompanyEmailActionDialog>
   );

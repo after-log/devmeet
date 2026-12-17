@@ -25,5 +25,12 @@ export default function AdminPhoto({
         <ImageOff size={20} />
       </span>
     );
-  return <img src={src} alt={alt} className={className} onError={() => setFailed(src)} />;
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      onError={() => setFailed(src)}
+    />
+  );
 }

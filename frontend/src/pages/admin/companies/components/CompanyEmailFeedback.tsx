@@ -12,15 +12,25 @@ export default function CompanyEmailFeedback({
   return (
     <>
       {error && (
-        <p role="alert" className="mb-4! rounded-lg bg-red-50 p-4 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mb-4! rounded-lg bg-red-50 p-4 text-sm text-red-800"
+        >
           {error}
-          <button disabled={loading} className="ml-3 underline" onClick={refresh}>
+          <button
+            disabled={loading}
+            className="ml-3 underline"
+            onClick={refresh}
+          >
             다시 불러오기
           </button>
         </p>
       )}
       {notice && (
-        <p role="status" className="mb-4! rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">
+        <p
+          role="status"
+          className="mb-4! rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800"
+        >
           {notice}
         </p>
       )}

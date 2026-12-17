@@ -23,7 +23,9 @@ export default function QuestionsTable({
         accessorKey: 'id',
         header: '문항 ID',
         cell: ({ row }) => (
-          <span className="font-mono text-[13px] text-neutral-600">{row.original.id}</span>
+          <span className="font-mono text-[13px] text-neutral-600">
+            {row.original.id}
+          </span>
         ),
       },
       {
@@ -43,7 +45,9 @@ export default function QuestionsTable({
         cell: ({ row: { original: question } }) => (
           <div className="min-w-66 whitespace-normal">
             <strong className="text-sm">{question.text}</strong>
-            <small className="max-w-135 leading-[1.8]">{question.options.join(' · ')}</small>
+            <small className="max-w-135 leading-[1.8]">
+              {question.options.join(' · ')}
+            </small>
           </div>
         ),
       },

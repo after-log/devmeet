@@ -27,7 +27,9 @@ export default function MatchingPresetLibrary({
         className="mb-4! text-base font-semibold"
       >
         프리셋 보관함{' '}
-        <span className="ml-1 text-sm font-normal text-neutral-500">{presets.length}</span>
+        <span className="ml-1 text-sm font-normal text-neutral-500">
+          {presets.length}
+        </span>
       </h2>
       <div className="grid grid-cols-2 gap-4 max-[1000px]:grid-cols-1">
         {presets.map((preset) => (
@@ -42,7 +44,9 @@ export default function MatchingPresetLibrary({
             <div className="p-5">
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <h3 className="text-sm font-semibold">{preset.name}</h3>
-                <span className="text-xs text-neutral-500">v{preset.version}</span>
+                <span className="text-xs text-neutral-500">
+                  v{preset.version}
+                </span>
                 {preset.id === activeId && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white">
                     <Check size={12} /> 적용 중
@@ -54,7 +58,9 @@ export default function MatchingPresetLibrary({
               </p>
               <WeightBar preset={preset} />
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-neutral-100 pt-3">
-                <span className="text-xs text-neutral-500">{adminDate(preset.createdAt)} 저장</span>
+                <span className="text-xs text-neutral-500">
+                  {adminDate(preset.createdAt)} 저장
+                </span>
                 <AdminButton
                   disabled={busy}
                   aria-label={`${preset.name} v${preset.version} 수정`}

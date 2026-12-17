@@ -7,7 +7,11 @@ export const FilterTabs = <Value extends string>({
   value,
   onValueChange,
 }: FilterTabsProps<Value>) => (
-  <div className="filter-row mb-0 border-b border-line" role="group" aria-label={label}>
+  <div
+    className="filter-row mb-0 border-b border-line"
+    role="group"
+    aria-label={label}
+  >
     {options.map((option) => (
       <button
         key={option.value}

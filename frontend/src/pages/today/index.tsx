@@ -9,8 +9,16 @@ import CoverCarousel from './components/CoverCarousel';
 
 const TodayPage = () => {
   const navigate = useNavigate();
-  const { people, index, setIndex, remaining, nextRefreshAt, openSheet, refresh, notice } =
-    useApp();
+  const {
+    people,
+    index,
+    setIndex,
+    remaining,
+    nextRefreshAt,
+    openSheet,
+    refresh,
+    notice,
+  } = useApp();
   const p = people[index];
   const count = people.length;
   const showCard = (targetIndex: number) => setIndex(targetIndex);
@@ -51,7 +59,10 @@ const TodayPage = () => {
             title="좋은 만남을 준비하고 있어요"
             action={
               <>
-                <button className="btn secondary full" onClick={() => void refresh()}>
+                <button
+                  className="btn secondary full"
+                  onClick={() => void refresh()}
+                >
                   다시 확인하기
                 </button>
                 <PixelCountdown nextRefreshAt={nextRefreshAt} />
@@ -76,14 +87,18 @@ const TodayPage = () => {
               <PersonCard
                 person={person}
                 onOpen={() => navigate(`/people/${person.id}`)}
-                action={<LikeButton person={person} className="like-fab" iconOnly />}
+                action={
+                  <LikeButton person={person} className="like-fab" iconOnly />
+                }
               />
             )}
           </CoverCarousel>
           {dots}
           {remaining <= 0 && (
             <>
-              <p className="footnote mt-3! text-center">오늘의 좋아요를 모두 사용했어요.</p>
+              <p className="footnote mt-3! text-center">
+                오늘의 좋아요를 모두 사용했어요.
+              </p>
               <PixelCountdown nextRefreshAt={nextRefreshAt} />
             </>
           )}

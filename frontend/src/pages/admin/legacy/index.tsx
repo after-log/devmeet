@@ -7,7 +7,12 @@ import { toast } from 'sonner';
 const AdminPage = () => {
   const user = useApp((s) => s.user);
   const [page, setPage] = useState(0);
-  const { data, error, busy, act: saveAction } = useLegacyAdmin(page, !!user?.admin);
+  const {
+    data,
+    error,
+    busy,
+    act: saveAction,
+  } = useLegacyAdmin(page, !!user?.admin);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [target, setTarget] = useState('');
   const [suspensionReason, setSuspensionReason] = useState('');
@@ -56,13 +61,16 @@ const AdminPage = () => {
             ))}
             {data.pool.map((item) => (
               <p key={item.role} className="text-xs text-fg-3">
-                {item.role === 'developer' ? '개발자' : '비개발자'} {item.count}명
+                {item.role === 'developer' ? '개발자' : '비개발자'} {item.count}
+                명
               </p>
             ))}
           </div>
           <div className="panel">
             <h3>사진 검수 대기</h3>
-            {!data.photos.length && <p className="muted">대기 중인 사진이 없어요.</p>}
+            {!data.photos.length && (
+              <p className="muted">대기 중인 사진이 없어요.</p>
+            )}
             {data.photos.map((person) => (
               <div className="mb-6 space-y-3" key={person.id}>
                 <div className="grid grid-cols-3 gap-2">
@@ -85,7 +93,9 @@ const AdminPage = () => {
                   aria-label={person.name + ' 사진 검수 사유'}
                   placeholder="반려 사유"
                   value={notes[person.id] ?? ''}
-                  onChange={(e) => setNotes({ ...notes, [person.id]: e.target.value })}
+                  onChange={(e) =>
+                    setNotes({ ...notes, [person.id]: e.target.value })
+                  }
                 />
                 <div className="flex gap-2">
                   <button
@@ -120,16 +130,22 @@ const AdminPage = () => {
           </div>
           <div className="panel">
             <h3>신고 검토</h3>
-            {!data.reports.length && <p className="muted">대기 중인 신고가 없어요.</p>}
+            {!data.reports.length && (
+              <p className="muted">대기 중인 신고가 없어요.</p>
+            )}
             {data.reports.map((report) => (
               <div className="mb-5 space-y-3" key={report.id}>
                 <p>{report.reason}</p>
-                <p className="text-[10px] break-all text-fg-4">대상 회원: {report.targetId}</p>
+                <p className="text-[10px] break-all text-fg-4">
+                  대상 회원: {report.targetId}
+                </p>
                 <input
                   aria-label="신고 검토 메모"
                   placeholder="검토 메모"
                   value={notes[report.id] ?? ''}
-                  onChange={(e) => setNotes({ ...notes, [report.id]: e.target.value })}
+                  onChange={(e) =>
+                    setNotes({ ...notes, [report.id]: e.target.value })
+                  }
                 />
                 <div className="flex gap-2">
                   {(['VALID', 'DISMISSED'] as const).map((status) => (
@@ -152,7 +168,11 @@ const AdminPage = () => {
             ))}
           </div>
           <div className="flex justify-between">
-            <button className="back" disabled={page === 0} onClick={() => setPage(page - 1)}>
+            <button
+              className="back"
+              disabled={page === 0}
+              onClick={() => setPage(page - 1)}
+            >
               이전
             </button>
             <span>{page + 1}</span>
@@ -186,7 +206,10 @@ const AdminPage = () => {
                   className="btn secondary flex-1"
                   disabled={busy || !target || !suspensionReason.trim()}
                   onClick={() =>
-                    void act('/admin/accounts/' + target, { suspended, reason: suspensionReason })
+                    void act('/admin/accounts/' + target, {
+                      suspended,
+                      reason: suspensionReason,
+                    })
                   }
                 >
                   {suspended ? '이용 제한' : '제한 해제'}

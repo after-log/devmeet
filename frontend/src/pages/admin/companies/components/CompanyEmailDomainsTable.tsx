@@ -48,7 +48,8 @@ export default function CompanyEmailDomainsTable({
         accessorKey: 'active',
         header: '상태',
         enableGlobalFilter: false,
-        cell: ({ row }) => (row.original.active ? '자동 인증 사용 중' : '비활성'),
+        cell: ({ row }) =>
+          row.original.active ? '자동 인증 사용 중' : '비활성',
       },
       {
         accessorKey: 'updatedAt',

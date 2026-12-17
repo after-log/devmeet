@@ -51,7 +51,8 @@ export default function OnboardingStep({
         {...form.register(key, {
           // 비운 숫자 칸은 NaN 대신 '없음'으로 둔다
           setValueAs: numeric
-            ? (v: string | number) => (v === '' || v == null ? undefined : Number(v))
+            ? (v: string | number) =>
+                v === '' || v == null ? undefined : Number(v)
             : undefined,
           onChange: (event) =>
             setDraft({
@@ -66,7 +67,11 @@ export default function OnboardingStep({
     </label>
   );
 
-  const chips = (key: Parameters<typeof selectChip>[0], label: string, options: readonly string[]) => (
+  const chips = (
+    key: Parameters<typeof selectChip>[0],
+    label: string,
+    options: readonly string[],
+  ) => (
     <Controller
       key={key}
       name={key}
@@ -111,7 +116,10 @@ export default function OnboardingStep({
     case 'body':
       return (
         <div className="grid grid-cols-2 gap-3">
-          {textInput('age', '나이', '19–80', { numeric: true, autoFocus: true })}
+          {textInput('age', '나이', '19–80', {
+            numeric: true,
+            autoFocus: true,
+          })}
           {textInput('height', '키 (cm)', '예: 172', { numeric: true })}
         </div>
       );
@@ -129,7 +137,9 @@ export default function OnboardingStep({
     case 'work':
       return (
         <>
-          {textInput('job', '하는 일', '예: 백엔드 개발자', { autoFocus: true })}
+          {textInput('job', '하는 일', '예: 백엔드 개발자', {
+            autoFocus: true,
+          })}
           {chips('education', '최종 학력', EDUCATION)}
         </>
       );

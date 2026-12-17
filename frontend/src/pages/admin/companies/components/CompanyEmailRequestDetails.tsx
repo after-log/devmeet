@@ -2,7 +2,11 @@ import { adminDate } from '../../api';
 import { companyEmailStatusLabels } from '../../companyEmail';
 import type { CompanyEmailRequest } from '../../types';
 
-export default function CompanyEmailRequestDetails({ request }: { request: CompanyEmailRequest }) {
+export default function CompanyEmailRequestDetails({
+  request,
+}: {
+  request: CompanyEmailRequest;
+}) {
   return (
     <div className="mb-5 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm">
       <p className="font-semibold">
@@ -34,7 +38,9 @@ export default function CompanyEmailRequestDetails({ request }: { request: Compa
       )}
       <p className="mt-2! text-xs text-neutral-500">
         상태: {companyEmailStatusLabels[request.status]}
-        {request.scope ? ` · ${request.scope === 'DOMAIN' ? '도메인 승인' : '회원별 승인'}` : ''}
+        {request.scope
+          ? ` · ${request.scope === 'DOMAIN' ? '도메인 승인' : '회원별 승인'}`
+          : ''}
       </p>
     </div>
   );

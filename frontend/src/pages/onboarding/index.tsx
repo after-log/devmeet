@@ -6,10 +6,16 @@ import { useOnboarding } from './hooks/useOnboarding';
 
 export default function OnboardingPage() {
   const navigate = useNavigate();
-  const { user, name, showWelcome, dismissWelcome, built, formProps } = useOnboarding();
+  const { user, name, showWelcome, dismissWelcome, built, formProps } =
+    useOnboarding();
   if (!user) return <Navigate to="/" replace />;
-  if (showWelcome) return <SignupWelcome name={name} onContinue={dismissWelcome} />;
-  if (built) return <ProfileBuilt profile={built} onContinue={() => navigate('/today')} />;
-  if (user.profile && !formProps.saving) return <Navigate to="/me/edit" replace />;
+  if (showWelcome)
+    return <SignupWelcome name={name} onContinue={dismissWelcome} />;
+  if (built)
+    return (
+      <ProfileBuilt profile={built} onContinue={() => navigate('/today')} />
+    );
+  if (user.profile && !formProps.saving)
+    return <Navigate to="/me/edit" replace />;
   return <OnboardingForm {...formProps} />;
 }

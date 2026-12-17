@@ -65,7 +65,10 @@ export default function WorkEmailRequestForm({
           autoComplete="email"
           placeholder="name@company.com"
         />
-        <button className="btn secondary full" disabled={busy || resendSeconds > 0}>
+        <button
+          className="btn secondary full"
+          disabled={busy || resendSeconds > 0}
+        >
           {resendSeconds > 0
             ? `${resendSeconds}초 후 다시 받기`
             : status.pending

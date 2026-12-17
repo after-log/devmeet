@@ -16,7 +16,9 @@ const LikeDetailPage = () => {
   const profile = findPerson(profileId);
   const entry = entries.find((entry) => entry.profileId === profileId);
   const matched = connections.matches.some((p) => p.id === profileId);
-  const sent = liked.includes(profileId ?? '') || connections.sent.some((p) => p.id === profileId);
+  const sent =
+    liked.includes(profileId ?? '') ||
+    connections.sent.some((p) => p.id === profileId);
   const inToday = people.some((p) => p.id === profileId);
 
   if (!profile || !entry) return <Navigate to="/likes" replace />;

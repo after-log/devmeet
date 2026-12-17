@@ -24,7 +24,8 @@ export default function CompanyEmailRequestsTable({
     () => [
       {
         id: 'identity',
-        accessorFn: (item) => `${item.memberName} ${item.company} ${item.email} ${item.domain}`,
+        accessorFn: (item) =>
+          `${item.memberName} ${item.company} ${item.email} ${item.domain}`,
         header: '회원 / 회사',
         cell: ({ row: { original: item } }) => (
           <>
@@ -40,7 +41,9 @@ export default function CompanyEmailRequestsTable({
         cell: ({ row: { original: item } }) => (
           <>
             {item.email}
-            <small>{item.sharedDomain ? '공용 메일 · 회원별 검토' : item.domain}</small>
+            <small>
+              {item.sharedDomain ? '공용 메일 · 회원별 검토' : item.domain}
+            </small>
           </>
         ),
       },
@@ -93,8 +96,8 @@ export default function CompanyEmailRequestsTable({
         caption="기업 이메일 인증 요청"
       />
       <p className="border-t border-neutral-100 p-4 text-xs text-neutral-500">
-        검토 대기 요청을 우선하여 최대 500건을 표시합니다. 회사 규모와 관계없이 제출 자료와 도메인의
-        실제 소속을 확인해 주세요.
+        검토 대기 요청을 우선하여 최대 500건을 표시합니다. 회사 규모와 관계없이
+        제출 자료와 도메인의 실제 소속을 확인해 주세요.
       </p>
     </>
   );

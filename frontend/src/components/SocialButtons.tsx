@@ -5,7 +5,9 @@ export default function SocialButtons({ link = false }: { link?: boolean }) {
   const { providers, error, link: linkProvider } = useSocialAuth();
   const connect = async (provider: 'github' | 'kakao') => {
     try {
-      const url = link ? (await linkProvider(provider)).url : '/oauth2/authorization/' + provider;
+      const url = link
+        ? (await linkProvider(provider)).url
+        : '/oauth2/authorization/' + provider;
       window.location.assign(url);
     } catch (err) {
       toast((err as Error).message);

@@ -58,7 +58,8 @@ export default function OnboardingForm(props: OnboardingFormProps) {
               '저장 중…'
             ) : (
               <>
-                {last ? '가입 완료' : '다음'} <ArrowRight className="ico" aria-hidden="true" />
+                {last ? '가입 완료' : '다음'}{' '}
+                <ArrowRight className="ico" aria-hidden="true" />
               </>
             )}
           </button>

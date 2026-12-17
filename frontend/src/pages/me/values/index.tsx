@@ -10,12 +10,19 @@ import { useValueCatalog, type ValueSection } from '@/hooks/useValueCatalog';
 import { useApp } from '@/stores/app';
 import { useProfileMutations } from '@/hooks/queries/useProfileMutations';
 import type { ValueAnswer, ValueAnswers } from '@/types';
-import { normalizeValueAnswers, publicValueAnswers, PUBLIC_VALUE_LIMIT } from '@/lib/value-answers';
+import {
+  normalizeValueAnswers,
+  publicValueAnswers,
+  PUBLIC_VALUE_LIMIT,
+} from '@/lib/value-answers';
 
 const ValuesPage = () => {
   const demo = useApp((state) => state.demo);
   const catalog = useValueCatalog(demo);
-  const total = catalog.sections.reduce((sum, section) => sum + section.questions.length, 0);
+  const total = catalog.sections.reduce(
+    (sum, section) => sum + section.questions.length,
+    0,
+  );
   if (catalog.error && !total)
     return (
       <div role="alert">
@@ -25,7 +32,8 @@ const ValuesPage = () => {
         </button>
       </div>
     );
-  if (catalog.loading && !total) return <p role="status">가치관 문항을 불러오는 중…</p>;
+  if (catalog.loading && !total)
+    return <p role="status">가치관 문항을 불러오는 중…</p>;
   if (!total)
     return (
       <>
@@ -38,9 +46,15 @@ const ValuesPage = () => {
   return (
     <>
       {catalog.error && (
-        <div role="alert" className="mb-4 rounded-lg border border-danger p-3 text-xs text-danger">
+        <div
+          role="alert"
+          className="mb-4 rounded-lg border border-danger p-3 text-xs text-danger"
+        >
           {catalog.error}
-          <button className="ml-2 underline" onClick={() => void catalog.refresh()}>
+          <button
+            className="ml-2 underline"
+            onClick={() => void catalog.refresh()}
+          >
             다시 불러오기
           </button>
         </div>
@@ -56,26 +70,39 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
   const total = questions.length;
   const { user, demo, demoValueAnswers, setDemoValueAnswers } = useApp();
   const initial = demo ? demoValueAnswers : (user?.profile?.valueAnswers ?? {});
-  const form = useSchemaForm(z.object({ valueAnswers: createValueAnswersSchema(questions) }), {
-    defaultValues: { valueAnswers: normalizeValueAnswers(initial, questions) },
-  });
+  const form = useSchemaForm(
+    z.object({ valueAnswers: createValueAnswersSchema(questions) }),
+    {
+      defaultValues: {
+        valueAnswers: normalizeValueAnswers(initial, questions),
+      },
+    },
+  );
   const answers = form.watch('valueAnswers');
-  const setAnswers = (next: ValueAnswers | ((current: ValueAnswers) => ValueAnswers)) =>
+  const setAnswers = (
+    next: ValueAnswers | ((current: ValueAnswers) => ValueAnswers),
+  ) =>
     form.setValue(
       'valueAnswers',
       typeof next === 'function' ? next(form.getValues('valueAnswers')) : next,
       { shouldValidate: true, shouldDirty: true },
     );
-  const [saved, setSaved] = useState(() => normalizeValueAnswers(initial, questions));
+  const [saved, setSaved] = useState(() =>
+    normalizeValueAnswers(initial, questions),
+  );
   const [active, setActive] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const panel = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const section = sections[Math.min(active, sections.length - 1)];
-  const answered = questions.filter((q) => answers[q.id]?.choice != null).length;
+  const answered = questions.filter(
+    (q) => answers[q.id]?.choice != null,
+  ).length;
   const publicCount = publicValueAnswers(answers, questions).length;
-  const sectionCount = section.questions.filter((q) => answers[q.id]?.choice != null).length;
+  const sectionCount = section.questions.filter(
+    (q) => answers[q.id]?.choice != null,
+  ).length;
   const dirty = JSON.stringify(answers) !== JSON.stringify(saved);
 
   const update = (id: string, patch: Partial<ValueAnswer>) => {
@@ -101,13 +128,17 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
   const changeSection = (index: number, focus = false) => {
     setActive(index);
     if (focus) tabs.current[index]?.focus();
-    tabs.current[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    tabs.current[index]?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    });
     panel.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   const tabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
     if (event.key === 'ArrowRight') next = (index + 1) % sections.length;
-    else if (event.key === 'ArrowLeft') next = (index + sections.length - 1) % sections.length;
+    else if (event.key === 'ArrowLeft')
+      next = (index + sections.length - 1) % sections.length;
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = sections.length - 1;
     else return;
@@ -122,7 +153,10 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
       if (demo) setDemoValueAnswers(answers);
       else {
         const { profile } = await profileMutations.saveValues(answers);
-        savedAnswers = normalizeValueAnswers(profile.valueAnswers ?? {}, questions);
+        savedAnswers = normalizeValueAnswers(
+          profile.valueAnswers ?? {},
+          questions,
+        );
       }
       setAnswers(savedAnswers);
       setSaved(savedAnswers);
@@ -140,7 +174,8 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
         <p className="m-0 text-xs leading-6 text-fg-3">
           정답은 없어요. 문장을 읽고 나와 얼마나 같은지 골라 주세요.
           <br />
-          답변은 기본 비공개예요. 프로필에는 최대 10개까지 골라 공개할 수 있어요.
+          답변은 기본 비공개예요. 프로필에는 최대 10개까지 골라 공개할 수
+          있어요.
         </p>
         <span className="values-total">
           {answered}
@@ -187,13 +222,19 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
             onClick={() => changeSection(index)}
             onKeyDown={(event) => tabKey(event, index)}
           >
-            <b className="text-base leading-none font-normal" aria-hidden="true">
+            <b
+              className="text-base leading-none font-normal"
+              aria-hidden="true"
+            >
               {item.icon}
             </b>
             {item.label}
             <span>
-              {item.questions.filter((q) => answers[q.id]?.choice != null).length}/
-              {item.questions.length}
+              {
+                item.questions.filter((q) => answers[q.id]?.choice != null)
+                  .length
+              }
+              /{item.questions.length}
             </span>
           </button>
         ))}
@@ -211,7 +252,9 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
           <span className="text-[28px] text-sub" aria-hidden="true">
             {section.icon}
           </span>
-          <p className="my-1 font-mono text-xs tracking-[0.2em]">{section.english}</p>
+          <p className="my-1 font-mono text-xs tracking-[0.2em]">
+            {section.english}
+          </p>
           <p className="mt-2 mb-3 text-xs text-fg-3">{section.description}</p>
           <span className="font-mono text-[10px] text-fg-4">
             {sectionCount} / {section.questions.length} 답변
@@ -221,11 +264,19 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
           {section.questions.map((question, index) => {
             const answer = answers[question.id];
             return (
-              <fieldset key={question.id} className="min-w-0 border-0 p-0" disabled={saving}>
+              <fieldset
+                key={question.id}
+                className="min-w-0 border-0 p-0"
+                disabled={saving}
+              >
                 <legend className="value-statement">
                   <span className="value-statement-meta">
-                    <span className="font-mono">{String(index + 1).padStart(2, '0')}</span>
-                    {question.axis && <span className="value-axis">#{question.axis}</span>}
+                    <span className="font-mono">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {question.axis && (
+                      <span className="value-axis">#{question.axis}</span>
+                    )}
                   </span>
                   {question.text}
                 </legend>
@@ -237,7 +288,9 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
                       return (
                         <label
                           key={option}
-                          className={selected ? 'scale-step is-selected' : 'scale-step'}
+                          className={
+                            selected ? 'scale-step is-selected' : 'scale-step'
+                          }
                         >
                           <input
                             type="radio"
@@ -245,9 +298,15 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
                             value={option}
                             className="sr-only"
                             checked={selected}
-                            onChange={() => update(question.id, { choice: option })}
+                            onChange={() =>
+                              update(question.id, { choice: option })
+                            }
                           />
-                          <span className="scale-dot" data-level={level} aria-hidden="true" />
+                          <span
+                            className="scale-dot"
+                            data-level={level}
+                            aria-hidden="true"
+                          />
                           <span>{option}</span>
                         </label>
                       );
@@ -268,7 +327,9 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
                             value={option}
                             className="peer sr-only"
                             checked={selected}
-                            onChange={() => update(question.id, { choice: option })}
+                            onChange={() =>
+                              update(question.id, { choice: option })
+                            }
                           />
                           <span className="flex-1">{option}</span>
                           <span className="values-radio" aria-hidden="true">
@@ -282,7 +343,9 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
                 <div className="mt-3 flex justify-end">
                   <button
                     type="button"
-                    aria-pressed={answer?.choice != null && answer.private === false}
+                    aria-pressed={
+                      answer?.choice != null && answer.private === false
+                    }
                     aria-label={`${question.text} 프로필에 공개`}
                     disabled={answer?.choice == null}
                     className={`inline-flex items-center gap-1 text-[11px] disabled:opacity-40 ${answer?.choice != null && !answer.private ? 'text-point' : 'text-fg-4'}`}
@@ -293,7 +356,9 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
                     ) : (
                       <LockKeyhole size={12} />
                     )}
-                    {answer?.choice != null && !answer.private ? '프로필 공개 중' : '프로필에 공개'}
+                    {answer?.choice != null && !answer.private
+                      ? '프로필 공개 중'
+                      : '프로필에 공개'}
                   </button>
                 </div>
               </fieldset>
@@ -301,7 +366,10 @@ const ValuesEditor = ({ sections }: { sections: ValueSection[] }) => {
           })}
         </div>
         {active < sections.length - 1 && (
-          <button className="values-next" onClick={() => changeSection(active + 1, true)}>
+          <button
+            className="values-next"
+            onClick={() => changeSection(active + 1, true)}
+          >
             다음 섹션 · {sections[active + 1].label}
             <ArrowRight className="ico" aria-hidden="true" />
           </button>

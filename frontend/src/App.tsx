@@ -38,8 +38,14 @@ const App = () => (
     <Route element={<AppLayout />}>
       <Route index element={<WelcomePage />} />
       <Route path="auth/:mode" element={<AuthPage />} />
-      <Route path="auth/forgot" element={<Navigate to="/auth/login" replace />} />
-      <Route path="auth/reset" element={<Navigate to="/auth/login" replace />} />
+      <Route
+        path="auth/forgot"
+        element={<Navigate to="/auth/login" replace />}
+      />
+      <Route
+        path="auth/reset"
+        element={<Navigate to="/auth/login" replace />}
+      />
       <Route path="auth/verify" element={<RecoveryPage />} />
       <Route path="onboarding" element={<OnboardingPage />} />
       <Route
@@ -155,7 +161,10 @@ const App = () => (
         }
       />
       {/* 예전 주소 호환 */}
-      <Route path="me/work-email" element={<Navigate to="/me/verification/company" replace />} />
+      <Route
+        path="me/work-email"
+        element={<Navigate to="/me/verification/company" replace />}
+      />
       <Route path="discover" element={<Navigate to="/today" replace />} />
       <Route path="signup" element={<Navigate to="/" replace />} />
       <Route path="*" element={<NotFoundPage />} />

@@ -54,7 +54,10 @@ export default function ActiveMatchingPreset({
             >
               프리셋 수정
             </AdminButton>
-            <AdminButton disabled={busy} onClick={(event) => onClone(event.currentTarget)}>
+            <AdminButton
+              disabled={busy}
+              onClick={(event) => onClone(event.currentTarget)}
+            >
               <Copy size={15} /> 이 설정 복제
             </AdminButton>
             <AdminButton
@@ -73,7 +76,10 @@ export default function ActiveMatchingPreset({
                 className="rounded-lg border border-neutral-200 bg-neutral-50 p-4 max-sm:px-2.5"
               >
                 <p className="mb-2! flex items-center gap-1.5 text-xs text-neutral-600">
-                  <span className={`size-2 shrink-0 rounded-sm ${color}`} aria-hidden="true" />
+                  <span
+                    className={`size-2 shrink-0 rounded-sm ${color}`}
+                    aria-hidden="true"
+                  />
                   {label}
                 </p>
                 <p className="text-2xl font-semibold tracking-tight text-neutral-900 tabular-nums">
@@ -94,7 +100,11 @@ export default function ActiveMatchingPreset({
               aria-hidden="true"
             >
               {weights.map(({ key, color }) => (
-                <div key={key} className={color} style={{ width: `${preset[key]}%` }} />
+                <div
+                  key={key}
+                  className={color}
+                  style={{ width: `${preset[key]}%` }}
+                />
               ))}
             </div>
           )}

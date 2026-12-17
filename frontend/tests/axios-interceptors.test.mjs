@@ -10,7 +10,8 @@ const response = (data, status = 200) =>
     status,
     headers: { 'Content-Type': 'application/json' },
   });
-const csrf = (token = 'token', headerName = 'X-CSRF-TOKEN') => response({ token, headerName });
+const csrf = (token = 'token', headerName = 'X-CSRF-TOKEN') =>
+  response({ token, headerName });
 
 test('the axios instance applies schema normalization, credentials and CSRF headers', async () => {
   const calls = [];
@@ -20,13 +21,20 @@ test('the axios instance applies schema normalization, credentials and CSRF head
     assert.equal(options.headers['Cache-Control'], 'no-cache, no-store');
     if (path === '/api/csrf') return csrf();
     assert.equal(options.headers['X-CSRF-TOKEN'], 'token');
-    assert.deepEqual(JSON.parse(options.body), { company: '회사', email: 'member@company.test' });
+    assert.deepEqual(JSON.parse(options.body), {
+      company: '회사',
+      email: 'member@company.test',
+    });
     return response({ ok: true });
   });
   assert.equal(axios.defaults.baseURL, '/api');
   assert.deepEqual(
-    (await axios.post('/work-email/request', { company: ' 회사 ', email: ' MEMBER@Company.test ' }))
-      .data,
+    (
+      await axios.post('/work-email/request', {
+        company: ' 회사 ',
+        email: ' MEMBER@Company.test ',
+      })
+    ).data,
     { ok: true },
   );
   assert.deepEqual(calls, ['/api/csrf', '/api/work-email/request']);
@@ -53,7 +61,11 @@ test('parallel mutations share a single initial CSRF request', async () => {
     assert.equal(options.headers['X-CSRF-TOKEN'], 'token');
     return response({ profile: {} });
   });
-  await Promise.all([api.saveValues({}), api.saveValues({}), api.saveValues({})]);
+  await Promise.all([
+    api.saveValues({}),
+    api.saveValues({}),
+    api.saveValues({}),
+  ]);
   assert.equal(tokens, 1);
   assert.equal(mutations, 3);
 });
@@ -98,7 +110,10 @@ test('persistent CSRF failures retry only once and regular 403 responses never r
     });
     await assert.rejects(
       api.saveValues({}),
-      (error) => error instanceof ApiError && error.status === 403 && error.message === message,
+      (error) =>
+        error instanceof ApiError &&
+        error.status === 403 &&
+        error.message === message,
     );
     assert.equal(attempts, message.includes('CSRF') ? 2 : 1);
     assert.equal(tokens, attempts);
@@ -108,17 +123,22 @@ test('persistent CSRF failures retry only once and regular 403 responses never r
 test('member and admin token caches stay separate when admin authentication rotates', async () => {
   let memberTokens = 0,
     adminTokens = 0;
-  const { axios, adminApi } = await mockClient(adminEntry, async (path, options) => {
-    if (path === '/api/csrf') return csrf('member-' + ++memberTokens);
-    if (path === '/api/admin/auth/csrf') return csrf('admin-' + ++adminTokens);
-    if (!path.startsWith('/api/admin/')) assert.equal(options.headers['X-CSRF-TOKEN'], 'member-1');
-    else
-      assert.equal(
-        options.headers['X-CSRF-TOKEN'],
-        path === '/api/admin/auth/login' ? 'admin-1' : 'admin-2',
-      );
-    return response({});
-  });
+  const { axios, adminApi } = await mockClient(
+    adminEntry,
+    async (path, options) => {
+      if (path === '/api/csrf') return csrf('member-' + ++memberTokens);
+      if (path === '/api/admin/auth/csrf')
+        return csrf('admin-' + ++adminTokens);
+      if (!path.startsWith('/api/admin/'))
+        assert.equal(options.headers['X-CSRF-TOKEN'], 'member-1');
+      else
+        assert.equal(
+          options.headers['X-CSRF-TOKEN'],
+          path === '/api/admin/auth/login' ? 'admin-1' : 'admin-2',
+        );
+      return response({});
+    },
+  );
   await axios.put('/profile/values', { valueAnswers: {} });
   await adminApi.login('operator', 'password');
   await axios.put('/profile/values', { valueAnswers: {} });
@@ -147,7 +167,9 @@ test('a failed CSRF fetch does not poison subsequent requests', async () => {
   let tokens = 0;
   const { api } = await mockClient(entry, async (path) => {
     if (path === '/api/csrf')
-      return ++tokens === 1 ? response({ message: 'Unavailable' }, 503) : csrf();
+      return ++tokens === 1
+        ? response({ message: 'Unavailable' }, 503)
+        : csrf();
     return response({ profile: {} });
   });
   await assert.rejects(api.saveValues({}), (error) => error.status === 503);
@@ -158,17 +180,29 @@ test('a failed CSRF fetch does not poison subsequent requests', async () => {
 test('server field errors and network failures retain the ApiError contract', async () => {
   const { api, ApiError } = await mockClient(entry, async (path, options) => {
     if (path === '/api/recommendations')
-      return response({ message: '실패', errors: [{ message: '필드 오류' }] }, 422);
-    throw new AxiosError('Network Error', AxiosError.ERR_NETWORK, options.config);
+      return response(
+        { message: '실패', errors: [{ message: '필드 오류' }] },
+        422,
+      );
+    throw new AxiosError(
+      'Network Error',
+      AxiosError.ERR_NETWORK,
+      options.config,
+    );
   });
   await assert.rejects(
     api.recommendations(),
-    (error) => error instanceof ApiError && error.status === 422 && error.message === '필드 오류',
+    (error) =>
+      error instanceof ApiError &&
+      error.status === 422 &&
+      error.message === '필드 오류',
   );
   await assert.rejects(
     api.me(),
     (error) =>
-      error instanceof ApiError && error.status === 0 && error.message.includes('서버에 연결'),
+      error instanceof ApiError &&
+      error.status === 0 &&
+      error.message.includes('서버에 연결'),
   );
 });
 
@@ -195,5 +229,8 @@ test('canceled requests retain Axios cancellation semantics without dispatching'
   });
   const controller = new AbortController();
   controller.abort();
-  await assert.rejects(axios.get('/me', { signal: controller.signal }), (error) => isCancel(error));
+  await assert.rejects(
+    axios.get('/me', { signal: controller.signal }),
+    (error) => isCancel(error),
+  );
 });

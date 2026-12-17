@@ -68,12 +68,17 @@ export default function MatchingPresetPicker({
           </p>
         )}
         <div className="mb-4 flex items-center justify-between gap-3">
-          <p className="text-sm text-neutral-600">사용 가능한 프리셋 {presets.length}개</p>
+          <p className="text-sm text-neutral-600">
+            사용 가능한 프리셋 {presets.length}개
+          </p>
           <AdminButton disabled={busy} onClick={create}>
             <Plus size={15} /> 새 프리셋
           </AdminButton>
         </div>
-        <fieldset disabled={busy} className="m-0 min-w-0 space-y-3 border-0 p-0">
+        <fieldset
+          disabled={busy}
+          className="m-0 min-w-0 space-y-3 border-0 p-0"
+        >
           <legend className="sr-only">적용할 프리셋 선택</legend>
           {presets.map((preset) => (
             <div
@@ -92,7 +97,9 @@ export default function MatchingPresetPicker({
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold">{preset.name}</span>
-                    <span className="text-xs text-neutral-500">v{preset.version}</span>
+                    <span className="text-xs text-neutral-500">
+                      v{preset.version}
+                    </span>
                     {activeId === preset.id && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-800">
                         <Check size={12} /> 적용 중
@@ -152,9 +159,12 @@ export default function MatchingPresetPicker({
         <p className="text-sm text-neutral-600">
           {selected ? (
             <>
-              {selected.name} <span className="text-neutral-400">v{selected.version}</span>
+              {selected.name}{' '}
+              <span className="text-neutral-400">v{selected.version}</span>
               {selected.id === activeId && (
-                <span className="ml-2 text-xs text-indigo-700">현재 적용 중</span>
+                <span className="ml-2 text-xs text-indigo-700">
+                  현재 적용 중
+                </span>
               )}
             </>
           ) : (

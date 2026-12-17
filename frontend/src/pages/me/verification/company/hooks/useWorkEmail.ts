@@ -19,13 +19,19 @@ export function useWorkEmail() {
     queryFn: () => request<WorkEmailStatus>('/work-email'),
     enabled: !!owner,
   });
-  return { ...query, setStatus: (status: WorkEmailStatus) => client.setQueryData(key, status) };
+  return {
+    ...query,
+    setStatus: (status: WorkEmailStatus) => client.setQueryData(key, status),
+  };
 }
 export function useWorkEmailMutations() {
   const client = useQueryClient();
   const owner = useApp((s) => s.user?.id);
   const onSuccess = (status: WorkEmailStatus) => {
-    client.setQueryData(queryKeys.member.account(owner)._ctx.workEmail.queryKey, status);
+    client.setQueryData(
+      queryKeys.member.account(owner)._ctx.workEmail.queryKey,
+      status,
+    );
   };
   const send = useMutation({
     mutationKey: mutationKeys.member.workEmailRequest.mutationKey,

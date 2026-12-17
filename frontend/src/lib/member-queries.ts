@@ -16,13 +16,17 @@ export const memberSnapshotQuery = (owner: string) =>
         api.connections(),
         api.me(),
       ]);
-      if (me.user?.id !== owner) throw new Error('로그인 정보가 변경되었어요. 다시 연결해 주세요.');
+      if (me.user?.id !== owner)
+        throw new Error('로그인 정보가 변경되었어요. 다시 연결해 주세요.');
       return { recommendations, connections, user: me.user };
     },
   });
 export const messagesQuery = (owner: string, peer: string, before?: string) =>
   queryOptions({
-    queryKey: queryKeys.member.account(owner)._ctx.messages(peer)._ctx.page(before).queryKey,
+    queryKey: queryKeys.member
+      .account(owner)
+      ._ctx.messages(peer)
+      ._ctx.page(before).queryKey,
     queryFn: () => api.messages(peer, before),
     staleTime: 0,
   });

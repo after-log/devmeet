@@ -1,4 +1,8 @@
-import type { ButtonHTMLAttributes, ComponentPropsWithRef, ReactNode } from 'react';
+import type {
+  ButtonHTMLAttributes,
+  ComponentPropsWithRef,
+  ReactNode,
+} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   ChevronLeft,
@@ -24,7 +28,13 @@ export const reviewLabels: Record<string, string> = {
   NONE: '미등록',
 };
 
-export function AdminSurface({ children, className }: { children: ReactNode; className?: string }) {
+export function AdminSurface({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={cn(
@@ -42,7 +52,9 @@ export function AdminButton({
   className,
   type = 'button',
   ...props
-}: ComponentPropsWithRef<'button'> & { variant?: 'default' | 'primary' | 'danger' }) {
+}: ComponentPropsWithRef<'button'> & {
+  variant?: 'default' | 'primary' | 'danger';
+}) {
   return (
     <button
       type={type}
@@ -77,14 +89,35 @@ export function IconButton({
   );
 }
 
-export function Badge({ status, children }: { status: string; children?: ReactNode }) {
+export function Badge({
+  status,
+  children,
+}: {
+  status: string;
+  children?: ReactNode;
+}) {
   const config = {
-    PENDING: { tone: 'border-amber-200 bg-amber-50 text-amber-800', icon: Clock3 },
-    OPEN: { tone: 'border-orange-200 bg-orange-50 text-orange-800', icon: CircleAlert },
-    APPROVED: { tone: 'border-emerald-200 bg-emerald-50 text-emerald-800', icon: CircleCheck },
-    VALID: { tone: 'border-emerald-200 bg-emerald-50 text-emerald-800', icon: CircleCheck },
+    PENDING: {
+      tone: 'border-amber-200 bg-amber-50 text-amber-800',
+      icon: Clock3,
+    },
+    OPEN: {
+      tone: 'border-orange-200 bg-orange-50 text-orange-800',
+      icon: CircleAlert,
+    },
+    APPROVED: {
+      tone: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+      icon: CircleCheck,
+    },
+    VALID: {
+      tone: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+      icon: CircleCheck,
+    },
     REJECTED: { tone: 'border-red-200 bg-red-50 text-red-800', icon: CircleX },
-    DISMISSED: { tone: 'border-neutral-200 bg-neutral-100 text-neutral-700', icon: CircleMinus },
+    DISMISSED: {
+      tone: 'border-neutral-200 bg-neutral-100 text-neutral-700',
+      icon: CircleMinus,
+    },
   }[status];
   const Icon = config?.icon;
   return (
@@ -102,7 +135,9 @@ export function Badge({ status, children }: { status: string; children?: ReactNo
 }
 
 export function OnlineDot() {
-  return <span className="inline-block size-2 shrink-0 rounded-full bg-emerald-600" />;
+  return (
+    <span className="inline-block size-2 shrink-0 rounded-full bg-emerald-600" />
+  );
 }
 
 export function AdminAvatar() {
@@ -117,16 +152,27 @@ export function EmptyState() {
   return (
     <div className="flex min-h-55 flex-col items-center justify-center gap-2.25 text-neutral-600">
       <Search size={28} />
-      <strong className="text-[14px] text-neutral-600">조건에 맞는 항목이 없어요</strong>
+      <strong className="text-[14px] text-neutral-600">
+        조건에 맞는 항목이 없어요
+      </strong>
       <span className="text-[13px]">검색어나 필터를 변경해 보세요.</span>
     </div>
   );
 }
 
-export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+export function Panel({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <section
-      className={cn('overflow-hidden rounded-[11px] border border-[#e5e5e5] bg-white', className)}
+      className={cn(
+        'overflow-hidden rounded-[11px] border border-[#e5e5e5] bg-white',
+        className,
+      )}
     >
       {children}
     </section>
@@ -158,7 +204,9 @@ export function Modal({
           <AdminSurface>
             <header className="mb-5.5 flex items-start justify-between gap-3.75 border-b border-[#f5f5f5] pb-5">
               <div>
-                <Dialog.Title className="text-xl font-semibold">{title}</Dialog.Title>
+                <Dialog.Title className="text-xl font-semibold">
+                  {title}
+                </Dialog.Title>
                 <Dialog.Description className="mt-1.25 text-[13px] text-neutral-600">
                   {description}
                 </Dialog.Description>
@@ -169,7 +217,11 @@ export function Modal({
                 </IconButton>
               </Dialog.Close>
             </header>
-            <fieldset className="m-0 min-w-0 border-0 p-0" disabled={busy} aria-busy={busy}>
+            <fieldset
+              className="m-0 min-w-0 border-0 p-0"
+              disabled={busy}
+              aria-busy={busy}
+            >
               {error && (
                 <p
                   role="alert"
@@ -199,13 +251,19 @@ export function Field({
   return (
     <label className="mt-4.25 block text-[13px] font-medium text-neutral-600">
       {label}
-      {hint && <span className="ml-1.5 text-[12px] font-normal text-neutral-600">{hint}</span>}
+      {hint && (
+        <span className="ml-1.5 text-[12px] font-normal text-neutral-600">
+          {hint}
+        </span>
+      )}
       {children}
     </label>
   );
 }
 
-export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea(
+  props: React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+) {
   return (
     <textarea
       rows={3}
@@ -215,7 +273,13 @@ export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
   );
 }
 
-export function Guidance({ title, children }: { title: string; children: ReactNode }) {
+export function Guidance({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <div className="my-4.5 rounded-lg border border-[#e5e5e5] bg-[#f5f5f5] p-3.75 text-[13px] text-neutral-600">
       <strong className="font-semibold text-neutral-600">{title}</strong>
@@ -238,7 +302,11 @@ export function DetailList({ items }: { items: [string, ReactNode][] }) {
 }
 
 export function ModalActions({ children }: { children: ReactNode }) {
-  return <div className="mt-5.75 flex flex-wrap justify-end gap-2.25">{children}</div>;
+  return (
+    <div className="mt-5.75 flex flex-wrap justify-end gap-2.25">
+      {children}
+    </div>
+  );
 }
 
 export function Tabs({
@@ -356,7 +424,9 @@ export function StatusTabs({
         >
           {option.label}
           {option.count !== undefined && (
-            <span className="ml-1.5 text-[12px] opacity-70">{option.count}</span>
+            <span className="ml-1.5 text-[12px] opacity-70">
+              {option.count}
+            </span>
           )}
         </button>
       ))}
@@ -364,13 +434,28 @@ export function StatusTabs({
   );
 }
 
-export function ResultCount({ total, allTotal = total }: { total: number; allTotal?: number }) {
+export function ResultCount({
+  total,
+  allTotal = total,
+}: {
+  total: number;
+  allTotal?: number;
+}) {
   return (
-    <p className="text-[13px] text-neutral-500" aria-live="polite" aria-atomic="true">
-      총 <strong className="font-semibold text-neutral-800">{total.toLocaleString('ko-KR')}</strong>
+    <p
+      className="text-[13px] text-neutral-500"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      총{' '}
+      <strong className="font-semibold text-neutral-800">
+        {total.toLocaleString('ko-KR')}
+      </strong>
       건
       {allTotal !== total && (
-        <span className="ml-1.5 text-neutral-500">(전체 {allTotal.toLocaleString('ko-KR')}건)</span>
+        <span className="ml-1.5 text-neutral-500">
+          (전체 {allTotal.toLocaleString('ko-KR')}건)
+        </span>
       )}
     </p>
   );

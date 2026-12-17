@@ -12,7 +12,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { clearQueryScope } from '@/lib/query-client';
 import { ApiError } from '@/lib/api';
 import { adminApi, adminDate } from '../api';
-import type { Member, Question, QuestionDraft, Report, ReviewStatus } from '../types';
+import type {
+  Member,
+  Question,
+  QuestionDraft,
+  Report,
+  ReviewStatus,
+} from '../types';
 
 type AdminDialog =
   | { type: 'profile'; member: Member }
@@ -39,8 +45,14 @@ function useAdminState() {
         adminApi.questions(),
       ]);
       return {
-        members: members.map((member) => ({ ...member, joined: adminDate(member.joined) })),
-        reports: reports.map((report) => ({ ...report, date: adminDate(report.date, true) })),
+        members: members.map((member) => ({
+          ...member,
+          joined: adminDate(member.joined),
+        })),
+        reports: reports.map((report) => ({
+          ...report,
+          date: adminDate(report.date, true),
+        })),
         questions: catalog.questions,
         categories: catalog.sections.map(({ id, label }) => ({ id, label })),
       };
@@ -68,13 +80,21 @@ function useAdminState() {
   }, [notice]);
   const clearSession = useCallback(async () => {
     await clearQueryScope('admin');
-    client.setQueryData(queryKeys.admin.session.queryKey, { authenticated: false, username: '' });
+    client.setQueryData(queryKeys.admin.session.queryKey, {
+      authenticated: false,
+      username: '',
+    });
     setDialog(null);
   }, [client]);
   const handleError = useCallback(
     (error: unknown) => {
-      if (error instanceof ApiError && error.status === 401) void clearSession();
-      setError(error instanceof Error ? error.message : '서버 요청을 처리하지 못했어요.');
+      if (error instanceof ApiError && error.status === 401)
+        void clearSession();
+      setError(
+        error instanceof Error
+          ? error.message
+          : '서버 요청을 처리하지 못했어요.',
+      );
     },
     [clearSession],
   );
@@ -95,9 +115,9 @@ function useAdminState() {
     if (inFlight.current) return false;
     inFlight.current = true;
     try {
-      const session = (await action.mutateAsync(() => adminApi.login(id, password))) as Awaited<
-        ReturnType<typeof adminApi.login>
-      >;
+      const session = (await action.mutateAsync(() =>
+        adminApi.login(id, password),
+      )) as Awaited<ReturnType<typeof adminApi.login>>;
       await clearSession();
       client.setQueryData(queryKeys.admin.session.queryKey, session);
       setError('');
@@ -120,13 +140,18 @@ function useAdminState() {
       inFlight.current = false;
     }
   };
-  const run = async (mutationAction: () => Promise<unknown>, message: string) => {
+  const run = async (
+    mutationAction: () => Promise<unknown>,
+    message: string,
+  ) => {
     if (inFlight.current) return;
     inFlight.current = true;
     setError('');
     try {
       await action.mutateAsync(mutationAction);
-      await client.invalidateQueries({ queryKey: queryKeys.public.valueCatalog.queryKey });
+      await client.invalidateQueries({
+        queryKey: queryKeys.public.valueCatalog.queryKey,
+      });
       setDialog(null);
       setNotice(message);
       await refresh();
@@ -161,12 +186,21 @@ function useAdminState() {
         () => adminApi.reviewProfile(member, status, reason),
         `${member.name}님의 프로필 검수를 저장했어요.`,
       ),
-    reviewReport: (report: Report, status: 'VALID' | 'DISMISSED', note: string) =>
-      run(() => adminApi.reviewReport(report, status, note), '신고 검토 결과를 저장했어요.'),
+    reviewReport: (
+      report: Report,
+      status: 'VALID' | 'DISMISSED',
+      note: string,
+    ) =>
+      run(
+        () => adminApi.reviewReport(report, status, note),
+        '신고 검토 결과를 저장했어요.',
+      ),
     toggleSuspension: (member: Member, reason: string) =>
       run(
         () => adminApi.suspend(member, reason),
-        member.suspended ? '이용 제한을 해제했어요.' : '회원의 이용을 제한했어요.',
+        member.suspended
+          ? '이용 제한을 해제했어요.'
+          : '회원의 이용을 제한했어요.',
       ),
     toggleQuestion: (question: Question) =>
       run(
@@ -183,13 +217,18 @@ function useAdminState() {
     openQuestion: () => setDialog({ type: 'question' }),
   };
 }
-const AdminContext = createContext<ReturnType<typeof useAdminState> | null>(null);
+const AdminContext = createContext<ReturnType<typeof useAdminState> | null>(
+  null,
+);
 export function AdminProvider({ children }: { children: ReactNode }) {
   const value = useAdminState();
-  return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;
+  return (
+    <AdminContext.Provider value={value}>{children}</AdminContext.Provider>
+  );
 }
 export function useAdmin() {
   const context = useContext(AdminContext);
-  if (!context) throw new Error('관리자 화면은 AdminProvider 안에서 사용해야 합니다.');
+  if (!context)
+    throw new Error('관리자 화면은 AdminProvider 안에서 사용해야 합니다.');
   return context;
 }

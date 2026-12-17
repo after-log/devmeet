@@ -36,7 +36,9 @@ export default function RoleStep({
             selected={role === value}
             onPick={() =>
               pickAndGo(
-                value === 'non-developer' ? { role: value, preference: '개발자' } : { role: value },
+                value === 'non-developer'
+                  ? { role: value, preference: '개발자' }
+                  : { role: value },
               )
             }
           />

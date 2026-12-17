@@ -5,7 +5,8 @@ import { useChatsStore } from '@/stores/chats';
 export function useChatActions(profileId: string) {
   const send = useMutation({
     mutationKey: mutationKeys.member.sendMessage(profileId).mutationKey,
-    mutationFn: (text: string) => useChatsStore.getState().sendMessage(profileId, text),
+    mutationFn: (text: string) =>
+      useChatsStore.getState().sendMessage(profileId, text),
   });
   const older = useMutation({
     mutationKey: mutationKeys.member.loadOlderMessages(profileId).mutationKey,

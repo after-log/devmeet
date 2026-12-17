@@ -16,11 +16,14 @@ export function useProfileMutations() {
     const user = { ...current.user, profile };
     useApp.setState({ user });
     client.setQueryData(queryKeys.member.session.queryKey, { user });
-    await client.invalidateQueries({ queryKey: queryKeys.member.account(owner).queryKey });
+    await client.invalidateQueries({
+      queryKey: queryKeys.member.account(owner).queryKey,
+    });
   };
   const profile = useMutation({
     mutationKey: mutationKeys.member.profile(owner).mutationKey,
-    mutationFn: (input: Partial<Profile>) => api.saveProfile(parseForm(profileSchema, input)),
+    mutationFn: (input: Partial<Profile>) =>
+      api.saveProfile(parseForm(profileSchema, input)),
     onSuccess: saved,
   });
   const values = useMutation({
@@ -30,8 +33,17 @@ export function useProfileMutations() {
   });
   const field = useMutation({
     mutationKey: mutationKeys.member.profile(owner).mutationKey,
-    mutationFn: ({ field, value }: { field: EditableProfileField; value: unknown }) =>
-      api.updateProfileField(field, parseForm(profileSchema.shape[field], value)),
+    mutationFn: ({
+      field,
+      value,
+    }: {
+      field: EditableProfileField;
+      value: unknown;
+    }) =>
+      api.updateProfileField(
+        field,
+        parseForm(profileSchema.shape[field], value),
+      ),
     onSuccess: saved,
   });
   const photo = usePhotoUpload(owner);

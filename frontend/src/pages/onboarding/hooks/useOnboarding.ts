@@ -39,7 +39,8 @@ export function useOnboarding() {
         ...draft,
         photos,
         location: `${draft.city} ${draft.district}`,
-        preference: draft.role === 'non-developer' ? '개발자' : draft.preference,
+        preference:
+          draft.role === 'non-developer' ? '개발자' : draft.preference,
         tags,
       });
       setBuilt(profile);

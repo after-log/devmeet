@@ -1,7 +1,13 @@
 import { ArrowRight } from 'lucide-react';
 import PageScene from '@/components/pixel/PageScene';
 
-const SignupWelcome = ({ name, onContinue }: { name?: string; onContinue: () => void }) => (
+const SignupWelcome = ({
+  name,
+  onContinue,
+}: {
+  name?: string;
+  onContinue: () => void;
+}) => (
   <>
     <PageScene name="welcome" />
     <h2 className="onboard-hero">

@@ -2,7 +2,10 @@ import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, Ellipsis } from 'lucide-react';
 import { findPerson, useApp } from '@/stores/app';
 import { Avatar } from '@/components/profile/Avatar';
-import { isEditableProfileField, profileEditFields } from '@/pages/me/edit/fields';
+import {
+  isEditableProfileField,
+  profileEditFields,
+} from '@/pages/me/edit/fields';
 
 const AppHeader = () => {
   const { pathname, state } = useLocation();
@@ -21,29 +24,37 @@ const AppHeader = () => {
   let detail: { title: string; parent: string } | undefined;
 
   if (isPerson) detail = { title: person?.name ?? '프로필', parent: '/today' };
-  else if (matchPath('/likes/:id', pathname)) detail = { title: '호감 상세', parent: '/likes' };
+  else if (matchPath('/likes/:id', pathname))
+    detail = { title: '호감 상세', parent: '/likes' };
   else if (isChat) detail = { title: person?.name ?? '대화', parent: '/chat' };
-  else if (matchPath('/match/:id', pathname)) detail = { title: '매칭', parent: '/today' };
-  else if (pathname === '/me/edit') detail = { title: '프로필 편집', parent: '/me' };
+  else if (matchPath('/match/:id', pathname))
+    detail = { title: '매칭', parent: '/today' };
+  else if (pathname === '/me/edit')
+    detail = { title: '프로필 편집', parent: '/me' };
   else if (profileField && isEditableProfileField(profileField))
     detail = {
       title: profileEditFields[profileField].label,
       parent: state?.fromMe ? '/me' : '/me/edit',
     };
-  else if (pathname === '/me/verification') detail = { title: '인증 관리', parent: '/me' };
+  else if (pathname === '/me/verification')
+    detail = { title: '인증 관리', parent: '/me' };
   else if (pathname === '/me/verification/company')
     detail = { title: '회사 인증', parent: '/me/verification' };
   else if (pathname === '/me/verification/github')
     detail = { title: 'GitHub 인증', parent: '/me/verification' };
-  else if (pathname === '/me/values') detail = { title: '나의 가치관', parent: '/me' };
-  else if (pathname === '/admin') detail = { title: '운영자 관리', parent: '/me' };
+  else if (pathname === '/me/values')
+    detail = { title: '나의 가치관', parent: '/me' };
+  else if (pathname === '/admin')
+    detail = { title: '운영자 관리', parent: '/me' };
   else if (isOnboarding)
     detail = {
       title: user?.profile ? '프로필 편집' : '프로필 만들기',
       parent: user?.profile ? '/me' : '/',
     };
-  else if (pathname === '/auth/verify') detail = { title: '이메일 확인', parent: '/auth/login' };
-  else if (matchPath('/auth/:mode', pathname)) detail = { title: '로그인', parent: '/' };
+  else if (pathname === '/auth/verify')
+    detail = { title: '이메일 확인', parent: '/auth/login' };
+  else if (matchPath('/auth/:mode', pathname))
+    detail = { title: '로그인', parent: '/' };
 
   const goBack = () => {
     if (!detail) return;
@@ -51,7 +62,10 @@ const AppHeader = () => {
     else if (isOnboarding) navigate(detail.parent);
     else if (profileField && !state?.fromMe && !state?.fromProfileEdit)
       navigate(detail.parent, { replace: true });
-    else if (typeof window.history.state?.idx === 'number' && window.history.state.idx > 0)
+    else if (
+      typeof window.history.state?.idx === 'number' &&
+      window.history.state.idx > 0
+    )
       navigate(-1);
     else navigate(detail.parent, { replace: true });
   };
@@ -72,7 +86,11 @@ const AppHeader = () => {
             aria-label="뒤로가기"
             onClick={goBack}
           >
-            {isPerson ? <ChevronLeft size={26} className="text-fg" /> : <ArrowLeft size={20} />}
+            {isPerson ? (
+              <ChevronLeft size={26} className="text-fg" />
+            ) : (
+              <ArrowLeft size={20} />
+            )}
           </button>
           {isChat && person && <Avatar person={person} size={36} />}
           <div className="min-w-0 flex-1">

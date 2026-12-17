@@ -64,7 +64,8 @@ export default function AdminSidebar() {
           className="mb-3.25 flex items-center gap-2 px-4 py-2.75 text-[13px] text-neutral-600"
           to="/"
         >
-          <ArrowDownLeft size={16} /> 서비스 바로가기 <ArrowRight size={15} className="ml-auto" />
+          <ArrowDownLeft size={16} /> 서비스 바로가기{' '}
+          <ArrowRight size={15} className="ml-auto" />
         </Link>
       </div>
     </aside>

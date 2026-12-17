@@ -11,7 +11,12 @@ interface LikeListItemProps {
   onOpen: (profileId: string) => void;
 }
 
-const LikeListItem = ({ entry, profile, matched, onOpen }: LikeListItemProps) => (
+const LikeListItem = ({
+  entry,
+  profile,
+  matched,
+  onOpen,
+}: LikeListItemProps) => (
   <button
     className="flex w-full items-start gap-3 border-b border-line px-2 py-5 text-left transition-colors hover:bg-surface"
     onClick={() => onOpen(profile.id)}
@@ -38,7 +43,10 @@ const LikeListItem = ({ entry, profile, matched, onOpen }: LikeListItemProps) =>
     </span>
     <span className="flex shrink-0 flex-col items-end gap-3">
       {entry.likedAt ? (
-        <time className="font-mono text-[10px] text-fg-4" dateTime={entry.likedAt}>
+        <time
+          className="font-mono text-[10px] text-fg-4"
+          dateTime={entry.likedAt}
+        >
           {chatPreviewTime(entry.likedAt)}
         </time>
       ) : (

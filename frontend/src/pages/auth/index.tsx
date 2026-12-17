@@ -20,8 +20,14 @@ function LocalAuthForm({ register }: { register: boolean }) {
   const submit = form.handleSubmit(async ({ email, password }) => {
     form.clearErrors('root');
     try {
-      const { user } = await (register ? api.register : api.login)(email, password);
-      await client.cancelQueries({ queryKey: sessionQuery.queryKey, exact: true });
+      const { user } = await (register ? api.register : api.login)(
+        email,
+        password,
+      );
+      await client.cancelQueries({
+        queryKey: sessionQuery.queryKey,
+        exact: true,
+      });
       if (demo) exitDemo();
       if (!user.profile) resetDraft();
       client.setQueryData(sessionQuery.queryKey, { user });
@@ -73,7 +79,8 @@ const AuthPage = () => {
   const [params] = useSearchParams();
   const { mode } = useParams();
   const localPasswordLogin = useLocalPasswordLogin();
-  if (user) return <Navigate to={user.profile ? '/today' : '/onboarding'} replace />;
+  if (user)
+    return <Navigate to={user.profile ? '/today' : '/onboarding'} replace />;
   const register = localPasswordLogin && mode === 'register';
   return (
     <>

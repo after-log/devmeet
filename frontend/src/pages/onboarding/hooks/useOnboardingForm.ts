@@ -7,19 +7,31 @@ import type { Draft } from '@/types';
 import { QUESTIONS } from '../constants/questions';
 import type { OnboardingFormProps } from './useOnboarding';
 
-export function useOnboardingForm({ saving, save, photos, uploadPhoto }: OnboardingFormProps) {
+export function useOnboardingForm({
+  saving,
+  save,
+  photos,
+  uploadPhoto,
+}: OnboardingFormProps) {
   const { draft, setDraft, step, setStep } = useApp();
   useEffect(() => {
-    if (draft.city === undefined && draft.location) setDraft(splitLocation(draft.location));
+    if (draft.city === undefined && draft.location)
+      setDraft(splitLocation(draft.location));
   }, [draft.city, draft.location, setDraft]);
   const [error, setError] = useState('');
   const [uploading, setUploading] = useState(false);
-  const questions = QUESTIONS.filter((q) => !q.devOnly || draft.role === 'developer');
+  const questions = QUESTIONS.filter(
+    (q) => !q.devOnly || draft.role === 'developer',
+  );
   const index = Math.min(step, questions.length - 1);
   const question = questions[index];
   const last = index === questions.length - 1;
   const form = useSchemaForm(createOnboardingFieldsSchema(question.fields), {
-    values: { ...draft, photos, tagsText: draft.tagsText ?? draft.tags?.join(', ') ?? '' },
+    values: {
+      ...draft,
+      photos,
+      tagsText: draft.tagsText ?? draft.tags?.join(', ') ?? '',
+    },
   });
   // 오류 문구는 '다음'을 눌러 본 뒤부터 보여 준다
   const [attempted, setAttempted] = useState(false);
@@ -30,7 +42,10 @@ export function useOnboardingForm({ saving, save, photos, uploadPhoto }: Onboard
     form.clearErrors();
     return () => window.clearTimeout(advanceTimer.current);
   }, [index, form.clearErrors]);
-  const selectChip = (key: 'education' | 'smoking' | 'drinking' | 'religion', value: string) => {
+  const selectChip = (
+    key: 'education' | 'smoking' | 'drinking' | 'religion',
+    value: string,
+  ) => {
     form.setValue(key, value, { shouldValidate: attempted });
     setDraft({ [key]: value });
   };

@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mockClient } from './helpers/mock-axios.mjs';
 
-const client = () => mockClient(new URL('../src/pages/admin/api.ts', import.meta.url));
+const client = () =>
+  mockClient(new URL('../src/pages/admin/api.ts', import.meta.url));
 const response = (data, status = 200) =>
   new Response(status === 204 ? null : JSON.stringify(data), {
     status,
@@ -16,10 +17,16 @@ test('admin credentials use the operator CSRF endpoint and rotate tokens after l
   globalThis.fetch = async (path, options) => {
     paths.push(path);
     if (path === '/api/admin/auth/csrf')
-      return response({ headerName: 'X-CSRF-TOKEN', token: 'operator-' + ++tokens });
+      return response({
+        headerName: 'X-CSRF-TOKEN',
+        token: 'operator-' + ++tokens,
+      });
     if (path === '/api/admin/auth/login') {
       assert.equal(options.headers['X-CSRF-TOKEN'], 'operator-1');
-      assert.deepEqual(JSON.parse(options.body), { id: 'operator', password: 'password' });
+      assert.deepEqual(JSON.parse(options.body), {
+        id: 'operator',
+        password: 'password',
+      });
       return response({ authenticated: true, username: 'operator' });
     }
     assert.equal(path, '/api/admin/questions/Q1');
@@ -41,7 +48,8 @@ test('admin credentials use the operator CSRF endpoint and rotate tokens after l
 test('photo review sends original photo URLs instead of operator previews', async () => {
   const original = globalThis.fetch;
   globalThis.fetch = async (path, options) => {
-    if (path.endsWith('/csrf')) return response({ headerName: 'X-CSRF-TOKEN', token: 'token' });
+    if (path.endsWith('/csrf'))
+      return response({ headerName: 'X-CSRF-TOKEN', token: 'token' });
     assert.equal(path, '/api/admin/photos/member-id');
     assert.deepEqual(JSON.parse(options.body), {
       status: 'APPROVED',
@@ -82,7 +90,8 @@ test('expired operator CSRF retries once and server failures remain errors', asy
     if (path.endsWith('/csrf'))
       return response({ headerName: 'X-CSRF-TOKEN', token: 'token-' + ++csrf });
     attempts++;
-    if (attempts === 1) return response({ message: 'CSRF 토큰을 확인해 주세요.' }, 403);
+    if (attempts === 1)
+      return response({ message: 'CSRF 토큰을 확인해 주세요.' }, 403);
     assert.equal(options.headers['X-CSRF-TOKEN'], 'token-2');
     return response({ message: '저장 실패' }, 500);
   };

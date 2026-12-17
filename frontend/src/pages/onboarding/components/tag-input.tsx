@@ -30,20 +30,26 @@ export const TagInput = ({
     onChange([...tags, tag].join(', '));
     setText('');
   };
-  const remove = (tag: string) => onChange(tags.filter((t) => t !== tag).join(', '));
+  const remove = (tag: string) =>
+    onChange(tags.filter((t) => t !== tag).join(', '));
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing) return;
     if (e.key === 'Enter' || e.key === ',') {
       e.preventDefault();
       commit(text);
-    } else if (e.key === 'Backspace' && !text && tags.length) remove(tags[tags.length - 1]);
+    } else if (e.key === 'Backspace' && !text && tags.length)
+      remove(tags[tags.length - 1]);
   };
   return (
     <div className="tag-input">
       {tags.map((tag) => (
         <span key={tag} className="tag-chip">
           {tag}
-          <button type="button" aria-label={`${tag} 태그 지우기`} onClick={() => remove(tag)}>
+          <button
+            type="button"
+            aria-label={`${tag} 태그 지우기`}
+            onClick={() => remove(tag)}
+          >
             <X className="size-3.5" aria-hidden="true" />
           </button>
         </span>

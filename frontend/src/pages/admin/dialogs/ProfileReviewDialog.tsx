@@ -21,11 +21,17 @@ export default function ProfileReviewDialog({ member }: { member: Member }) {
   const { closeDialog, reviewProfile } = useAdmin();
   const [photoIndex, setPhotoIndex] = useState(0);
   const form = useSchemaForm(photoReviewSchema, {
-    defaultValues: { status: 'APPROVED', reason: '', photos: member.reviewPhotos },
+    defaultValues: {
+      status: 'APPROVED',
+      reason: '',
+      photos: member.reviewPhotos,
+    },
   });
   const submitReview = (status: 'APPROVED' | 'REJECTED') => {
     form.setValue('status', status);
-    void form.handleSubmit((input) => reviewProfile(member, input.status, input.reason))();
+    void form.handleSubmit((input) =>
+      reviewProfile(member, input.status, input.reason),
+    )();
   };
   return (
     <Modal
@@ -46,7 +52,9 @@ export default function ProfileReviewDialog({ member }: { member: Member }) {
                 key={src}
                 className={cn(
                   'h-15.5 w-14 rounded-md bg-white p-0.5',
-                  i === photoIndex ? 'border-2 border-[#404040]' : 'border border-[#e5e5e5]',
+                  i === photoIndex
+                    ? 'border-2 border-[#404040]'
+                    : 'border border-[#e5e5e5]',
                 )}
                 onClick={() => setPhotoIndex(i)}
                 aria-label={`사진 ${i + 1} 확인`}
@@ -81,7 +89,9 @@ export default function ProfileReviewDialog({ member }: { member: Member }) {
             </ul>
           </Guidance>
           {member.reason && (
-            <p className="mt-2.5! text-[12px] text-neutral-600">이전 반려 사유: {member.reason}</p>
+            <p className="mt-2.5! text-[12px] text-neutral-600">
+              이전 반려 사유: {member.reason}
+            </p>
           )}
           <Field label="검수 사유" hint="불합격 시 필수">
             <TextArea
@@ -90,7 +100,10 @@ export default function ProfileReviewDialog({ member }: { member: Member }) {
               {...form.register('reason')}
             />
           </Field>
-          <FormErrors errors={form.formState.errors} className="mt-3 text-sm text-red-700" />
+          <FormErrors
+            errors={form.formState.errors}
+            className="mt-3 text-sm text-red-700"
+          />
           <ModalActions>
             <AdminButton
               variant="danger"

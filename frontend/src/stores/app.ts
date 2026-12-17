@@ -3,7 +3,14 @@ import { api, ApiError } from '../lib/api';
 import { queryClient, clearQueryScope } from '@/lib/query-client';
 import { sessionQuery, memberSnapshotQuery } from '@/lib/member-queries';
 import { demoPeople } from '@/data/members';
-import type { Connections, Draft, Message, Person, User, ValueAnswers } from '@/types';
+import type {
+  Connections,
+  Draft,
+  Message,
+  Person,
+  User,
+  ValueAnswers,
+} from '@/types';
 
 export type Sheet =
   | { kind: 'filters' }
@@ -14,7 +21,11 @@ export type Sheet =
   | { kind: 'privacy' }
   | null;
 
-const emptyConnections = (): Connections => ({ sent: [], received: [], matches: [] });
+const emptyConnections = (): Connections => ({
+  sent: [],
+  received: [],
+  matches: [],
+});
 export const freshDraft = (): Draft => ({
   role: 'developer',
   meeting: '주말에 1–2번',
@@ -89,7 +100,10 @@ export const useApp = create<AppState>()((set, get) => ({
         recommendations: r,
         connections,
         user,
-      } = await queryClient.fetchQuery({ ...memberSnapshotQuery(owner), staleTime: 0 });
+      } = await queryClient.fetchQuery({
+        ...memberSnapshotQuery(owner),
+        staleTime: 0,
+      });
       if (get().demo || get().user?.id !== owner) return;
       set((s) => ({
         people: r.people,
@@ -193,7 +207,12 @@ export const useApp = create<AppState>()((set, get) => ({
         ...s.demoMessages,
         [id]: [
           ...(s.demoMessages[id] ?? []),
-          { id: crypto.randomUUID(), sender: 'demo-me', text, created: Date.now() },
+          {
+            id: crypto.randomUUID(),
+            sender: 'demo-me',
+            text,
+            created: Date.now(),
+          },
         ],
       },
     })),

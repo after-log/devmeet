@@ -51,9 +51,15 @@ const CoverCarousel = <T,>({
     if (!api) return;
     const select = () => onIndex(api.selectedScrollSnap());
     rotateCards(api);
-    api.on('scroll', rotateCards).on('reInit', rotateCards).on('select', select);
+    api
+      .on('scroll', rotateCards)
+      .on('reInit', rotateCards)
+      .on('select', select);
     return () => {
-      api.off('scroll', rotateCards).off('reInit', rotateCards).off('select', select);
+      api
+        .off('scroll', rotateCards)
+        .off('reInit', rotateCards)
+        .off('select', select);
     };
   }, [api, onIndex]);
 
@@ -81,8 +87,14 @@ const CoverCarousel = <T,>({
           controls={
             multiple && (
               <>
-                <CarouselPrevious className="cover-arrow cover-prev" aria-label="이전 추천" />
-                <CarouselNext className="cover-arrow cover-next" aria-label="다음 추천" />
+                <CarouselPrevious
+                  className="cover-arrow cover-prev"
+                  aria-label="이전 추천"
+                />
+                <CarouselNext
+                  className="cover-arrow cover-next"
+                  aria-label="다음 추천"
+                />
               </>
             )
           }

@@ -3,7 +3,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
 
 /** Keep resolver, validation timing and transformed submit values consistent across forms. */
-export function useSchemaForm<Input extends FieldValues, Output extends FieldValues>(
+export function useSchemaForm<
+  Input extends FieldValues,
+  Output extends FieldValues,
+>(
   schema: z.ZodType<Output, Input>,
   options: Omit<UseFormProps<Input, unknown, Output>, 'resolver'> = {},
 ) {
