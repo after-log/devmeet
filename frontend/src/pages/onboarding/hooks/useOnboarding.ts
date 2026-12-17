@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useApp } from '@/stores/app';
 import type { Profile } from '@/types';
 
-export function useOnboarding() {
+export const useOnboarding = () => {
   const { user, step, draft } = useApp();
   const [saving, setSaving] = useState(false);
   const [built, setBuilt] = useState<Profile | null>(null);
@@ -58,5 +58,5 @@ export function useOnboarding() {
     built,
     formProps: { saving, save, photos, uploadPhoto: profileMutations.photo },
   };
-}
+};
 export type OnboardingFormProps = ReturnType<typeof useOnboarding>['formProps'];

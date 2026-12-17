@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export function useTableFilters() {
+export const useTableFilters = () => {
   const [search, setSearchValue] = useState('');
   const [filter, setFilterValue] = useState('ALL');
   const [page, setPage] = useState(0);
@@ -18,4 +18,4 @@ export function useTableFilters() {
     setPage(0);
   };
   return { search, filter, page, setSearch, setFilter, setPage, reset };
-}
+};

@@ -5,7 +5,7 @@ import { memberSnapshotQuery, sessionQuery } from '@/lib/member-queries';
 import { useApp } from '@/stores/app';
 
 /** Zustand keeps the existing screen/demo projection; Query owns fetching and freshness. */
-export function useMemberSession() {
+export const useMemberSession = () => {
   const { demo } = useApp();
   const client = useQueryClient();
   const session = useQuery({ ...sessionQuery, enabled: !demo });
@@ -79,4 +79,4 @@ export function useMemberSession() {
         });
     },
   };
-}
+};

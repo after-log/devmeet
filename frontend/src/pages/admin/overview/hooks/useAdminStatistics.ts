@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '../../api';
 import { useAdmin } from '../../hooks/useAdmin';
 
-export function useAdminStatistics(days: 7 | 30) {
+export const useAdminStatistics = (days: 7 | 30) => {
   const { authenticated, username } = useAdmin();
   const query = useQuery({
     queryKey: queryKeys.admin.account(username)._ctx.statistics(days).queryKey,
@@ -18,4 +18,4 @@ export function useAdminStatistics(days: 7 | 30) {
       void query.refetch();
     },
   };
-}
+};

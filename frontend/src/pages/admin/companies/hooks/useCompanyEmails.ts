@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '../../api';
 import { useAdmin } from '../../hooks/useAdmin';
 
-export default function useCompanyEmails() {
+const useCompanyEmails = () => {
   const { authenticated, username } = useAdmin();
   const [notice, setNotice] = useState('');
   const query = useQuery({
@@ -24,4 +24,6 @@ export default function useCompanyEmails() {
       setNotice('기업 이메일 인증 설정을 저장했어요.');
     },
   };
-}
+};
+
+export default useCompanyEmails;

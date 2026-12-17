@@ -8,10 +8,10 @@ import type { MatchingPreset, MatchingPresetDraft } from '../../types';
 import type useMatchingSettings from './useMatchingSettings';
 
 type Confirmation = { action: 'apply' | 'delete'; preset: MatchingPreset };
-export default function useMatchingPresetDialogs({
+const useMatchingPresetDialogs = ({
   data,
   setNotice,
-}: ReturnType<typeof useMatchingSettings>) {
+}: ReturnType<typeof useMatchingSettings>) => {
   const mutations = useMatchingMutations();
   const [draft, setDraft] = useState<MatchingPresetDraft>(
     createMatchingPresetDraft,
@@ -167,4 +167,6 @@ export default function useMatchingPresetDialogs({
     closeConfirmation,
     cancelEditor,
   };
-}
+};
+
+export default useMatchingPresetDialogs;

@@ -19,7 +19,7 @@ type Dashboard = {
   }[];
   pool: { role: string; count: number }[];
 };
-export function useLegacyAdmin(page: number, enabled: boolean) {
+export const useLegacyAdmin = (page: number, enabled: boolean) => {
   const client = useQueryClient();
   const query = useQuery({
     queryKey: queryKeys.admin.legacy(page).queryKey,
@@ -39,4 +39,4 @@ export function useLegacyAdmin(page: number, enabled: boolean) {
     busy: mutation.isPending,
     act: (path: string, body: unknown) => mutation.mutateAsync({ path, body }),
   };
-}
+};

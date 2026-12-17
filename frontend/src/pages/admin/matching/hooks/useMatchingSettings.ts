@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '../../api';
 import { useAdmin } from '../../hooks/useAdmin';
 
-export default function useMatchingSettings() {
+const useMatchingSettings = () => {
   const { authenticated, username } = useAdmin();
   const [notice, setNotice] = useState('');
   const client = useQueryClient();
@@ -36,4 +36,6 @@ export default function useMatchingSettings() {
       ) ?? [],
     activePreset: data?.presets.find((preset) => preset.id === data.activeId),
   };
-}
+};
+
+export default useMatchingSettings;

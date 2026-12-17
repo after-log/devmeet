@@ -10,7 +10,7 @@ import type {
   companyEmailReviewSchema,
 } from '@/validation/companyEmail';
 
-export function useWorkEmail() {
+export const useWorkEmail = () => {
   const client = useQueryClient();
   const owner = useApp((s) => s.user?.id);
   const key = queryKeys.member.account(owner)._ctx.workEmail.queryKey;
@@ -23,8 +23,8 @@ export function useWorkEmail() {
     ...query,
     setStatus: (status: WorkEmailStatus) => client.setQueryData(key, status),
   };
-}
-export function useWorkEmailMutations() {
+};
+export const useWorkEmailMutations = () => {
   const client = useQueryClient();
   const owner = useApp((s) => s.user?.id);
   const onSuccess = (status: WorkEmailStatus) => {
@@ -62,4 +62,4 @@ export function useWorkEmailMutations() {
         staleTime: 0,
       }),
   };
-}
+};

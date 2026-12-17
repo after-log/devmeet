@@ -38,9 +38,9 @@ export async function preparePhotoUpload(file: File) {
   return form;
 }
 
-export function usePhotoUpload(owner: string | undefined) {
+export const usePhotoUpload = (owner: string | undefined) => {
   return useMutation({
     mutationKey: mutationKeys.member.photo(owner).mutationKey,
     mutationFn: async (file: File) => api.photo(await preparePhotoUpload(file)),
   });
-}
+};

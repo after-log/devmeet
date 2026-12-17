@@ -7,12 +7,12 @@ import type { Draft } from '@/types';
 import { QUESTIONS } from '../constants/questions';
 import type { OnboardingFormProps } from './useOnboarding';
 
-export function useOnboardingForm({
+export const useOnboardingForm = ({
   saving,
   save,
   photos,
   uploadPhoto,
-}: OnboardingFormProps) {
+}: OnboardingFormProps) => {
   const { draft, setDraft, step, setStep } = useApp();
   useEffect(() => {
     if (draft.city === undefined && draft.location)
@@ -120,5 +120,5 @@ export function useOnboardingForm({
       },
     },
   };
-}
+};
 export type StepFields = ReturnType<typeof useOnboardingForm>['fields'];

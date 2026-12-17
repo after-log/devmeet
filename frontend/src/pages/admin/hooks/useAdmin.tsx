@@ -26,7 +26,7 @@ type AdminDialog =
   | { type: 'report'; report: Report }
   | { type: 'question' }
   | null;
-function useAdminState() {
+const useAdminState = () => {
   const client = useQueryClient();
   const session = useQuery({
     queryKey: queryKeys.admin.session.queryKey,
@@ -216,7 +216,7 @@ function useAdminState() {
     openReport: (report: Report) => setDialog({ type: 'report', report }),
     openQuestion: () => setDialog({ type: 'question' }),
   };
-}
+};
 const AdminContext = createContext<ReturnType<typeof useAdminState> | null>(
   null,
 );
@@ -226,9 +226,9 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     <AdminContext.Provider value={value}>{children}</AdminContext.Provider>
   );
 }
-export function useAdmin() {
+export const useAdmin = () => {
   const context = useContext(AdminContext);
   if (!context)
     throw new Error('관리자 화면은 AdminProvider 안에서 사용해야 합니다.');
   return context;
-}
+};

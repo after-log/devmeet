@@ -2,7 +2,7 @@ import { queryKeys, mutationKeys } from '@/lib/query-keys';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 
-export function useSocialAuth() {
+export const useSocialAuth = () => {
   const providers = useQuery({
     queryKey: queryKeys.public.providers.queryKey,
     queryFn: api.providers,
@@ -16,4 +16,4 @@ export function useSocialAuth() {
     error: providers.error?.message ?? '',
     link: link.mutateAsync,
   };
-}
+};

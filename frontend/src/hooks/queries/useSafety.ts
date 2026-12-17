@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { useApp } from '@/stores/app';
 
-export function useSafetyMutations() {
+export const useSafetyMutations = () => {
   const client = useQueryClient();
   const owner = useApp((s) => s.user?.id);
   const block = useMutation({
@@ -24,12 +24,12 @@ export function useSafetyMutations() {
     block: (id: string, remove = false) => block.mutateAsync({ id, remove }),
     report: (id: string, reason: string) => report.mutateAsync({ id, reason }),
   };
-}
-export function useBlockedPeople() {
+};
+export const useBlockedPeople = () => {
   const { user, demo } = useApp();
   return useQuery({
     queryKey: queryKeys.member.account(user?.id)._ctx.blocks.queryKey,
     queryFn: api.blocks,
     enabled: !!user && !demo,
   });
-}
+};

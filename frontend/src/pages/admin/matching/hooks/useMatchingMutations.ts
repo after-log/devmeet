@@ -2,7 +2,7 @@ import { queryKeys, mutationKeys, isSessionQueryKey } from '@/lib/query-keys';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminApi } from '../../api';
 
-export function useMatchingMutations() {
+export const useMatchingMutations = () => {
   const client = useQueryClient();
   const onSuccess = () =>
     client.invalidateQueries({
@@ -41,4 +41,4 @@ export function useMatchingMutations() {
     remove: remove.mutateAsync,
     activate: activate.mutateAsync,
   };
-}
+};

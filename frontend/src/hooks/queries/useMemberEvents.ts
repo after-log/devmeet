@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useApp } from '@/stores/app';
 import { useChatsStore } from '@/stores/chats';
 
-export function useMemberEvents() {
+export const useMemberEvents = () => {
   const { demo, user, refresh } = useApp();
   useEffect(() => {
     if (demo || !user) return;
@@ -23,4 +23,4 @@ export function useMemberEvents() {
       events.close();
     };
   }, [demo, user?.id, refresh]);
-}
+};

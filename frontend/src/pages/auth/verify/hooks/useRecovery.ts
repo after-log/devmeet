@@ -4,7 +4,7 @@ import { request } from '@/lib/api';
 import { recoveryFormSchema } from '@/validation/auth';
 import type { z } from 'zod';
 
-export function useRecovery() {
+export const useRecovery = () => {
   return useMutation({
     mutationKey: mutationKeys.public.recovery.mutationKey,
     mutationFn: async (input: z.output<typeof recoveryFormSchema>) => {
@@ -26,4 +26,4 @@ export function useRecovery() {
       ).message;
     },
   });
-}
+};

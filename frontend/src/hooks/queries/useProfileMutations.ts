@@ -7,7 +7,7 @@ import { profileSchema } from '@/validation/profile';
 import { usePhotoUpload } from './usePhotoUpload';
 import type { EditableProfileField, Profile } from '@/types';
 
-export function useProfileMutations() {
+export const useProfileMutations = () => {
   const client = useQueryClient();
   const owner = useApp((s) => s.user?.id);
   const saved = async ({ profile }: { profile: Profile }) => {
@@ -53,4 +53,4 @@ export function useProfileMutations() {
     saveValues: values.mutateAsync,
     photo: photo.mutateAsync,
   };
-}
+};
