@@ -1,6 +1,6 @@
 import PixelLoader from '@/components/pixel/PixelLoader';
 import { Check, Copy, Plus, Trash2 } from 'lucide-react';
-import { AdminButton } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
 import WeightBar from './MatchingPresetSummary';
 import type { MatchingPreset } from '../../types';
 

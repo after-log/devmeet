@@ -2,7 +2,9 @@ import PixelLoader from '@/components/pixel/PixelLoader';
 import { useRef, type ReactNode } from 'react';
 import type { FieldPath, FieldValues, UseFormReturn } from 'react-hook-form';
 import AdminFormDialog from '../../components/AdminFormDialog';
-import { AdminButton, Field, TextArea } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
+import { Field } from '../../components/form/Field';
+import { TextArea } from '../../components/form/TextArea';
 import { FormErrors } from '@/components/ui/form-errors';
 import { setFormError } from '@/hooks/setFormError';
 

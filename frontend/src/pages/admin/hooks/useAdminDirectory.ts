@@ -1,11 +1,10 @@
+import { useAdminQuery } from './useAdminQuery';
 import { queryKeys } from '@/lib/query-keys';
-import { useQuery } from '@tanstack/react-query';
 import { adminApi, adminDate } from '../api';
 
-export const useAdminDirectory = (username: string, authenticated: boolean) =>
-  useQuery({
+export const useAdminDirectory = (username: string) =>
+  useAdminQuery(username, {
     queryKey: queryKeys.admin.account(username)._ctx.directory.queryKey,
-    enabled: authenticated,
     queryFn: async () => {
       const [members, reports, catalog] = await Promise.all([
         adminApi.members(),

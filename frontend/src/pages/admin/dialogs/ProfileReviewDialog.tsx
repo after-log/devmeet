@@ -7,15 +7,13 @@ import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Member } from '../types';
 import { useAdmin } from '../hooks/useAdmin';
-import {
-  AdminButton,
-  Badge,
-  Field,
-  Guidance,
-  Modal,
-  ModalActions,
-  TextArea,
-} from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { Badge } from '../components/ui/Badge';
+import { Field } from '../components/form/Field';
+import { Guidance } from '../components/dialog/Guidance';
+import { Modal } from '../components/dialog/Modal';
+import { ModalActions } from '../components/dialog/ModalActions';
+import { TextArea } from '../components/form/TextArea';
 
 export default function ProfileReviewDialog({ member }: { member: Member }) {
   const { closeDialog, reviewProfile } = useAdmin();

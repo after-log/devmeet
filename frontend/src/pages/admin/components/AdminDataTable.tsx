@@ -7,7 +7,9 @@ import {
   type ColumnDef,
   type ColumnFiltersState,
 } from '@tanstack/react-table';
-import { EmptyState, Pager, ResultCount } from './AdminUI';
+import { EmptyState } from './table/EmptyState';
+import { Pager } from './table/Pager';
+import { ResultCount } from './table/ResultCount';
 
 type AdminDataTableProps<T extends { id: string }> = {
   data: T[];

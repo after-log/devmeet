@@ -3,7 +3,9 @@ import AdminPhoto from '../components/AdminPhoto';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Flag, ShieldCheck } from 'lucide-react';
 import { useAdmin } from '../hooks/useAdmin';
-import { Badge, EmptyState, Panel } from '../components/AdminUI';
+import { Badge } from '../components/ui/Badge';
+import { EmptyState } from '../components/table/EmptyState';
+import { Panel } from '../components/ui/Panel';
 import OverviewStats from './components/OverviewStats';
 import { lazy, Suspense } from 'react';
 

@@ -14,12 +14,7 @@ function handleAuthError(error: Error, key?: readonly unknown[]) {
       void endMemberSession();
       return;
     }
-    void clearQueryScope(scope).then(() => {
-      queryClient.setQueryData(queryKeys[scope].session.queryKey, {
-        authenticated: false,
-        username: '',
-      });
-    });
+    void replaceAdminSession({ authenticated: false, username: '' });
   }
 }
 
@@ -41,20 +36,24 @@ export const queryClient = new QueryClient({
   },
 });
 
-/** Cancel before removing so an old session's response cannot repopulate its cache. */
-export async function clearQueryScope(scope: AuthQueryScope) {
-  await queryClient.cancelQueries({ queryKey: queryKeys[scope]._def });
-  queryClient.removeQueries({ queryKey: queryKeys[scope]._def });
-}
-
-// Keep the session observer attached so mounted routes see logout immediately.
-export async function endMemberSession() {
-  const { member } = queryKeys;
-  const cancelled = queryClient.cancelQueries({ queryKey: member._def });
-  queryClient.setQueryData(member.session.queryKey, { user: null });
+// 세션 구독은 유지하고 이전 계정의 요청과 조회 결과만 정리한다.
+async function replaceSession(
+  scope: AuthQueryScope,
+  session: { user: null } | { authenticated: boolean; username: string },
+) {
+  const keys = queryKeys[scope];
+  const cancelled = queryClient.cancelQueries({ queryKey: keys._def });
+  queryClient.setQueryData(keys.session.queryKey, session);
   queryClient.removeQueries({
-    queryKey: member._def,
-    predicate: (q) => !isSessionQueryKey(q.queryKey),
+    queryKey: keys._def,
+    predicate: (query) => !isSessionQueryKey(query.queryKey),
   });
   await cancelled;
 }
+
+export const endMemberSession = () => replaceSession('member', { user: null });
+
+export const replaceAdminSession = (session: {
+  authenticated: boolean;
+  username: string;
+}) => replaceSession('admin', session);

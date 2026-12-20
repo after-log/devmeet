@@ -1,3 +1,5 @@
+import type { useChatRooms } from '../../hooks/useChatRooms';
+import ChatLoadError from '../../components/ChatLoadError';
 import { useSendMessage } from '../hooks/useSendMessage';
 import { useLoadOlderMessages } from '../hooks/useLoadOlderMessages';
 import PixelLoader from '@/components/pixel/PixelLoader';
@@ -17,18 +19,21 @@ const ChatThread = ({
   profile,
   isPending,
   error,
-  hasOlder,
+  cursor,
 }: {
   room: ChatRoom;
   profile: Person;
   isPending: boolean;
-  error: string;
-  hasOlder: boolean;
+  error: ReturnType<typeof useChatRooms>['error'];
+  cursor: string | null;
 }) => {
   const form = useSchemaForm(messageSchema, { defaultValues: { text: '' } });
   const draft = form.watch('text');
   const textRegistration = form.register('text');
-  const loadOlder = useLoadOlderMessages(room.profileId);
+  const { loadOlder, isFetching } = useLoadOlderMessages(
+    room.profileId,
+    cursor,
+  );
   const preserveScroll = useRef(false);
   const sendMessage = useSendMessage(room.profileId);
   const sendingRef = useRef(false);
@@ -83,17 +88,17 @@ const ChatThread = ({
             );
         }}
       >
-        {hasOlder && (
+        {cursor && (
           <button
             className="btn secondary full my-4"
-            disabled={loadOlder.isPending}
+            disabled={isFetching}
             onClick={async () => {
               setSendError('');
               const area = scrollArea.current;
               const before = area?.scrollHeight ?? 0;
               preserveScroll.current = true;
               try {
-                await loadOlder.mutateAsync();
+                await loadOlder();
                 requestAnimationFrame(() => {
                   if (area) area.scrollTop += area.scrollHeight - before;
                 });
@@ -103,7 +108,7 @@ const ChatThread = ({
               }
             }}
           >
-            {loadOlder.isPending ? (
+            {isFetching ? (
               <PixelLoader label="불러오는 중" />
             ) : (
               '이전 대화 불러오기'
@@ -145,11 +150,7 @@ const ChatThread = ({
             <PixelLoader label="대화를 불러오는 중" />
           </p>
         )}
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+        {error && <ChatLoadError error={error} />}
         {!isPending && !error && room.messages.length === 0 && (
           <div className="py-7 text-center">
             <p className="font-mono text-lg wrap-anywhere text-point">

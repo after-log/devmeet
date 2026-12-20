@@ -6,11 +6,11 @@ import {
   DialogDescription,
   DialogTitle,
 } from '../ui/dialog';
-import type { usePwaInstall } from '@/hooks/usePwaInstall';
+import type { usePwaInstall } from './hooks/usePwaInstall';
 
 type InstallState = ReturnType<typeof usePwaInstall>;
 
-export const PwaInstallButton = ({ state }: { state: InstallState }) => {
+const PwaInstallButton = ({ state }: { state: InstallState }) => {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');

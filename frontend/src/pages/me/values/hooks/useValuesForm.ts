@@ -1,5 +1,5 @@
 import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
-import { useSaveValues } from '@/hooks/queries/profile/useSaveValues';
+import { useSaveValues } from './useSaveValues';
 import { useShallow } from 'zustand/react/shallow';
 import { useDemoStore } from '@/stores/demo';
 import { useState } from 'react';

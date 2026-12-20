@@ -5,7 +5,7 @@ import { matchingPresetSchema } from '@/validation/matching';
 import { FormErrors } from '@/components/ui/form-errors';
 import type { MatchingPresetDraft } from '../../types';
 import { matchingWeightTotal, matchingWeights } from '../../matchingPresets';
-import { AdminButton } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
 import MatchingWeightField from './MatchingWeightField';
 
 export default function MatchingPresetForm({

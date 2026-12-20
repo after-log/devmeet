@@ -53,7 +53,6 @@ export const api = {
   block: (id: string) => request<void>('/block', 'POST', { id }),
   unblock: (id: string) => request<void>('/blocks/' + id, 'DELETE'),
   blocks: () => request<{ people: Person[] }>('/blocks'),
-  person: (id: string) => request<{ person: Person }>('/people/' + id),
   authCapabilities: () =>
     request<{ email: boolean; localPasswordLogin: boolean }>(
       '/auth/capabilities',

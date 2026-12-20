@@ -1,4 +1,4 @@
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
 import { drawMosaic, frame, play } from '@/lib/pixel';
 

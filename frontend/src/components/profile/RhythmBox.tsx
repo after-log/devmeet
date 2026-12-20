@@ -1,6 +1,6 @@
 import type { Person } from '@/types';
 
-export type InfoRow = [key: string, value: string];
+type InfoRow = [key: string, value: string];
 
 /**
  * 생활 리듬 상자: 터미널 출력처럼 주석 한 줄(// 소개) 아래에

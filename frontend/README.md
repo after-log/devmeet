@@ -134,7 +134,6 @@ src/pages/
     companies/index.tsx             # /admin/companies
     matching/index.tsx              # /admin/matching
     values/index.tsx                # /admin/values
-    legacy/index.tsx                # 이전 관리자 화면 (라우트 미연결)
   not-found/index.tsx               # 알 수 없는 URL
 ```
 
@@ -243,8 +242,15 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 페이지 전용 훅은 해당 페이지의 `hooks/`에 둡니다. 예를 들어 회사 이메일 인증은
 `src/pages/me/verification/company/hooks/`, 관리자 매칭 설정은 `src/pages/admin/matching/hooks/`에서 찾을 수 있습니다.
 채팅 목록과 상세가 공유하는 `useChatRooms`는 `src/pages/chat/hooks/`에, 상세 화면에서만 쓰는
-`useSendMessage`, `useLoadOlderMessages`는 `src/pages/chat/detail/hooks/`에 둡니다. 앱 전반에서 쓰는 쿼리 훅은 `src/hooks/queries/`에 둡니다.
+`useSendMessage`, `useLoadOlderMessages`는 `src/pages/chat/detail/hooks/`에 둡니다. 레이아웃과 대화상자 전용 훅은
+각각 `src/components/layout/hooks/`, `src/components/dialogs/hooks/`에 둡니다.
+서로 다른 페이지에서 공유하는 훅은 `src/hooks/`에 두고, 공통 쿼리 훅은 `src/hooks/queries/`에 둡니다.
 공개 커스텀 훅은 파일명과 훅 이름을 맞춰 한 파일에 하나씩 둡니다.
+
+관리자 공통 컴포넌트는 `src/pages/admin/components/` 아래 `ui/`, `form/`, `table/`, `dialog/`에서 직접 가져옵니다.
+관리자 세션은 `src/pages/admin/index.tsx`에서 확인하고, 로그인한 계정별로 `AdminProvider`를 마운트합니다.
+관리자 계정에 속한 데이터는 `useAdminQuery`로 조회합니다. 로그아웃이나 계정 전환 중 이전 화면이 다시 데이터를 요청하지 않도록 현재 세션의 사용자 이름을 확인합니다.
+
 조회는 `useQuery`/`useQueries`, 변경은 `useMutation`으로 처리합니다.
 프로필, 차단, 관리자 승인 및 매칭 프리셋 저장 후 관련 쿼리를 무효화해 화면을 갱신합니다.
 
@@ -259,7 +265,9 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 조회는 기본 30초 동안 캐시를 사용하고, 4xx는 자동 재시도하지 않습니다. 변경 요청도 자동 재시도하지 않습니다.
 세션은 `sessionQuery`, 추천과 연결은 계정별 `memberSnapshotQuery`에서 관리합니다.
 화면은 `useSessionUser`, `useMemberId`, `useRecommendations`, `useConnections`, `usePerson`으로 필요한 데이터만 구독합니다.
-Zustand는 둘러보기 데이터, 온보딩 초안과 단계, 추천 카드 위치, 채팅 기록 병합과 읽음 상태를 관리합니다.
+Zustand는 둘러보기 데이터, 온보딩 초안과 단계, 추천 카드 위치, 채팅 읽음 상태를 관리합니다.
+채팅 목록과 상세는 회원·상대별 React Query 캐시를 공유합니다. SSE 알림은 해당 대화의 최신 조회만 무효화합니다.
+이전 기록은 커서별로 조회해 메시지 ID로 병합합니다. 읽음 시각은 `src/pages/chat/stores/useChatReadStore.ts`에서 회원·상대별로 관리합니다.
 API 함수는 서버 요청만 정의합니다. 프로필 기본값·필드 정리는 `useSaveProfile`, `useUpdateProfileField`, 사진 검증·리사이즈·JPEG 변환·FormData 생성은 `src/lib/preparePhotoUpload.ts`에서 처리합니다.
 Axios 인터셉터는 공통 통신 검증을 담당하고, 조회 주기와 캐시 갱신은 훅에서 관리합니다.
 

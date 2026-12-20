@@ -1,7 +1,8 @@
 import { useEffect, type ReactNode, type RefObject } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
-import { AdminSurface, IconButton } from './AdminUI';
+import { AdminSurface } from './ui/AdminSurface';
+import { IconButton } from './ui/IconButton';
 
 export default function AdminFormDialog({
   title,

@@ -1,7 +1,7 @@
 import { useRegisterCompanyDomain } from '../hooks/useRegisterCompanyDomain';
 import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyDomainRegistrationSchema } from '@/validation/companyEmail';
-import { Field } from '../../components/AdminUI';
+import { Field } from '../../components/form/Field';
 import CompanyEmailActionDialog, {
   type CompanyEmailDialogCallbacks,
 } from './CompanyEmailActionDialog';

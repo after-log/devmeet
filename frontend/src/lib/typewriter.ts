@@ -21,7 +21,7 @@ const SKIP =
 
 const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 /** 한 글자를 입력 단계로 나눈다. '늘' → ['ㄴ', '느', '늘'] */
-export const hangulSteps = (ch: string) => {
+const hangulSteps = (ch: string) => {
   const code = ch.charCodeAt(0) - 0xac00;
   if (code < 0 || code > 11171) return [ch];
   const cho = Math.floor(code / 588);

@@ -292,7 +292,7 @@
   }
   /* 3D 회전 넘기기(커버플로): 가운데 카드는 너비의 96%로 크게, 양옆 카드는 화면 가장자리에 비스듬히 조금만 보인다 */
   .cover-stage {
-    @apply -mx-6 overflow-hidden px-6 max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
+    @apply isolate -mx-6 overflow-hidden px-6 max-[480px]:-mx-5 max-[480px]:px-5 max-[360px]:-mx-3.75 max-[360px]:px-3.75;
   }
   .cover-frame {
     @apply relative touch-pan-y select-none;
@@ -384,8 +384,7 @@
   .bottom-nav-tab.active {
     @apply bg-lift text-fg;
   }
-  .syntax,
-  .keyword {
+  .syntax {
     @apply text-sub;
   }
   .variable {
@@ -510,12 +509,6 @@
   .profile-name b {
     @apply text-[13px] font-normal text-point;
   }
-  .initial-box {
-    @apply relative grid h-13 w-13 flex-none place-content-center rounded-lg border border-line bg-lift font-mono text-[21px] leading-[normal] text-fg-2;
-  }
-  .initial-box span {
-    @apply absolute right-2 bottom-0.75 text-xs text-point;
-  }
   /* 생활 리듬 상자 (터미널 출력 모양) */
   .rhythm {
     @apply mx-5 mt-1 mb-5 rounded-lg border border-line bg-page px-3.5 py-3 max-[360px]:mx-4;
@@ -610,9 +603,6 @@
   }
   .option.selected {
     @apply border-point bg-selected;
-  }
-  .symbol {
-    @apply font-mono text-xl leading-[normal] text-sub;
   }
   .option strong {
     @apply block text-[14px] font-medium;
@@ -850,18 +840,6 @@
   .formlabel {
     @apply mt-5.5 mb-2.25 block text-[13px] text-fg-3;
   }
-  .listrow {
-    @apply flex w-full items-center gap-3.25 border-b border-line py-4.75 text-left;
-  }
-  .listrow strong {
-    @apply text-[14px] font-medium;
-  }
-  .listrow small {
-    @apply mt-1.25 block text-xs text-fg-3;
-  }
-  .listrow time {
-    @apply ml-auto font-mono text-[10px] leading-[normal] text-point;
-  }
   .small-avatar {
     @apply grid h-11.5 w-11.5 flex-none place-items-center rounded-md border border-line-strong bg-lift font-mono text-[14px] leading-[normal] text-point;
   }
@@ -898,12 +876,6 @@
   .bubble.mine {
     @apply ml-auto bg-mine text-mine-fg;
   }
-  .chat-form {
-    @apply mt-6.25 flex gap-2;
-  }
-  .chat-form button {
-    @apply w-11.5 flex-none rounded-md bg-point text-xl text-on-accent;
-  }
   .gradient-title {
     @apply mt-6.25 mb-4.5 font-mono text-[23px] leading-[normal] text-point;
   }
@@ -935,32 +907,14 @@
   .ox {
     @apply mt-6.5 mb-3.5 rounded-lg border border-border bg-surface p-4.75;
   }
-  .ox-top {
-    @apply mb-4.5 flex items-center justify-between;
-  }
   .cat {
     @apply rounded border border-tag-sub px-2.25 py-1 font-mono text-[11px] leading-[normal] text-sub;
-  }
-  .ox-top b {
-    @apply font-mono text-xs leading-[normal] font-normal text-fg [&_span]:text-fg-4;
-  }
-  .ox-q {
-    @apply mt-0 mb-5.5 min-h-16.5 text-[18px] leading-[1.75] break-keep;
   }
   .progress {
     @apply h-0.5 overflow-hidden rounded-xs bg-line;
   }
   .progress i {
     @apply block h-full bg-point transition-[width] duration-250 motion-reduce:transition-none;
-  }
-  .ox-actions {
-    @apply grid grid-cols-2 gap-2.5;
-  }
-  .ox-actions .btn {
-    @apply flex min-h-14.5 items-center justify-center gap-2.25;
-  }
-  .ox-actions .btn b {
-    @apply font-mono text-[11px] leading-[normal] font-normal opacity-60;
   }
   .skip {
     @apply mt-4 block min-h-10 w-full text-xs text-fg-4;
@@ -972,11 +926,6 @@
     @apply rounded-full border border-line-strong px-3 py-1.5 font-mono text-[11px] leading-[normal] text-fg-2;
   }
 
-  /* MVP flow: photo cards, rows, match, chat suggestions. Same palette and spacing as the code cards. */
-  .card-photo {
-    @apply block aspect-4/5 w-full overflow-hidden border-b border-border bg-lift p-0;
-  }
-  .card-photo img,
   .detail-photo {
     @apply block h-full w-full object-cover;
   }
@@ -986,35 +935,17 @@
   .avatar-photo {
     @apply flex-none rounded-md border border-line-strong bg-lift object-cover;
   }
-  .info-row {
-    @apply flex justify-between gap-4 border-b border-line py-2.75 text-[13px] [&_span]:text-fg-3 [&_strong]:text-right [&_strong]:font-medium;
-  }
-  .info-row:last-of-type {
-    @apply border-b-0;
-  }
   .demo-banner {
     @apply flex items-center justify-between gap-3 border-b border-line bg-lift px-6 py-2 font-mono text-[11px] text-fg-3 max-[480px]:px-5 [&_button]:text-point;
   }
   .error {
     @apply mt-3 mb-0 min-h-5 text-xs text-danger;
   }
-  .upload-preview {
-    @apply mb-3 aspect-square w-full rounded-md border border-line object-cover;
-  }
   .match {
     @apply pt-6 text-center;
   }
-  .match-pair {
-    @apply my-6 flex items-center justify-center gap-3;
-  }
-  .match-link {
-    @apply h-0.5 w-8 rounded bg-sub;
-  }
   .merged {
     @apply -mt-2 mb-2 font-mono text-xs text-sub;
-  }
-  .suggestions {
-    @apply mt-4 flex flex-wrap gap-x-4 gap-y-1;
   }
 }
 
@@ -1128,33 +1059,6 @@
   }
   .pixel-stepin {
     @apply motion-safe:animate-[pixel-stepin_.32s_steps(4,end)_both];
-  }
-  .pixel-steps {
-    @apply mt-2.5 mb-8.75 grid grid-cols-4 gap-1.25;
-  }
-  .pixel-steps i {
-    @apply relative block h-1.5 overflow-hidden bg-line;
-  }
-  .pixel-steps i::after {
-    content: '';
-    @apply absolute inset-y-0 left-0 w-0 bg-point transition-[width] duration-300 ease-[steps(6,end)] motion-reduce:transition-none;
-  }
-  .pixel-steps i.done::after {
-    @apply w-full;
-  }
-  /* 칸 사이 틈으로 픽셀 블록처럼 보이게 */
-  .pixel-steps i::before {
-    content: '';
-    @apply absolute inset-0 z-1 bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/6-2px),var(--color-canvas)_calc(100%/6-2px)_calc(100%/6))];
-  }
-  .likes-left {
-    @apply mt-3.25 flex items-center justify-center gap-2 font-mono text-[11px] text-fg-4 [&_b]:font-normal [&_b]:text-fg-3;
-  }
-  .likes-left span {
-    @apply font-sans;
-  }
-  .pixel-hearts {
-    @apply h-4 w-15.5 [image-rendering:pixelated];
   }
   .built-photo {
     @apply block aspect-4/3 w-full border-b border-border;

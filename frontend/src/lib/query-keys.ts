@@ -34,7 +34,6 @@ const adminQueries = createQueryKeys('admin', {
       statistics: (days: 7 | 30) => [days],
     },
   }),
-  legacy: (page: number) => [page],
 });
 
 const publicQueries = createQueryKeys('public', {
@@ -62,10 +61,11 @@ const memberMutations = createMutationKeys('member', {
   workEmailVerify: null,
   companyReview: null,
   sendMessage: (peer: string) => [peer],
-  loadOlderMessages: (peer: string) => [peer],
 });
 
 const adminMutations = createMutationKeys('admin', {
+  login: null,
+  logout: null,
   action: null,
   companyEmailReview: null,
   companyDomainRegister: null,
@@ -75,7 +75,6 @@ const adminMutations = createMutationKeys('admin', {
   matchingSchedule: null,
   matchingDelete: null,
   matchingActivate: null,
-  legacyUpdate: null,
 });
 
 const publicMutations = createMutationKeys('public', {

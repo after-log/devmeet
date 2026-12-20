@@ -1,7 +1,8 @@
 import PixelLoader from '@/components/pixel/PixelLoader';
 import { useState } from 'react';
 import { adminDate } from '../../api';
-import { AdminButton, Panel } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
+import { Panel } from '../../components/ui/Panel';
 
 export default function MatchingScheduleForm({
   time,

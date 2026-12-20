@@ -2,7 +2,8 @@ import type { RefObject } from 'react';
 import { Check } from 'lucide-react';
 import { adminDate } from '../../api';
 import type { MatchingPreset } from '../../types';
-import { AdminButton, Panel } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
+import { Panel } from '../../components/ui/Panel';
 import WeightBar from './MatchingPresetSummary';
 
 export default function MatchingPresetLibrary({

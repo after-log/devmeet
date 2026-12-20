@@ -1,5 +1,5 @@
 import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
-import { useRecommendationCarousel } from './hooks/useRecommendationCarousel';
+import { useRecommendationCarousel } from '@/hooks/useRecommendationCarousel';
 import { refreshMember } from '@/lib/refreshMember';
 import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { SlidersHorizontal } from 'lucide-react';
@@ -21,7 +21,6 @@ const TodayPage = () => {
   const { index, setIndex } = useRecommendationCarousel(people.length);
   const p = people[index];
   const count = people.length;
-  const showCard = (targetIndex: number) => setIndex(targetIndex);
 
   const dots = count > 1 && (
     <div className="card-dots" role="group" aria-label="추천 카드 이동">
@@ -31,7 +30,7 @@ const TodayPage = () => {
           type="button"
           aria-label={`${i + 1}번째 추천 보기`}
           aria-current={i === index ? 'true' : undefined}
-          onClick={() => showCard(i)}
+          onClick={() => setIndex(i)}
         >
           <span aria-hidden="true" />
         </button>

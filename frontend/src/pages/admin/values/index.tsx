@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useAdmin } from '../hooks/useAdmin';
-import {
-  AdminButton,
-  OnlineDot,
-  Panel,
-  Tabs,
-  StatusTabs,
-  Toolbar,
-} from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { OnlineDot } from './components/OnlineDot';
+import { Panel } from '../components/ui/Panel';
+import { Tabs } from '../components/table/Tabs';
+import { StatusTabs } from '../components/table/StatusTabs';
+import { Toolbar } from '../components/table/Toolbar';
 import QuestionsTable from './components/QuestionsTable';
 
 export default function AdminValuesPage() {

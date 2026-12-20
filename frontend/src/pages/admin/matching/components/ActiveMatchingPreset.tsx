@@ -1,7 +1,7 @@
 import { Check, Copy, Sliders } from 'lucide-react';
 import type { MatchingPreset } from '../../types';
 import { matchingWeights as weights } from '../../matchingPresets';
-import { AdminButton } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
 
 export default function ActiveMatchingPreset({
   preset,

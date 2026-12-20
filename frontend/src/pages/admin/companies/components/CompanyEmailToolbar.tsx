@@ -1,5 +1,6 @@
 import { companyEmailStatusLabels } from '../../companyEmail';
-import { Tabs, Toolbar } from '../../components/AdminUI';
+import { Tabs } from '../../components/table/Tabs';
+import { Toolbar } from '../../components/table/Toolbar';
 
 export type CompanyEmailTab = 'requests' | 'domains';
 export default function CompanyEmailToolbar({

@@ -116,7 +116,7 @@ const tagSets = [
 ];
 const pick = <T>(list: T[], i: number) => list[i % list.length];
 
-export interface Member extends Person {
+interface Member extends Person {
   likesYou: boolean;
   joined: number; // 정렬용. 숫자가 클수록 최근 가입
 }
@@ -155,7 +155,7 @@ const make = (gender: 'f' | 'm', i: number): Member => {
   };
 };
 
-export const members: Member[] = [
+const members: Member[] = [
   ...W.map((_, i) => make('f', i)),
   ...M.map((_, i) => make('m', i)),
 ];

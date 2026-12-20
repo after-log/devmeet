@@ -10,5 +10,6 @@ export interface ChatRoom {
   interests: string[];
   starter: string;
   unread: number;
+  latestReceivedAt: number;
   messages: ChatMessage[];
 }

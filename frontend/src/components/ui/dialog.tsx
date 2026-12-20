@@ -6,10 +6,10 @@ import { cn } from '../../lib/utils';
 // shadcn/ui Radix Dialog, styled for the existing devmeet theme.
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
-export const DialogClose = DialogPrimitive.Close;
-export const DialogPortal = DialogPrimitive.Portal;
+const DialogClose = DialogPrimitive.Close;
+const DialogPortal = DialogPrimitive.Portal;
 
-export const DialogOverlay = ({
+const DialogOverlay = ({
   className,
   ...props
 }: ComponentProps<typeof DialogPrimitive.Overlay>) => (
@@ -51,26 +51,6 @@ export const DialogContent = ({
   </DialogPortal>
 );
 
-export const DialogHeader = ({
-  className,
-  ...props
-}: ComponentProps<'div'>) => (
-  <div
-    data-slot="dialog-header"
-    className={cn('flex flex-col gap-2 text-left', className)}
-    {...props}
-  />
-);
-export const DialogFooter = ({
-  className,
-  ...props
-}: ComponentProps<'div'>) => (
-  <div
-    data-slot="dialog-footer"
-    className={cn('flex flex-col gap-2', className)}
-    {...props}
-  />
-);
 export const DialogTitle = ({
   className,
   ...props

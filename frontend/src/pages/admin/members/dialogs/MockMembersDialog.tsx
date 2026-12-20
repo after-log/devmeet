@@ -1,10 +1,11 @@
+import { useAdminQuery } from '../../hooks/useAdminQuery';
 import PixelLoader from '@/components/pixel/PixelLoader';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { mutationKeys, queryKeys } from '@/lib/query-keys';
 import { adminApi } from '../../api';
 import AdminFormDialog from '../../components/AdminFormDialog';
-import { AdminButton } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
 import { useAdmin } from '../../hooks/useAdmin';
 
 type Operation = 'create' | 'enable' | 'disable' | 'delete';
@@ -17,10 +18,10 @@ export default function MockMembersDialog({
   restoreFocus: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const { refresh } = useAdmin();
+  const { refresh, username } = useAdmin();
   const [password, setPassword] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const status = useQuery({
+  const status = useAdminQuery(username, {
     queryKey: queryKeys.admin.mockMembers.queryKey,
     queryFn: adminApi.mockMembers,
   });
