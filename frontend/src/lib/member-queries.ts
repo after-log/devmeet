@@ -21,12 +21,3 @@ export const memberSnapshotQuery = (owner: string) =>
       return { recommendations, connections };
     },
   });
-export const messagesQuery = (owner: string, peer: string, before?: string) =>
-  queryOptions({
-    queryKey: queryKeys.member
-      .account(owner)
-      ._ctx.messages(peer)
-      ._ctx.page(before).queryKey,
-    queryFn: () => api.messages(peer, before),
-    staleTime: 0,
-  });

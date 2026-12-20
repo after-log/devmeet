@@ -261,7 +261,9 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 조회는 기본 30초 동안 캐시를 사용하고, 4xx는 자동 재시도하지 않습니다. 변경 요청도 자동 재시도하지 않습니다.
 세션은 `sessionQuery`, 추천과 연결은 계정별 `memberSnapshotQuery`에서 관리합니다.
 화면은 `useSessionUser`, `useMemberId`, `useRecommendations`, `useConnections`, `usePerson`으로 필요한 데이터만 구독합니다.
-Zustand는 둘러보기 데이터, 온보딩 초안과 단계, 추천 카드 위치, 채팅 기록 병합과 읽음 상태를 관리합니다.
+Zustand는 둘러보기 데이터, 온보딩 초안과 단계, 추천 카드 위치, 채팅 읽음 상태를 관리합니다.
+채팅 목록과 상세는 회원·상대별 React Query 캐시를 공유합니다. SSE 알림은 해당 대화의 최신 조회만 무효화합니다.
+이전 기록은 커서별로 조회해 메시지 ID로 병합합니다. 읽음 시각은 `src/pages/chat/stores/useChatReadStore.ts`에서 회원·상대별로 관리합니다.
 API 함수는 서버 요청만 정의합니다. 프로필 기본값·필드 정리는 `useSaveProfile`, `useUpdateProfileField`, 사진 검증·리사이즈·JPEG 변환·FormData 생성은 `src/lib/preparePhotoUpload.ts`에서 처리합니다.
 Axios 인터셉터는 공통 통신 검증을 담당하고, 조회 주기와 캐시 갱신은 훅에서 관리합니다.
 

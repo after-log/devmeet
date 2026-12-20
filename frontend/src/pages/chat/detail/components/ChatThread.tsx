@@ -19,18 +19,21 @@ const ChatThread = ({
   profile,
   isPending,
   error,
-  hasOlder,
+  cursor,
 }: {
   room: ChatRoom;
   profile: Person;
   isPending: boolean;
   error: ReturnType<typeof useChatRooms>['error'];
-  hasOlder: boolean;
+  cursor: string | null;
 }) => {
   const form = useSchemaForm(messageSchema, { defaultValues: { text: '' } });
   const draft = form.watch('text');
   const textRegistration = form.register('text');
-  const loadOlder = useLoadOlderMessages(room.profileId);
+  const { loadOlder, isFetching } = useLoadOlderMessages(
+    room.profileId,
+    cursor,
+  );
   const preserveScroll = useRef(false);
   const sendMessage = useSendMessage(room.profileId);
   const sendingRef = useRef(false);
@@ -85,17 +88,17 @@ const ChatThread = ({
             );
         }}
       >
-        {hasOlder && (
+        {cursor && (
           <button
             className="btn secondary full my-4"
-            disabled={loadOlder.isPending}
+            disabled={isFetching}
             onClick={async () => {
               setSendError('');
               const area = scrollArea.current;
               const before = area?.scrollHeight ?? 0;
               preserveScroll.current = true;
               try {
-                await loadOlder.mutateAsync();
+                await loadOlder();
                 requestAnimationFrame(() => {
                   if (area) area.scrollTop += area.scrollHeight - before;
                 });
@@ -105,7 +108,7 @@ const ChatThread = ({
               }
             }}
           >
-            {loadOlder.isPending ? (
+            {isFetching ? (
               <PixelLoader label="불러오는 중" />
             ) : (
               '이전 대화 불러오기'

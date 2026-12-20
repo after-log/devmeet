@@ -1,44 +1,32 @@
-import { useMemberId } from '@/hooks/queries/session/useMemberId';
 import { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { chatKey, useChatsStore } from '@/stores/chats';
+import { chatKey, useChatReadStore } from '../stores/useChatReadStore';
 import { useChatRooms } from '../hooks/useChatRooms';
 import ChatThread from './components/ChatThread';
 
 const ChatPage = () => {
   const { profileId } = useParams();
-  const { rooms, profiles, error, isPending } = useChatRooms(profileId);
-  const room = rooms.find((room) => room.profileId === profileId);
-  const profile = profiles.find((profile) => profile.id === profileId);
-  const owner = useMemberId();
-  const cursor = useChatsStore((s) =>
-    owner && profileId ? s.cursors[chatKey(owner, profileId)] : null,
-  );
-
-  const readThrough =
-    room && !isPending && !error
-      ? room.messages.reduce(
-          (latest, message) =>
-            message.sender === 'them'
-              ? Math.max(latest, Date.parse(message.sentAt))
-              : latest,
-          0,
-        )
-      : 0;
+  const { rooms, profiles, error, isPending, ownerId, cursor } =
+    useChatRooms(profileId);
+  const [room] = rooms;
+  const [profile] = profiles;
+  const readThrough = !isPending && !error ? room?.latestReceivedAt : undefined;
   useEffect(() => {
-    if (profileId && readThrough)
-      useChatsStore.getState().markRead(profileId, readThrough);
-  }, [profileId, readThrough]);
+    if (ownerId && profileId && readThrough)
+      useChatReadStore
+        .getState()
+        .markRead(chatKey(ownerId, profileId), readThrough);
+  }, [ownerId, profileId, readThrough]);
 
   if (!room || !profile) return <Navigate to="/chat" replace />;
   return (
     <ChatThread
-      key={profileId}
+      key={chatKey(ownerId, room.profileId)}
       room={room}
       profile={profile}
       isPending={isPending}
       error={error}
-      hasOlder={!!cursor}
+      cursor={cursor}
     />
   );
 };

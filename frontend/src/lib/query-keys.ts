@@ -62,7 +62,6 @@ const memberMutations = createMutationKeys('member', {
   workEmailVerify: null,
   companyReview: null,
   sendMessage: (peer: string) => [peer],
-  loadOlderMessages: (peer: string) => [peer],
 });
 
 const adminMutations = createMutationKeys('admin', {

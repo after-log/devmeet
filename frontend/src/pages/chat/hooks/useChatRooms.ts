@@ -3,9 +3,8 @@ import { useConnections } from '@/hooks/queries/connection/useConnections';
 import { useShallow } from 'zustand/react/shallow';
 import { useDemoStore } from '@/stores/demo';
 import { useQueries } from '@tanstack/react-query';
-import { messagesQuery } from '@/lib/member-queries';
-import { useEffect } from 'react';
-import { chatKey, useChatsStore } from '@/stores/chats';
+import { messagesQuery } from '../messagesQuery';
+import { chatKey, useChatReadStore } from '../stores/useChatReadStore';
 import { OPENERS } from '@/data/options';
 import type { ChatRoom } from '@/types/chats';
 
@@ -15,9 +14,7 @@ export const useChatRooms = (profileId?: string) => {
   const { demo, demoMessages } = useDemoStore(
     useShallow(({ demo, demoMessages }) => ({ demo, demoMessages })),
   );
-  const { messages, readAt } = useChatsStore(
-    useShallow(({ messages, readAt }) => ({ messages, readAt })),
-  );
+  const readAt = useChatReadStore((s) => s.readAt);
   const ownerId = demo ? 'demo' : (userId ?? '');
   const targets = connections.matches.filter(
     (person) => !profileId || person.id === profileId,
@@ -41,30 +38,20 @@ export const useChatRooms = (profileId?: string) => {
         },
       }
     : null;
-  const revision = queries
-    .map((query, index) => `${targets[index].id}:${query.dataUpdatedAt}`)
-    .join('|');
-  // SSE and paginated history merge by message id into the existing chat projection.
-  useEffect(() => {
-    const { receiveLatest } = useChatsStore.getState();
-    queries.forEach((query, index) => {
-      if (query.data) receiveLatest(ownerId, targets[index].id, query.data);
-    });
-  }, [ownerId, revision]);
-
-  const rooms: ChatRoom[] = connections.matches.map((p) => {
+  const rooms: ChatRoom[] = targets.map((p, index) => {
     const key = chatKey(ownerId, p.id);
-    const list = demo ? (demoMessages[p.id] ?? []) : (messages[key] ?? []);
+    const list = demo
+      ? (demoMessages[p.id] ?? [])
+      : (queries[index].data?.messages ?? []);
+    const incoming = list.filter(
+      (message) => message.sender !== userId && message.sender !== 'demo-me',
+    );
     return {
       profileId: p.id,
       interests: p.tags,
       starter: OPENERS[0],
-      unread: list.filter(
-        (m) =>
-          m.sender !== userId &&
-          m.sender !== 'demo-me' &&
-          m.created > (readAt[key] ?? 0),
-      ).length,
+      latestReceivedAt: incoming.at(-1)?.created ?? 0,
+      unread: incoming.filter((m) => m.created > (readAt[key] ?? 0)).length,
       messages: list.map((m) => ({
         id: m.id,
         sender: m.sender === userId || m.sender === 'demo-me' ? 'me' : 'them',
@@ -73,5 +60,7 @@ export const useChatRooms = (profileId?: string) => {
       })),
     };
   });
-  return { rooms, profiles: connections.matches, error, isPending };
+  const cursor =
+    profileId && !demo ? (queries[0]?.data?.nextCursor ?? null) : null;
+  return { rooms, profiles: targets, error, isPending, ownerId, cursor };
 };
