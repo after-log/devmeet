@@ -247,6 +247,11 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 각각 `src/components/layout/hooks/`, `src/components/dialogs/hooks/`에 둡니다.
 서로 다른 페이지에서 공유하는 훅은 `src/hooks/`에 두고, 공통 쿼리 훅은 `src/hooks/queries/`에 둡니다.
 공개 커스텀 훅은 파일명과 훅 이름을 맞춰 한 파일에 하나씩 둡니다.
+
+관리자 공통 컴포넌트는 `src/pages/admin/components/` 아래 `ui/`, `form/`, `table/`, `dialog/`에서 직접 가져옵니다.
+관리자 세션은 `src/pages/admin/index.tsx`에서 확인하고, 로그인한 계정별로 `AdminProvider`를 마운트합니다.
+관리자 계정에 속한 데이터는 `useAdminQuery`로 조회합니다. 로그아웃이나 계정 전환 중 이전 화면이 다시 데이터를 요청하지 않도록 현재 세션의 사용자 이름을 확인합니다.
+
 조회는 `useQuery`/`useQueries`, 변경은 `useMutation`으로 처리합니다.
 프로필, 차단, 관리자 승인 및 매칭 프리셋 저장 후 관련 쿼리를 무효화해 화면을 갱신합니다.
 

@@ -3,7 +3,10 @@ import { questionDraftSchema } from '@/validation/admin';
 import { FormErrors } from '@/components/ui/form-errors';
 import { Plus } from 'lucide-react';
 import { useAdmin } from '../hooks/useAdmin';
-import { AdminButton, Field, Modal, ModalActions } from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { Field } from '../components/form/Field';
+import { Modal } from '../components/dialog/Modal';
+import { ModalActions } from '../components/dialog/ModalActions';
 
 export default function QuestionCreateDialog() {
   const { closeDialog, addQuestion, categories } = useAdmin();

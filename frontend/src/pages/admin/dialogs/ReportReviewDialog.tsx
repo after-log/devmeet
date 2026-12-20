@@ -3,16 +3,14 @@ import { reportReviewSchema } from '@/validation/admin';
 import { FormErrors } from '@/components/ui/form-errors';
 import type { Report } from '../types';
 import { useAdmin } from '../hooks/useAdmin';
-import {
-  AdminButton,
-  Badge,
-  DetailList,
-  Field,
-  Guidance,
-  Modal,
-  ModalActions,
-  TextArea,
-} from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { Badge } from '../components/ui/Badge';
+import { DetailList } from '../components/dialog/DetailList';
+import { Field } from '../components/form/Field';
+import { Guidance } from '../components/dialog/Guidance';
+import { Modal } from '../components/dialog/Modal';
+import { ModalActions } from '../components/dialog/ModalActions';
+import { TextArea } from '../components/form/TextArea';
 
 export default function ReportReviewDialog({ report }: { report: Report }) {
   const { closeDialog, reviewReport } = useAdmin();

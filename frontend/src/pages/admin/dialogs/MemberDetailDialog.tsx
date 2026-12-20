@@ -4,15 +4,13 @@ import { FormErrors } from '@/components/ui/form-errors';
 import AdminPhoto from '../components/AdminPhoto';
 import type { Member } from '../types';
 import { useAdmin } from '../hooks/useAdmin';
-import {
-  AdminButton,
-  Badge,
-  DetailList,
-  Field,
-  Modal,
-  ModalActions,
-  TextArea,
-} from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { Badge } from '../components/ui/Badge';
+import { DetailList } from '../components/dialog/DetailList';
+import { Field } from '../components/form/Field';
+import { Modal } from '../components/dialog/Modal';
+import { ModalActions } from '../components/dialog/ModalActions';
+import { TextArea } from '../components/form/TextArea';
 
 export default function MemberDetailDialog({ member }: { member: Member }) {
   const { closeDialog, openReview, toggleSuspension } = useAdmin();

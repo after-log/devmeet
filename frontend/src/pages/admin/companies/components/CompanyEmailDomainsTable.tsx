@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { adminDate } from '../../api';
 import type { CompanyEmailDomain } from '../../types';
-import { AdminButton } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
 import AdminDataTable from '../../components/AdminDataTable';
 
 type DomainRow = CompanyEmailDomain & { id: string };

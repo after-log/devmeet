@@ -1,5 +1,5 @@
 import { Copy, ShieldCheck, Sliders } from 'lucide-react';
-import { Panel } from '../../components/AdminUI';
+import { Panel } from '../../components/ui/Panel';
 
 export default function MatchingSettingsGuide() {
   return (

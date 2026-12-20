@@ -3,7 +3,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { adminDate } from '../../api';
 import { canReviewCompanyEmail } from '../../companyEmail';
 import type { CompanyEmailRequest } from '../../types';
-import { AdminButton } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
 import AdminDataTable from '../../components/AdminDataTable';
 import CompanyEmailStatus from './CompanyEmailStatus';
 

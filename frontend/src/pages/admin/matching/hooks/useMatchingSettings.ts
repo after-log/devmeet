@@ -1,19 +1,18 @@
+import { useAdminQuery } from '../../hooks/useAdminQuery';
 import { useUpdateMatchingSchedule } from './useUpdateMatchingSchedule';
 import { queryKeys } from '@/lib/query-keys';
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '../../api';
 import { useAdmin } from '../../hooks/useAdmin';
 
 const useMatchingSettings = () => {
-  const { authenticated, username } = useAdmin();
+  const { username } = useAdmin();
   const [notice, setNotice] = useState('');
 
   const queryKey = queryKeys.admin.account(username)._ctx.matching.queryKey;
-  const query = useQuery({
+  const query = useAdminQuery(username, {
     queryKey,
     queryFn: adminApi.matching,
-    enabled: authenticated,
   });
   const schedule = useUpdateMatchingSchedule(username);
   const data = query.data ?? null;

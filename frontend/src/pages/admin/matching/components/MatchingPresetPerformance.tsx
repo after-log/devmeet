@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react';
 import type { MatchingSettings } from '../../types';
-import { Panel } from '../../components/AdminUI';
+import { Panel } from '../../components/ui/Panel';
 import MatchingPresetPerformanceTable from './MatchingPresetPerformanceTable';
 
 export default function MatchingPresetPerformance({

@@ -1,7 +1,7 @@
 import AdminPhoto from '../../components/AdminPhoto';
 import { ArrowRight, Image } from 'lucide-react';
 import type { Member } from '../../types';
-import { Badge } from '../../components/AdminUI';
+import { Badge } from '../../components/ui/Badge';
 
 export default function ProfileCard({
   member,

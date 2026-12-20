@@ -65,6 +65,8 @@ const memberMutations = createMutationKeys('member', {
 });
 
 const adminMutations = createMutationKeys('admin', {
+  login: null,
+  logout: null,
   action: null,
   companyEmailReview: null,
   companyDomainRegister: null,

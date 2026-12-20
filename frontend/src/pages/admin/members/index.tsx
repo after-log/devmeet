@@ -1,13 +1,11 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAdmin } from '../hooks/useAdmin';
-import {
-  AdminButton,
-  Panel,
-  StatusTabs,
-  Tabs,
-  Toolbar,
-} from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { Panel } from '../components/ui/Panel';
+import { StatusTabs } from '../components/table/StatusTabs';
+import { Tabs } from '../components/table/Tabs';
+import { Toolbar } from '../components/table/Toolbar';
 import MockMembersDialog from './dialogs/MockMembersDialog';
 import MembersTable from './components/MembersTable';
 import ReportsTable from './components/ReportsTable';

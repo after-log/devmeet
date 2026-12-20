@@ -3,7 +3,7 @@ import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { companyEmailDecisionSchema } from '@/validation/companyEmail';
 import { canReviewCompanyEmail } from '../../companyEmail';
 import type { CompanyEmailRequest } from '../../types';
-import { Field } from '../../components/AdminUI';
+import { Field } from '../../components/form/Field';
 import CompanyEmailRequestDetails from '../components/CompanyEmailRequestDetails';
 import CompanyEmailActionDialog, {
   type CompanyEmailDialogCallbacks,

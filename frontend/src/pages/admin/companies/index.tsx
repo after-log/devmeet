@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import useCompanyEmails from './hooks/useCompanyEmails';
-import { AdminButton, Panel } from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
+import { Panel } from '../components/ui/Panel';
 import CompanyEmailOverview from './components/CompanyEmailOverview';
 import CompanyEmailFeedback from './components/CompanyEmailFeedback';
 import CompanyEmailToolbar, {

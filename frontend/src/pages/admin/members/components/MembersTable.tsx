@@ -2,7 +2,8 @@ import AdminPhoto from '../../components/AdminPhoto';
 import { useMemo } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { Member } from '../../types';
-import { AdminButton, Badge } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
+import { Badge } from '../../components/ui/Badge';
 import AdminDataTable from '../../components/AdminDataTable';
 
 export default function MembersTable({

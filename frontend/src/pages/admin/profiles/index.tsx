@@ -1,13 +1,11 @@
 import { useAdmin } from '../hooks/useAdmin';
 import { useTableFilters } from './hooks/useTableFilters';
-import {
-  EmptyState,
-  Pager,
-  ResultCount,
-  reviewLabels,
-  Tabs,
-  Toolbar,
-} from '../components/AdminUI';
+import { EmptyState } from '../components/table/EmptyState';
+import { Pager } from '../components/table/Pager';
+import { ResultCount } from '../components/table/ResultCount';
+import { reviewLabels } from '../constants/reviewLabels';
+import { Tabs } from '../components/table/Tabs';
+import { Toolbar } from '../components/table/Toolbar';
 import ProfileCard from './components/ProfileCard';
 
 export default function AdminProfilesPage() {

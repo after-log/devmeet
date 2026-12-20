@@ -2,11 +2,9 @@ import PixelLoader from '@/components/pixel/PixelLoader';
 import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
-import {
-  AdminButton,
-  AdminSurface,
-  IconButton,
-} from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
+import { AdminSurface } from '../../components/ui/AdminSurface';
+import { IconButton } from '../../components/ui/IconButton';
 import type { MatchingPreset } from '../../types';
 
 export default function MatchingPresetDialog({

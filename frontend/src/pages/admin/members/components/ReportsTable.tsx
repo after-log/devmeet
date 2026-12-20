@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { Report } from '../../types';
-import { AdminButton, Badge } from '../../components/AdminUI';
+import { AdminButton } from '../../components/ui/AdminButton';
+import { Badge } from '../../components/ui/Badge';
 import AdminDataTable from '../../components/AdminDataTable';
 
 export default function ReportsTable({

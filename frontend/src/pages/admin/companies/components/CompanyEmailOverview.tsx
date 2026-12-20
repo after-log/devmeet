@@ -1,7 +1,7 @@
 import { Building2, ShieldCheck } from 'lucide-react';
 import type { CompanyEmailDirectory } from '../../types';
 import { canReviewCompanyEmail } from '../../companyEmail';
-import { Panel } from '../../components/AdminUI';
+import { Panel } from '../../components/ui/Panel';
 
 export default function CompanyEmailOverview({
   data,

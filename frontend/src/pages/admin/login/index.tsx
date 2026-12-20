@@ -4,7 +4,7 @@ import { useSchemaForm } from '@/hooks/useSchemaForm';
 import { setFormError } from '@/hooks/setFormError';
 import { adminLoginSchema } from '@/validation/auth';
 import { FormErrors } from '@/components/ui/form-errors';
-import { Link, Navigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Eye,
@@ -12,40 +12,28 @@ import {
   LockKeyhole,
   ShieldCheck,
 } from 'lucide-react';
-import { useAdmin } from '../hooks/useAdmin';
-import {
-  AdminButton,
-  AdminSurface,
-  Field,
-  IconButton,
-} from '../components/AdminUI';
+import { useAdminLogin } from './hooks/useAdminLogin';
+import { AdminButton } from '../components/ui/AdminButton';
+import { AdminSurface } from '../components/ui/AdminSurface';
+import { Field } from '../components/form/Field';
+import { IconButton } from '../components/ui/IconButton';
 
-export default function AdminLoginPage() {
-  const {
-    authenticated,
-    isSessionPending,
-    isPending,
-    login,
-    error: sessionError,
-    initialize,
-  } = useAdmin();
+export default function AdminLoginPage({
+  sessionError,
+  onRetry,
+}: {
+  sessionError?: string;
+  onRetry: () => void;
+}) {
+  const { mutateAsync: login, isPending } = useAdminLogin();
   const form = useSchemaForm(adminLoginSchema, {
     defaultValues: { id: '', password: '' },
   });
   const [showPassword, setShowPassword] = useState(false);
-  if (isSessionPending)
-    return (
-      <AdminSurface className="grid min-h-dvh place-items-center bg-white">
-        <p>
-          <PixelLoader label="관리자 세션 확인 중" />
-        </p>
-      </AdminSurface>
-    );
-  if (authenticated) return <Navigate to="/admin" replace />;
   const submit = form.handleSubmit(async (credentials) => {
     form.clearErrors('root');
     try {
-      await login(credentials.id, credentials.password);
+      await login(credentials);
     } catch (error) {
       setFormError(form.setError, error);
     }
@@ -144,10 +132,7 @@ export default function AdminLoginPage() {
             <ArrowRight size={17} />
           </AdminButton>
           {sessionError && (
-            <AdminButton
-              className="mt-3 w-full"
-              onClick={() => void initialize()}
-            >
+            <AdminButton className="mt-3 w-full" onClick={onRetry}>
               서버 연결 다시 확인
             </AdminButton>
           )}

@@ -275,3 +275,39 @@ test('member logout notifies mounted session readers and discards late account d
   client.setQueryData(key, { user: { id: 'bob' } });
   assert.equal(seen.at(-1), 'bob');
 });
+
+test('admin login and 401 update mounted readers and isolate private account data', async (t) => {
+  const {
+    queryClient: client,
+    queryKeys,
+    ApiError,
+    mutationKeys,
+    replaceAdminSession,
+  } = await setup(t);
+  const key = queryKeys.admin.session.queryKey;
+  const memberKey = queryKeys.member.session.queryKey;
+  client.setQueryData(memberKey, { user: { id: 'member' } });
+  client.setQueryData(key, { authenticated: true, username: 'old' });
+  const seen = [];
+  const observer = new QueryObserver(client, { queryKey: key, enabled: false });
+  t.after(observer.subscribe(({ data }) => seen.push(data.username)));
+  const oldDirectory = queryKeys.admin.account('old')._ctx.directory.queryKey;
+  client.setQueryData(oldDirectory, { members: ['old'] });
+  await replaceAdminSession({ authenticated: true, username: 'new' });
+  assert.equal(client.getQueryData(oldDirectory), undefined);
+  assert.equal(seen.at(-1), 'new');
+
+  const directory = queryKeys.admin.account('new')._ctx.directory.queryKey;
+  client.setQueryData(directory, { members: ['new'] });
+  const expired = client.getMutationCache().build(client, {
+    mutationKey: mutationKeys.admin.action.mutationKey,
+    mutationFn: async () => {
+      throw new ApiError(401, '세션 만료');
+    },
+  });
+  await assert.rejects(expired.execute(undefined));
+  assert.equal(seen.at(-1), '');
+  assert.equal(client.getQueryData(key).authenticated, false);
+  assert.equal(client.getQueryData(directory), undefined);
+  assert.equal(client.getQueryData(memberKey).user.id, 'member');
+});

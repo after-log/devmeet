@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { AdminButton } from '../components/AdminUI';
+import { AdminButton } from '../components/ui/AdminButton';
 import ActiveMatchingPreset from './components/ActiveMatchingPreset';
 import MatchingPresetLibrary from './components/MatchingPresetLibrary';
 import MatchingPresetPerformance from './components/MatchingPresetPerformance';
