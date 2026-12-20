@@ -1,6 +1,6 @@
 import PixelLoader from '@/components/pixel/PixelLoader';
 import { useSessionUser } from '@/hooks/queries/session/useSessionUser';
-import { useUpdateProfileField } from '@/hooks/queries/profile/useUpdateProfileField';
+import { useUpdateProfileField } from './hooks/useUpdateProfileField';
 import { usePhotoUpload } from '@/hooks/queries/profile/usePhotoUpload';
 import { useDemoStore } from '@/stores/demo';
 import { useState, type FormEvent } from 'react';

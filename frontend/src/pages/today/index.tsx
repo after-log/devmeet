@@ -1,5 +1,5 @@
 import { useRecommendations } from '@/hooks/queries/recommendation/useRecommendations';
-import { useRecommendationCarousel } from './hooks/useRecommendationCarousel';
+import { useRecommendationCarousel } from '@/hooks/useRecommendationCarousel';
 import { refreshMember } from '@/lib/refreshMember';
 import FiltersDialog from '@/components/dialogs/FiltersDialog';
 import { SlidersHorizontal } from 'lucide-react';

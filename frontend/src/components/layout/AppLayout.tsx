@@ -1,8 +1,8 @@
 import PixelLoader from '@/components/pixel/PixelLoader';
 import PageOutlet from '@/components/layout/PageOutlet';
-import { useMemberSession } from '@/hooks/queries/session/useMemberSession';
-import { useMemberEvents } from '@/hooks/queries/session/useMemberEvents';
-import { useRouteTyping } from '@/hooks/useRouteTyping';
+import { useMemberSession } from './hooks/useMemberSession';
+import { useMemberEvents } from './hooks/useMemberEvents';
+import { useRouteTyping } from './hooks/useRouteTyping';
 import { refreshMember } from '@/lib/refreshMember';
 import { useDemoStore } from '@/stores/demo';
 import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import AppHeader from '@/components/layout/AppHeader';
 import BottomNav from '@/components/layout/BottomNav';
 import { Toaster } from '@/components/ui/sonner';
-import { usePwaInstall } from '@/hooks/usePwaInstall';
+import { usePwaInstall } from './hooks/usePwaInstall';
 import { PwaInstallBanner } from './PwaInstall';
 import PwaUpdate from './PwaUpdate';
 

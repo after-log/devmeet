@@ -1,5 +1,5 @@
 import { useShallow } from 'zustand/react/shallow';
-import { useCarouselStore } from '../stores/carousel';
+import { useCarouselStore } from '@/pages/today/stores/carousel';
 
 export const useRecommendationCarousel = (count: number) => {
   return useCarouselStore(

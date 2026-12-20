@@ -243,7 +243,9 @@ TanStack Query v5를 사용하며 `main.tsx`의 `QueryClientProvider`에서 공�
 페이지 전용 훅은 해당 페이지의 `hooks/`에 둡니다. 예를 들어 회사 이메일 인증은
 `src/pages/me/verification/company/hooks/`, 관리자 매칭 설정은 `src/pages/admin/matching/hooks/`에서 찾을 수 있습니다.
 채팅 목록과 상세가 공유하는 `useChatRooms`는 `src/pages/chat/hooks/`에, 상세 화면에서만 쓰는
-`useSendMessage`, `useLoadOlderMessages`는 `src/pages/chat/detail/hooks/`에 둡니다. 앱 전반에서 쓰는 쿼리 훅은 `src/hooks/queries/`에 둡니다.
+`useSendMessage`, `useLoadOlderMessages`는 `src/pages/chat/detail/hooks/`에 둡니다. 레이아웃과 대화상자 전용 훅은
+각각 `src/components/layout/hooks/`, `src/components/dialogs/hooks/`에 둡니다.
+서로 다른 페이지에서 공유하는 훅은 `src/hooks/`에 두고, 공통 쿼리 훅은 `src/hooks/queries/`에 둡니다.
 공개 커스텀 훅은 파일명과 훅 이름을 맞춰 한 파일에 하나씩 둡니다.
 조회는 `useQuery`/`useQueries`, 변경은 `useMutation`으로 처리합니다.
 프로필, 차단, 관리자 승인 및 매칭 프리셋 저장 후 관련 쿼리를 무효화해 화면을 갱신합니다.

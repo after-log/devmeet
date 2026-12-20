@@ -4,7 +4,7 @@ import { api } from '@/lib/api';
 import { parseForm } from '@/validation/forms';
 import { profileSchema } from '@/validation/profile';
 import type { EditableProfileField } from '@/types';
-import { useProfileCache } from './useProfileCache';
+import { useProfileCache } from '@/hooks/queries/profile/useProfileCache';
 
 export const useUpdateProfileField = () => {
   const { owner, saved } = useProfileCache();

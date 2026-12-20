@@ -1,4 +1,4 @@
-import { useReport } from '@/hooks/queries/safety/useReport';
+import { useReport } from './useReport';
 import { useDemoStore } from '@/stores/demo';
 import { toast } from 'sonner';
 import { useSchemaForm } from '@/hooks/useSchemaForm';

@@ -1,5 +1,5 @@
 import PixelLoader from '@/components/pixel/PixelLoader';
-import { useBlockedPeople } from '@/hooks/queries/safety/useBlockedPeople';
+import { useBlockedPeople } from '../hooks/useBlockedPeople';
 import { useBlock } from '@/hooks/queries/safety/useBlock';
 import { useDemoStore } from '@/stores/demo';
 import { toast } from 'sonner';

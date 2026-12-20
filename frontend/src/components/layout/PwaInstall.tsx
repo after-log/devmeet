@@ -6,7 +6,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from '../ui/dialog';
-import type { usePwaInstall } from '@/hooks/usePwaInstall';
+import type { usePwaInstall } from './hooks/usePwaInstall';
 
 type InstallState = ReturnType<typeof usePwaInstall>;
 
