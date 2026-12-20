@@ -1,4 +1,4 @@
-export type CompanyEmailReview = {
+type CompanyEmailReview = {
   id: string;
   company: string;
   email: string;

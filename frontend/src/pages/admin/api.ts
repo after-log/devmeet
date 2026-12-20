@@ -13,7 +13,7 @@ import type {
   ReviewStatus,
 } from './types';
 
-export function adminRequest<T>(
+function adminRequest<T>(
   path: string,
   method = 'GET',
   body?: unknown,

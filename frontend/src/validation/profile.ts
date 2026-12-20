@@ -84,7 +84,7 @@ export function createValueAnswersSchema(
     }
   });
 }
-export const preferenceFieldsSchema = z.object({
+const preferenceFieldsSchema = z.object({
   minAge: age.default(19),
   maxAge: age.default(60),
   region: z
@@ -135,7 +135,7 @@ export const profileSchema = z
     message: '최소 나이는 최대 나이보다 작거나 같아야 해요.',
     path: ['maxAge'],
   });
-export const onboardingStepSchemas = [
+const onboardingStepSchemas = [
   z.object({ role }),
   z.object({
     ...basicFields,

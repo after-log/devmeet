@@ -41,7 +41,7 @@ const CoverCarousel = <T,>({
   onIndex: (next: number) => void;
   getKey: (item: T) => string;
   label: string;
-  children: (item: T, active: boolean) => ReactNode;
+  children: (item: T) => ReactNode;
 }) => {
   const [api, setApi] = useState<CarouselApi>();
   const startIndex = useRef(index);
@@ -107,7 +107,7 @@ const CoverCarousel = <T,>({
               onClick={i === index ? undefined : () => api?.scrollTo(i)}
             >
               <div className="cover-card-inner" inert={i !== index}>
-                {children(item, i === index)}
+                {children(item)}
               </div>
             </CarouselItem>
           ))}

@@ -8,11 +8,7 @@ interface InstallPromptEvent extends Event {
 const DISMISS_KEY = 'devmeet.installDismissedAt';
 const DAY = 24 * 60 * 60 * 1000;
 
-export const isIosDevice = (
-  agent: string,
-  platform: string,
-  touchPoints: number,
-) =>
+const isIosDevice = (agent: string, platform: string, touchPoints: number) =>
   /iPad|iPhone|iPod/.test(agent) ||
   (platform === 'MacIntel' && touchPoints > 1);
 

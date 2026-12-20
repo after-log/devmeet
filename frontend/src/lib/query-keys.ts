@@ -34,7 +34,6 @@ const adminQueries = createQueryKeys('admin', {
       statistics: (days: 7 | 30) => [days],
     },
   }),
-  legacy: (page: number) => [page],
 });
 
 const publicQueries = createQueryKeys('public', {
@@ -76,7 +75,6 @@ const adminMutations = createMutationKeys('admin', {
   matchingSchedule: null,
   matchingDelete: null,
   matchingActivate: null,
-  legacyUpdate: null,
 });
 
 const publicMutations = createMutationKeys('public', {

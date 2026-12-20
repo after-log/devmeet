@@ -134,7 +134,6 @@ src/pages/
     companies/index.tsx             # /admin/companies
     matching/index.tsx              # /admin/matching
     values/index.tsx                # /admin/values
-    legacy/index.tsx                # 이전 관리자 화면 (라우트 미연결)
   not-found/index.tsx               # 알 수 없는 URL
 ```
 

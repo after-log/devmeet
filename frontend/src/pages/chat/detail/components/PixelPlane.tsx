@@ -8,7 +8,7 @@ import {
 } from '@/lib/pixel';
 
 /** 오른쪽 위로 향하는 종이비행기: 밝은 윗날개(f) · 접힌 선(k) · 파란 아랫날개(b) */
-export const PLANE = [
+const PLANE = [
   '.............f',
   '..........ffff',
   '.......fffffff',

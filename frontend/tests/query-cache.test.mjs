@@ -55,7 +55,7 @@ test('invalidation refreshes active queries and preserves unrelated cached data'
 });
 
 test('logout cancels pending data and removes only the logged out scope', async (t) => {
-  const { queryClient: client, clearQueryScope, queryKeys } = await setup(t);
+  const { queryClient: client, endMemberSession, queryKeys } = await setup(t);
   client.setQueryData(queryKeys.member.account('alice')._ctx.blocks.queryKey, [
     'private',
   ]);
@@ -75,14 +75,13 @@ test('logout cancels pending data and removes only the logged out scope', async 
       }),
   });
   const cancelled = assert.rejects(request);
-  await clearQueryScope('member');
+  await endMemberSession();
   resolve(['late private response']);
   await cancelled;
   await tick();
-  assert.equal(
-    client.getQueriesData({ queryKey: queryKeys.member._def }).length,
-    0,
-  );
+  assert.deepEqual(client.getQueriesData({ queryKey: queryKeys.member._def }), [
+    [queryKeys.member.session.queryKey, { user: null }],
+  ]);
   assert.deepEqual(
     client.getQueryData(
       queryKeys.admin.account('operator')._ctx.directory.queryKey,

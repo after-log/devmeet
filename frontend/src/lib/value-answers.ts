@@ -4,7 +4,7 @@ import type { ValueAnswers } from '@/types';
 
 import { PUBLIC_VALUE_LIMIT } from '@/validation/profile';
 export { PUBLIC_VALUE_LIMIT } from '@/validation/profile';
-export const valueQuestions = sections.flatMap((section) => section.questions);
+const valueQuestions = sections.flatMap((section) => section.questions);
 export const publicValueAnswers = (
   answers: ValueAnswers,
   questions: ValueQuestion[] = valueQuestions,

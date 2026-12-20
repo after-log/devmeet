@@ -1,10 +1,7 @@
 // 픽셀 인터랙션 공용 도구. 색은 style.css의 다크 테마 토큰에서 읽는다.
 // 움직임은 계단식(프레임 단위)으로만 그리고, 모션 줄이기 설정이면 끝 상태만 보여 준다.
 
-export type Palette = Record<
-  'b' | 'g' | 'p' | 'o' | 'f' | 'k' | 's' | 'l',
-  string
->;
+type Palette = Record<'b' | 'g' | 'p' | 'o' | 'f' | 'k' | 's' | 'l', string>;
 
 export const palette = (): Palette => {
   const css = getComputedStyle(document.documentElement);

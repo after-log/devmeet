@@ -36,12 +36,6 @@ export const queryClient = new QueryClient({
   },
 });
 
-/** Cancel before removing so an old session's response cannot repopulate its cache. */
-export async function clearQueryScope(scope: AuthQueryScope) {
-  await queryClient.cancelQueries({ queryKey: queryKeys[scope]._def });
-  queryClient.removeQueries({ queryKey: queryKeys[scope]._def });
-}
-
 // 세션 구독은 유지하고 이전 계정의 요청과 조회 결과만 정리한다.
 async function replaceSession(
   scope: AuthQueryScope,

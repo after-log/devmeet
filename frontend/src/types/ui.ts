@@ -1,4 +1,4 @@
-export interface FilterTabOption<Value extends string> {
+interface FilterTabOption<Value extends string> {
   value: Value;
   label: string;
   count?: number;
