@@ -15,10 +15,20 @@ const ChatPage = () => {
     owner && profileId ? s.cursors[chatKey(owner, profileId)] : null,
   );
 
+  const readThrough =
+    room && !isPending && !error
+      ? room.messages.reduce(
+          (latest, message) =>
+            message.sender === 'them'
+              ? Math.max(latest, Date.parse(message.sentAt))
+              : latest,
+          0,
+        )
+      : 0;
   useEffect(() => {
-    if (profileId && room && !isPending)
-      useChatsStore.getState().markRead(profileId);
-  }, [profileId, room?.messages.length, isPending]);
+    if (profileId && readThrough)
+      useChatsStore.getState().markRead(profileId, readThrough);
+  }, [profileId, readThrough]);
 
   if (!room || !profile) return <Navigate to="/chat" replace />;
   return (

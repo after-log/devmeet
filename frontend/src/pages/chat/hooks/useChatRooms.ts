@@ -30,7 +30,17 @@ export const useChatRooms = (profileId?: string) => {
     })),
   });
   const isPending = !demo && queries.some((query) => query.isPending);
-  const error = queries.find((query) => query.error)?.error?.message ?? '';
+  const failed = demo ? [] : queries.filter((query) => query.isError);
+  const error = failed.length
+    ? {
+        message: failed[0].error.message || '메시지를 불러오지 못했어요.',
+        isFetching: failed.some((query) => query.isFetching),
+        retry: () => {
+          for (const query of failed)
+            void query.refetch({ cancelRefetch: false });
+        },
+      }
+    : null;
   const revision = queries
     .map((query, index) => `${targets[index].id}:${query.dataUpdatedAt}`)
     .join('|');

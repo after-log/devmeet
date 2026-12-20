@@ -1,3 +1,4 @@
+import ChatLoadError from './components/ChatLoadError';
 import PixelLoader from '@/components/pixel/PixelLoader';
 import { useNavigate } from 'react-router-dom';
 import ChatList from './components/ChatList';
@@ -8,11 +9,7 @@ const ChatsPage = () => {
   const navigate = useNavigate();
   return (
     <>
-      {error && (
-        <p className="error" role="alert">
-          메시지를 불러오지 못했어요 · {error}
-        </p>
-      )}
+      {error && <ChatLoadError error={error} />}
       {isPending && (
         <p className="section-comment">
           <PixelLoader label="대화를 불러오는 중" />

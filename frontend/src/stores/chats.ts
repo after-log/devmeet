@@ -37,7 +37,7 @@ interface ChatsState {
   ) => void;
   loadOlder: (profileId: string) => Promise<void>;
   loadMessages: (profileId: string) => Promise<void>;
-  markRead: (profileId: string) => void;
+  markRead: (profileId: string, readThrough: number) => void;
   sendMessage: (profileId: string, text: string) => Promise<void>;
 }
 
@@ -125,13 +125,13 @@ export const useChatsStore = create<ChatsState>()(
           },
         }));
       },
-      markRead: (profileId) => {
+      markRead: (profileId, readThrough) => {
         const { user, demo } = chatContext();
         const ownerId = demo ? 'demo' : user?.id;
-        if (ownerId)
-          set((s) => ({
-            readAt: { ...s.readAt, [chatKey(ownerId, profileId)]: Date.now() },
-          }));
+        if (!ownerId) return;
+        const key = chatKey(ownerId, profileId);
+        if ((get().readAt[key] ?? 0) >= readThrough) return;
+        set((s) => ({ readAt: { ...s.readAt, [key]: readThrough } }));
       },
       sendMessage: async (profileId, text) => {
         const trimmed = parseForm(messageTextSchema, text);

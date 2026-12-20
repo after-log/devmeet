@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { sessionQuery, memberSnapshotQuery } from '@/lib/member-queries';
 import { ApiError } from '@/lib/api-error';
 import { endMemberSession } from '@/lib/query-client';
@@ -9,7 +9,6 @@ import { useOnboardingStore } from '@/pages/onboarding/stores/onboarding';
 
 export const useMemberSession = () => {
   const demo = useDemoStore((s) => s.demo);
-  const client = useQueryClient();
   const session = useQuery({
     ...sessionQuery,
     enabled: !demo,
@@ -39,17 +38,24 @@ export const useMemberSession = () => {
   useEffect(() => {
     useOnboardingStore.getState().resetDraft();
   }, [user?.id]);
+  const error = session.error ?? (user?.hasProfile ? snapshot.error : null);
   return {
-    ready: demo || !session.isPending,
-    loadingSnapshot: !demo && !!user?.hasProfile && snapshot.isPending,
-    error: demo ? '' : ((session.error ?? snapshot.error)?.message ?? ''),
+    // 비로그인 응답도 세션 데이터다. 응답 없이 실패한 경우에만 진입을 보류한다.
+    ready: demo || session.data !== undefined,
+    snapshotReady: demo || !user?.hasProfile || snapshot.data !== undefined,
+    error: !demo && error ? error.message || '연결에 실패했어요.' : '',
+    isFetching: session.isFetching || snapshot.isFetching,
     reconnect: async () => {
-      const result = await session.refetch();
-      const owner = result.data;
-      if (owner?.hasProfile && owner.id)
-        await client.invalidateQueries({
-          queryKey: memberSnapshotQuery(owner.id).queryKey,
-        });
+      if (session.error) {
+        const result = await session.refetch();
+        if (
+          result.isError ||
+          !result.data?.hasProfile ||
+          result.data.id !== user?.id
+        )
+          return;
+      }
+      if (snapshot.error) await snapshot.refetch();
     },
   };
 };

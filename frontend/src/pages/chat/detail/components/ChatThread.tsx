@@ -1,3 +1,5 @@
+import type { useChatRooms } from '../../hooks/useChatRooms';
+import ChatLoadError from '../../components/ChatLoadError';
 import { useSendMessage } from '../hooks/useSendMessage';
 import { useLoadOlderMessages } from '../hooks/useLoadOlderMessages';
 import PixelLoader from '@/components/pixel/PixelLoader';
@@ -22,7 +24,7 @@ const ChatThread = ({
   room: ChatRoom;
   profile: Person;
   isPending: boolean;
-  error: string;
+  error: ReturnType<typeof useChatRooms>['error'];
   hasOlder: boolean;
 }) => {
   const form = useSchemaForm(messageSchema, { defaultValues: { text: '' } });
@@ -145,11 +147,7 @@ const ChatThread = ({
             <PixelLoader label="대화를 불러오는 중" />
           </p>
         )}
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+        {error && <ChatLoadError error={error} />}
         {!isPending && !error && room.messages.length === 0 && (
           <div className="py-7 text-center">
             <p className="font-mono text-lg wrap-anywhere text-point">
