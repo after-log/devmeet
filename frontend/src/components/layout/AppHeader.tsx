@@ -54,6 +54,7 @@ const AppHeader = () => {
       title: user?.profile ? '프로필 편집' : '프로필 만들기',
       parent: user?.profile ? '/me' : '/',
     };
+  else if (pathname === '/apply') detail = { title: '신청하기', parent: '/' };
   else if (pathname === '/auth/verify')
     detail = { title: '이메일 확인', parent: '/auth/login' };
   else if (matchPath('/auth/:mode', pathname))
@@ -63,7 +64,7 @@ const AppHeader = () => {
     if (!detail) return;
     const { step, setStep } = useOnboardingStore.getState();
     if (isOnboarding && step > 0) setStep(step - 1);
-    else if (isOnboarding) navigate(detail.parent);
+    else if (isOnboarding || pathname === '/apply') navigate(detail.parent);
     else if (profileField && !state?.fromMe && !state?.fromProfileEdit)
       navigate(detail.parent, { replace: true });
     else if (

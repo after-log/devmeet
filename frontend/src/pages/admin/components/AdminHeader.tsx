@@ -10,6 +10,7 @@ const AdminHeader = () => {
   const title =
     (
       {
+        applications: '이용 신청',
         profiles: '프로필 검수',
         members: '회원 관리',
         values: '가치관 관리',

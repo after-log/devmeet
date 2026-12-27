@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from '@/components/layout/AppLayout';
 import WelcomePage from './pages/welcome';
+import ApplyPage from './pages/apply';
 import AuthPage from './pages/auth';
 import RecoveryPage from './pages/auth/verify';
 import OnboardingPage from './pages/onboarding';
@@ -39,6 +40,7 @@ const App = () => (
     <Route path="admin/*" element={<AdminDashboard />} />
     <Route element={<AppLayout />}>
       <Route index element={<WelcomePage />} />
+      <Route path="apply" element={<ApplyPage />} />
       <Route path="auth/:mode" element={<AuthPage />} />
       <Route
         path="auth/forgot"

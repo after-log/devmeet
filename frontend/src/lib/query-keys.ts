@@ -12,6 +12,7 @@ const memberQueries = createQueryKeys('member', {
       snapshot: null,
       blocks: null,
       workEmail: null,
+      launchApplication: null,
       messages: (peer: string) => ({
         queryKey: [peer],
         contextQueries: {
@@ -29,6 +30,7 @@ const adminQueries = createQueryKeys('admin', {
     queryKey: [username],
     contextQueries: {
       directory: null,
+      launchApplications: null,
       companyEmails: null,
       matching: null,
       statistics: (days: 7 | 30) => [days],

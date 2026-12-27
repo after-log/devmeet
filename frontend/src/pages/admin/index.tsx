@@ -11,6 +11,7 @@ import AdminProfilesPage from './profiles';
 import AdminValuesPage from './values';
 import AdminMatchingPage from './matching';
 import AdminCompanyEmailsPage from './companies';
+import AdminApplicationsPage from './applications';
 
 export default function AdminDashboard() {
   const session = useAdminSession();
@@ -48,6 +49,7 @@ export default function AdminDashboard() {
           }
         >
           <Route index element={<AdminOverviewPage />} />
+          <Route path="applications" element={<AdminApplicationsPage />} />
           <Route path="profiles" element={<AdminProfilesPage />} />
           <Route path="members" element={<AdminMembersPage />} />
           <Route path="companies" element={<AdminCompanyEmailsPage />} />

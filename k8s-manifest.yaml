@@ -89,10 +89,40 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: devmeet
+  name: devmeet-admin
   namespace: default
   annotations:
     traefik.ingress.kubernetes.io/router.middlewares: default-devmeet-basic-auth@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: devmeet.zmint.dev
+      http:
+        paths:
+          - path: /api/admin
+            pathType: Prefix
+            backend:
+              service:
+                name: devmeet-backend
+                port:
+                  number: 8080
+          - path: /admin
+            pathType: Prefix
+            backend:
+              service:
+                name: devmeet
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - devmeet.zmint.dev
+      secretName: zmint-dev-tls
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devmeet
+  namespace: default
 spec:
   ingressClassName: traefik
   rules:

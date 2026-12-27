@@ -19,6 +19,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy;
 import org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy;
@@ -108,6 +109,7 @@ public class SecurityConfig {
                     .permitAll()
                     .requestMatchers(
                         HttpMethod.GET,
+                        "/api/launch-application",
                         "/api/me",
                         "/api/csrf",
                         "/api/value-questions",
@@ -127,11 +129,19 @@ public class SecurityConfig {
                     .successHandler(
                         (request, response, authentication) -> {
                           csrf.saveToken(null, request, response);
-                          response.sendRedirect(publicUrl + "/?oauth=success");
+                          var oauthLogin = (OAuth2AuthenticationToken) authentication;
+                          var path = "kakao".equals(oauthLogin.getAuthorizedClientRegistrationId())
+                              ? "/apply"
+                              : "/me/verification/github";
+                          response.sendRedirect(publicUrl + path);
                         })
                     .failureHandler(
-                        (request, response, error) ->
-                            response.sendRedirect(publicUrl + "/auth/login?oauth=error")))
+                        (request, response, error) -> {
+                          var path = request.getServletPath().endsWith("/kakao")
+                              ? "/apply"
+                              : "/auth/login";
+                          response.sendRedirect(publicUrl + path + "?oauth=error");
+                        }))
         .exceptionHandling(
             errors ->
                 errors

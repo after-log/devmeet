@@ -25,8 +25,20 @@ export async function request<T>(
   });
   return response.data;
 }
+type LaunchApplicationStatus = {
+  kakaoAuthenticated: boolean;
+  submitted: boolean;
+};
+
 export const api = {
   me: () => request<{ user: User | null }>('/me'),
+  launchApplication: () =>
+    request<LaunchApplicationStatus>('/launch-application'),
+  submitLaunchApplication: (input: {
+    nickname: string;
+    age: number;
+    contactEmail: string;
+  }) => request<LaunchApplicationStatus>('/launch-application', 'PUT', input),
   register: (email: string, password: string) =>
     request<{ user: User }>('/register', 'POST', { email, password }),
   login: (email: string, password: string) =>

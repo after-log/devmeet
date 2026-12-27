@@ -3,6 +3,7 @@ import {
   ArrowDownLeft,
   ArrowRight,
   ClipboardCheck,
+  ClipboardList,
   Building2,
   LayoutDashboard,
   SlidersHorizontal,
@@ -14,6 +15,7 @@ import { useAdmin } from '../hooks/useAdmin';
 
 const menu = [
   { path: '', label: '대시보드', icon: LayoutDashboard },
+  { path: '/applications', label: '이용 신청', icon: ClipboardList },
   { path: '/profiles', label: '프로필 검수', icon: ClipboardCheck },
   { path: '/members', label: '회원 관리', icon: Users },
   { path: '/companies', label: '기업 이메일 인증', icon: Building2 },

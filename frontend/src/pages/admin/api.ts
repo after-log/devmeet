@@ -13,6 +13,14 @@ import type {
   ReviewStatus,
 } from './types';
 
+export type LaunchApplication = {
+  id: string;
+  nickname: string;
+  age: number;
+  contactEmail: string;
+  submittedAt: string;
+};
+
 function adminRequest<T>(
   path: string,
   method = 'GET',
@@ -34,6 +42,8 @@ export const adminApi = {
       },
     ),
   logout: () => adminRequest<void>('/auth/logout', 'POST'),
+  launchApplications: () =>
+    adminRequest<LaunchApplication[]>('/launch-applications'),
   companyEmails: () => adminRequest<CompanyEmailDirectory>('/company-email'),
   reviewCompanyEmail: (
     id: string,
