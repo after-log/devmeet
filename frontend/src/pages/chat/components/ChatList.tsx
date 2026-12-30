@@ -6,7 +6,7 @@ import { Avatar } from '@/components/profile/Avatar';
 import { lastActivity } from '@/data/chats';
 import ChatListItem from './ChatListItem';
 import { FilterTabs } from '@/components/ui/filter-tabs';
-import PageScene from '@/components/pixel/PageScene';
+import MeetScene from '@/components/pixel/MeetScene';
 
 const ChatList = ({
   rooms,
@@ -101,7 +101,7 @@ const ChatList = ({
       </div>
       {visibleRooms.length === 0 && (
         <div className="empty" role="status">
-          <PageScene name="chat" className="mb-6" />
+          <MeetScene name="like" className="mb-6" />
           <h3>{unreadOnly ? '모든 대화를 읽었어요' : '아직은, 첫 인사 전'}</h3>
           <p>
             {unreadOnly
