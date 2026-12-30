@@ -1,10 +1,8 @@
-import type { SceneName } from '@/components/pixel/PageScene';
-
 export type IntroSlideData = {
   title: string;
   lead: [string, string];
   closing?: string;
-  scene: SceneName;
+  scene: 'welcome' | 'profile' | 'discover' | 'like';
 };
 
 export const SLIDES: IntroSlideData[] = [
