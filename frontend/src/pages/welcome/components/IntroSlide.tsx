@@ -26,9 +26,9 @@ const IntroSlide = ({ slide }: { slide: IntroSlideData }) => (
       />
       <img
         src={`/scenes/meet-pair/${slide.scene}.gif`}
-        width="288"
-        height="176"
-        className="mx-auto block h-auto w-[min(100%,39dvh,288px)] [image-rendering:pixelated]"
+        width="180"
+        height="110"
+        className="mx-auto block h-auto w-[min(100%,24dvh,180px)] [image-rendering:pixelated]"
         alt={sceneLabels[slide.scene]}
       />
     </picture>
