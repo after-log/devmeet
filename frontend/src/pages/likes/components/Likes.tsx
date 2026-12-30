@@ -4,7 +4,7 @@ import type { Person } from '@/types';
 import type { LikeDirection, LikeEntry } from '@/types/likes';
 import LikeListItem from './LikeListItem';
 import { FilterTabs } from '@/components/ui/filter-tabs';
-import PageScene from '@/components/pixel/PageScene';
+import MeetScene from '@/components/pixel/MeetScene';
 
 interface LikesProps {
   entries: LikeEntry[];
@@ -77,7 +77,7 @@ const Likes = ({
       </div>
       {visible.length === 0 ? (
         <div className="empty" role="status">
-          <PageScene name="like" className="mb-6" />
+          <MeetScene name="welcome" className="mb-6" />
           <h3>
             {matchedOnly
               ? '아직은, 마음이 닿기 전'
